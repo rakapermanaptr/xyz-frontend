@@ -1,0 +1,42 @@
+{
+  "name": "trading-system-xyz",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint && npm run lint:layers",
+    "lint:layers": "depcruise src --config .dependency-cruiser.cjs",
+    "test": "TZ=America/Los_Angeles vitest run",
+    "test:watch": "TZ=America/Los_Angeles vitest",
+    "test:cov": "TZ=America/Los_Angeles vitest run --coverage",
+    "gen:api": "npx -y openapi-typescript@7 ${API_DOCS_URL:-http://localhost:3000/api/docs-json} -o src/api/schema.d.ts",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.104.0",
+    "decimal.js": "^10.6.0",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.7",
+    "@types/node": "^24.13.3",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "@vitest/coverage-v8": "^4.1.11",
+    "dependency-cruiser": "^17.4.3",
+    "fast-check": "^4.10.2",
+    "jsdom": "^29.1.1",
+    "msw": "^2.15.0",
+    "oxlint": "^1.81.0",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0",
+    "vitest": "^4.1.11"
+  }
+}

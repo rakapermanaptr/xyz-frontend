@@ -1,0 +1,76 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+::-webkit-scrollbar {
+  height: 10px;
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+}
+
+@keyframes xyzpop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes xyzfade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Delivery order / invoice print preview: print only the A4 document. */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #do-print-overlay {
+    position: static !important;
+    background: #fff !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  #do-print-doc,
+  #do-print-doc * {
+    visibility: visible !important;
+  }
+  #do-print-doc {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+  }
+  #do-print-toolbar {
+    display: none !important;
+  }
+}
+@page {
+  size: A4;
+  margin: 14mm;
+}

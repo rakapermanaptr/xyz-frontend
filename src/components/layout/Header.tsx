@@ -1,0 +1,287 @@
+import { Fragment } from 'react';
+import { css } from '../../lib/css';
+
+export interface HeaderVals {
+  crumbRoot: string;
+  crumbLeaf: string;
+  toggleBranch: () => void;
+  canPickBranch: boolean;
+  branchLabel: string;
+  branchOpen: boolean;
+  branchOptions: { name: string; active: boolean; style: string; onClick: () => void }[];
+  toggleNotif: () => void;
+  hasNotif: boolean;
+  notifCount: number;
+  notifOpen: boolean;
+  notifSub: string;
+  notifItems: { title: string; sub: string; style: string; dotStyle: string; onClick: () => void }[];
+  notifEmpty: boolean;
+  gotoPerlu: () => void;
+  toggleRoleMenu: () => void;
+  currUserName: string;
+  currUserSub: string;
+  currUserAvatar: string;
+  currUserInit: string;
+  roleMenuOpen: boolean;
+  currUserEmail: string;
+  doLogout: () => void;
+}
+
+export function Header({ v }: { v: HeaderVals }) {
+  return (
+    <header
+      style={{
+        flexShrink: 0,
+        height: 60,
+        background: '#fff',
+        borderBottom: '1px solid #E2E8F0',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: '0 24px 0 28px',
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#94A3B8' }}>
+        <span>{v.crumbRoot}</span>
+        <span style={{ color: '#CBD5E1' }}>/</span>
+        <span style={{ color: '#1E293B', fontWeight: 600 }}>{v.crumbLeaf}</span>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+        <div style={{ position: 'relative' }}>
+          <button
+            onClick={v.toggleBranch}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 8,
+              background: '#F1F5F9',
+              border: '1px solid #E2E8F0',
+              borderRadius: 8,
+              padding: '7px 12px',
+              cursor: v.canPickBranch ? 'pointer' : 'default',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              color: '#1E293B',
+              fontWeight: 500,
+            }}
+          >
+            <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#16A34A' }} />
+            <span style={{ color: '#94A3B8', fontWeight: 400 }}>Branch:</span>
+            {v.branchLabel}
+            {v.canPickBranch && <span style={{ color: '#94A3B8', fontSize: 10 }}>▾</span>}
+          </button>
+          {v.branchOpen && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 0,
+                top: 44,
+                background: '#fff',
+                border: '1px solid #E2E8F0',
+                borderRadius: 10,
+                boxShadow: '0 12px 32px rgba(15,28,46,.14)',
+                padding: 6,
+                minWidth: 200,
+                zIndex: 40,
+                animation: 'xyzpop .14s ease',
+              }}
+            >
+              {v.branchOptions.map((b, i) => (
+                <Fragment key={i}>
+                  <button onClick={b.onClick} style={css(b.style)}>
+                    <span>{b.name}</span>{' '}
+                    {b.active ? <span style={{ color: '#3B5BF6', fontWeight: 700 }}>✓</span> : null}
+                  </button>{' '}
+                </Fragment>
+              ))}
+            </div>
+          )}
+        </div>
+        <div style={{ position: 'relative' }}>
+          <button
+            onClick={v.toggleNotif}
+            style={{
+              position: 'relative',
+              width: 38,
+              height: 38,
+              borderRadius: 9,
+              border: '1px solid #E2E8F0',
+              background: '#F8FAFC',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 16,
+            }}
+          >
+            <span>🔔</span>
+            {v.hasNotif && (
+              <span
+                style={{
+                  position: 'absolute',
+                  top: -6,
+                  right: -6,
+                  minWidth: 18,
+                  height: 18,
+                  padding: '0 4px',
+                  boxSizing: 'border-box',
+                  borderRadius: 9,
+                  background: '#DC2626',
+                  color: '#fff',
+                  fontSize: 10.5,
+                  fontWeight: 700,
+                  fontFamily: "'JetBrains Mono',monospace",
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  border: '2px solid #fff',
+                }}
+              >
+                {v.notifCount}
+              </span>
+            )}
+          </button>
+          {v.notifOpen && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 0,
+                top: 46,
+                width: 344,
+                background: '#fff',
+                border: '1px solid #E2E8F0',
+                borderRadius: 12,
+                boxShadow: '0 16px 40px rgba(15,28,46,.16)',
+                zIndex: 50,
+                overflow: 'hidden',
+                animation: 'xyzpop .14s ease',
+              }}
+            >
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  padding: '13px 16px',
+                  borderBottom: '1px solid #EEF2F6',
+                }}
+              >
+                <span style={{ fontSize: 13.5, fontWeight: 700 }}>Notifikasi</span>
+                <span style={{ fontSize: 11.5, color: '#94A3B8' }}>{v.notifSub}</span>
+              </div>
+              <div style={{ maxHeight: 320, overflowY: 'auto' }}>
+                {v.notifItems.map((n, i) => (
+                  <Fragment key={i}>
+                    <button onClick={n.onClick} style={css(n.style)}>
+                      <span style={css(n.dotStyle)} />{' '}
+                      <span style={{ flex: 1, minWidth: 0 }}>
+                        <span style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: '#1E293B' }}>
+                          {n.title}
+                        </span>
+                        <span style={{ display: 'block', fontSize: 11.5, color: '#94A3B8', marginTop: 2 }}>
+                          {n.sub}
+                        </span>
+                      </span>
+                    </button>{' '}
+                  </Fragment>
+                ))}
+                {v.notifEmpty && (
+                  <div
+                    style={{ padding: '30px 16px', textAlign: 'center', color: '#94A3B8', fontSize: 12.5 }}
+                  >
+                    Tidak ada dokumen yang menunggu tindakan Anda.
+                  </div>
+                )}
+              </div>
+              <button
+                onClick={v.gotoPerlu}
+                style={{
+                  width: '100%',
+                  border: 'none',
+                  borderTop: '1px solid #EEF2F6',
+                  background: '#F8FAFC',
+                  color: '#3B5BF6',
+                  fontFamily: 'inherit',
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  padding: 11,
+                  cursor: 'pointer',
+                }}
+              >
+                Lihat semua · Perlu Tindakan
+              </button>
+            </div>
+          )}
+        </div>
+        <div style={{ width: 1, height: 26, background: '#E2E8F0' }} />
+        <div style={{ position: 'relative' }}>
+          <button
+            onClick={v.toggleRoleMenu}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 10,
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              fontFamily: 'inherit',
+              padding: 2,
+            }}
+          >
+            <div style={{ textAlign: 'right', lineHeight: '1.25' }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>{v.currUserName}</div>
+              <div style={{ fontSize: 11, color: '#94A3B8' }}>{v.currUserSub}</div>
+            </div>
+            <div style={css(v.currUserAvatar)}>{v.currUserInit}</div>
+            <span style={{ color: '#94A3B8', fontSize: 10 }}>▾</span>
+          </button>
+          {v.roleMenuOpen && (
+            <div
+              style={{
+                position: 'absolute',
+                right: 0,
+                top: 48,
+                width: 272,
+                background: '#fff',
+                border: '1px solid #E2E8F0',
+                borderRadius: 12,
+                boxShadow: '0 16px 40px rgba(15,28,46,.16)',
+                zIndex: 50,
+                padding: 7,
+                animation: 'xyzpop .14s ease',
+              }}
+            >
+              <div style={{ padding: '9px 9px 11px' }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>{v.currUserName}</div>
+                <div style={{ fontSize: 11.5, color: '#64748B', marginTop: 2 }}>{v.currUserEmail}</div>
+                <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 6 }}>{v.currUserSub}</div>
+              </div>
+              <button
+                onClick={v.doLogout}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 9,
+                  border: 'none',
+                  borderTop: '1px solid #F1F5F9',
+                  background: 'none',
+                  fontFamily: 'inherit',
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  color: '#DC2626',
+                  padding: '10px 9px 5px',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                }}
+              >
+                <span style={{ fontSize: 13 }}>→]</span>
+                Keluar
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    </header>
+  );
+}

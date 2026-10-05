@@ -1,0 +1,305 @@
+import type { FieldEvent } from '../../logic/types';
+import type { SelectOption } from '../../pages/view-types';
+
+export interface SettleArModalVals {
+  settle: {
+    code: string;
+    cust: string;
+    totalFmt: string;
+    sisaFmt: string;
+    amount: number;
+    method: string;
+    date: string;
+    ref: string;
+    methodOptions: string[];
+    bankAccount: string;
+    bankOptions: SelectOption[];
+    onBank: (_e: FieldEvent) => void;
+    error: string | null;
+    busy: boolean;
+    onAmount: (e: FieldEvent) => void;
+    onMethod: (e: FieldEvent) => void;
+    onDate: (e: FieldEvent) => void;
+    onRef: (e: FieldEvent) => void;
+  } | null;
+  closeSettle: () => void;
+  confirmSettle: () => void;
+}
+
+export function SettleArModal({ v }: { v: SettleArModalVals }) {
+  if (!v.settle) return null;
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        inset: 0,
+        background: 'rgba(15,28,46,.45)',
+        backdropFilter: 'blur(2px)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        zIndex: 110,
+        animation: 'xyzfade .14s ease',
+      }}
+    >
+      <div
+        style={{
+          background: '#fff',
+          borderRadius: 14,
+          width: 460,
+          maxWidth: '92vw',
+          boxShadow: '0 24px 60px rgba(15,28,46,.3)',
+          overflow: 'hidden',
+          animation: 'xyzpop .18s ease',
+        }}
+      >
+        <div style={{ padding: '20px 22px 8px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 11, marginBottom: 14 }}>
+            <span
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: 8,
+                flexShrink: 0,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                fontSize: 15,
+                fontWeight: 700,
+                background: '#DCFCE7',
+                color: '#15803D',
+              }}
+            >
+              ✓
+            </span>
+            <div>
+              <div style={{ fontSize: 16, fontWeight: 700 }}>Catat Pembayaran</div>
+              <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
+                {v.settle.code} · {v.settle.cust}
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'flex', gap: 10, marginBottom: 16 }}>
+            <div
+              style={{
+                flex: 1,
+                background: '#F8FAFC',
+                border: '1px solid #EEF2F6',
+                borderRadius: 9,
+                padding: '10px 12px',
+              }}
+            >
+              <div style={{ fontSize: 11, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: 0.4 }}>
+                Total Tagihan
+              </div>
+              <div
+                style={{
+                  fontFamily: "'JetBrains Mono',monospace",
+                  fontSize: 14,
+                  fontWeight: 600,
+                  marginTop: 4,
+                  color: '#1E293B',
+                }}
+              >
+                {v.settle.totalFmt}
+              </div>
+            </div>
+            <div
+              style={{
+                flex: 1,
+                background: '#EEF2FF',
+                border: '1px solid #DBE3FF',
+                borderRadius: 9,
+                padding: '10px 12px',
+              }}
+            >
+              <div style={{ fontSize: 11, color: '#6172C4', textTransform: 'uppercase', letterSpacing: 0.4 }}>
+                Sisa Tagihan
+              </div>
+              <div
+                style={{
+                  fontFamily: "'JetBrains Mono',monospace",
+                  fontSize: 14,
+                  fontWeight: 700,
+                  marginTop: 4,
+                  color: '#3B5BF6',
+                }}
+              >
+                {v.settle.sisaFmt}
+              </div>
+            </div>
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 13 }}>
+            <div>
+              <label
+                style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
+              >
+                Jumlah Dibayar <span style={{ color: '#DC2626' }}>*</span>
+              </label>
+              <input
+                type="number"
+                value={v.settle.amount}
+                onChange={v.settle.onAmount}
+                placeholder="0"
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  fontFamily: "'JetBrains Mono',monospace",
+                  fontSize: 13,
+                  padding: '9px 12px',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: 7,
+                  background: '#fff',
+                  color: '#1E293B',
+                }}
+              />
+            </div>
+            <div>
+              <label
+                style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
+              >
+                Tanggal Bayar
+              </label>
+              <input
+                type="date"
+                value={v.settle.date}
+                onChange={v.settle.onDate}
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  fontFamily: 'inherit',
+                  fontSize: 13,
+                  padding: '8px 12px',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: 7,
+                  background: '#fff',
+                  color: '#1E293B',
+                }}
+              />
+            </div>
+            <div>
+              <label
+                style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
+              >
+                Metode Pembayaran
+              </label>
+              <select
+                value={v.settle.method}
+                onChange={v.settle.onMethod}
+                style={{
+                  width: '100%',
+                  fontFamily: 'inherit',
+                  fontSize: 13,
+                  padding: '9px 12px',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: 7,
+                  background: '#fff',
+                  color: '#1E293B',
+                  cursor: 'pointer',
+                }}
+              >
+                {v.settle.methodOptions.map((m, i) => (
+                  <option key={i} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label
+                style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
+              >
+                No. Referensi
+              </label>
+              <input
+                value={v.settle.ref}
+                onChange={v.settle.onRef}
+                placeholder="No. transaksi / giro"
+                style={{
+                  width: '100%',
+                  boxSizing: 'border-box',
+                  fontFamily: 'inherit',
+                  fontSize: 13,
+                  padding: '9px 12px',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: 7,
+                  background: '#fff',
+                  color: '#1E293B',
+                }}
+              />
+            </div>
+            <div style={{ gridColumn: '1 / -1' }}>
+              <label
+                style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
+              >
+                Diterima ke Akun Kas/Bank <span style={{ color: '#DC2626' }}>*</span>
+              </label>
+              <select
+                value={v.settle.bankAccount}
+                onChange={v.settle.onBank}
+                style={{
+                  width: '100%',
+                  fontFamily: 'inherit',
+                  fontSize: 13,
+                  padding: '9px 12px',
+                  border: '1px solid #E2E8F0',
+                  borderRadius: 7,
+                  background: '#fff',
+                  color: '#1E293B',
+                  cursor: 'pointer',
+                }}
+              >
+                {v.settle.bankOptions.map((o, i) => (
+                  <option key={i} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          {v.settle.error && (
+            <div role="alert" style={{ marginTop: 12, fontSize: 12.5, color: '#B91C1C' }}>
+              {v.settle.error}
+            </div>
+          )}
+        </div>
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '16px 22px 18px' }}>
+          <button
+            onClick={v.closeSettle}
+            style={{
+              padding: '9px 16px',
+              borderRadius: 8,
+              border: '1px solid #E2E8F0',
+              background: '#fff',
+              color: '#475569',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Batal
+          </button>
+          <button
+            onClick={v.confirmSettle}
+            disabled={v.settle.busy}
+            style={{
+              opacity: v.settle.busy ? 0.6 : 1,
+              padding: '9px 18px',
+              borderRadius: 8,
+              border: 'none',
+              background: '#16A34A',
+              color: '#fff',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Simpan Pembayaran
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
