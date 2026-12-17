@@ -135,6 +135,7 @@ export function GoodsReceiptNewPage({ v }: ViewProps) {
     () => services.purchasing.createGoodsReceipt({ poCode, poDate: po.data?.date ?? null, date, note, lines }),
     {
       feedback,
+      values: { poCode, date, note, lines },
       onSuccess: (grn) => {
         void qc.invalidateQueries({ queryKey: grnKeys.all });
         void qc.invalidateQueries({ queryKey: poKeys.all });

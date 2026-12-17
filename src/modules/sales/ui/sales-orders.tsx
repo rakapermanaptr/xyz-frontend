@@ -183,6 +183,7 @@ export function SalesOrderNewPage({ v }: ViewProps) {
     },
     {
       feedback,
+      values: { ...form, customerCode },
       onSuccess: ({ so, submitted, failed }) => {
         void qc.invalidateQueries({ queryKey: ['approvals'] });
         if (!failed) feedback.toast(submitted ? `${so.code} disubmit — menunggu persetujuan SPV` : `Draft ${so.code} disimpan`, 'success');
@@ -303,6 +304,7 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
   };
   const save = useSubmit(() => services.sales.updateSalesOrder(so.code, form!, so.version), {
     feedback,
+    values: form,
     onSuccess: (updated) => {
       qc.setQueryData(soKeys.detail(so.code), updated);
       refresh();
@@ -446,7 +448,7 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
     subFmt: formatRupiah(totals ? totals.subtotal.toString() : so.subtotal),
     ppnFmt: formatRupiah(totals ? totals.vat.toString() : so.vat),
     totalFmt: formatRupiah(totals ? totals.total.toString() : so.total),
-    log: logRows(timeline(events, { by: so.createdBy, date: so.date })),
+    log: logRows(timeline(events, { by: so.createdBy, date: so.date, at: so.createdAt })),
   };
 
   const failed = save.banner ?? remove.banner ?? cancel.banner ?? approval.banner;

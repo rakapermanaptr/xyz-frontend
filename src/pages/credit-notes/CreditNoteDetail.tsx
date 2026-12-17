@@ -17,8 +17,9 @@ export interface CreditNoteDetailVals {
     badgeStyle: string;
     amount: string;
     refTotal: string;
-    sisaBefore: string;
-    sisaAfter: string;
+    /** Two balance rows: preview before/after for a draft, amount and balance today once posted. */
+    balance: { label: string; value: string }[];
+    journalTitle: string;
     journal: { acc: string; dr: string; cr: string }[];
     onPost: () => void;
     canEdit: boolean;
@@ -198,27 +199,21 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                   {v.cnDetail.refTotal}
                 </span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
-                <span style={{ color: '#94A3B8' }}>Sisa Sebelum NK</span>
-                <span
-                  style={{ fontWeight: 500, textAlign: 'right', fontFamily: "'JetBrains Mono',monospace" }}
-                >
-                  {v.cnDetail.sisaBefore}
-                </span>
-              </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
-                <span style={{ color: '#94A3B8' }}>Sisa Setelah NK</span>
-                <span
-                  style={{
-                    fontWeight: 700,
-                    textAlign: 'right',
-                    fontFamily: "'JetBrains Mono',monospace",
-                    color: '#16A34A',
-                  }}
-                >
-                  {v.cnDetail.sisaAfter}
-                </span>
-              </div>
+              {v.cnDetail.balance.map((b, i) => (
+                <div key={b.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
+                  <span style={{ color: '#94A3B8' }}>{b.label}</span>
+                  <span
+                    style={{
+                      fontWeight: i === 1 ? 700 : 500,
+                      textAlign: 'right',
+                      fontFamily: "'JetBrains Mono',monospace",
+                      color: i === 1 ? '#16A34A' : undefined,
+                    }}
+                  >
+                    {b.value}
+                  </span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -228,7 +223,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
           <div
             style={{ padding: '14px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
           >
-            Jurnal Koreksi (Preview)
+            {v.cnDetail.journalTitle}
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>

@@ -142,6 +142,7 @@ export function DeliveryOrderNewPage({ v }: ViewProps) {
       }),
     {
       feedback,
+      values: { soCode, date, lines, driver, plate, expedition, note },
       onSuccess: (d) => {
         for (const key of [doKeys.all, soKeys.all]) void qc.invalidateQueries({ queryKey: key });
         feedback.toast(d.code + ' dibuat — terbitkan untuk mengeluarkan stok', 'success');
@@ -246,6 +247,7 @@ function DoDetail({ v, d, onBack, onReload }: ViewProps & { d: DeliveryOrder; on
   };
   const dispatch = useSubmit(() => services.sales.dispatchDeliveryOrder(d.code, ship), {
     feedback,
+    values: ship,
     onSuccess: (r) => {
       // Stock, item cost, the SO's delivery status and the journal changed on the server.
       refresh([soKeys.all, stockKeys.available, ['items'], ['journals']]);

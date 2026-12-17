@@ -180,6 +180,7 @@ function UserFormView({ user, onBack, onReload }: { user: User | null; onBack: (
   const [form, setForm] = useState<UserForm>(() => (user ? userToForm(user) : newUserForm()));
   const save = useSubmit(() => (user ? services.settings.updateUser(user, form) : services.settings.createUser(form)), {
     feedback,
+    values: form,
     duplicateField: 'email',
     onSuccess: (u) => {
       afterChange(u);

@@ -37,9 +37,13 @@ const TONE: Record<string, TimelineTone> = { submit: 'submit', approve: 'approve
  * Activity log for a document, newest first. The API records transitions only, so the creation
  * entry is synthesized from the document's own creator and date when given.
  */
-export function timeline(events: ApprovalEvent[], created?: { by: string | null; date: string }): TimelineEntry[] {
+/**
+ * Approval history, newest first. The "created" entry uses the creation time (`at`) when the API
+ * sends it, otherwise the document date.
+ */
+export function timeline(events: ApprovalEvent[], created?: { by: string | null; date: string; at?: string | null }): TimelineEntry[] {
   const out: TimelineEntry[] = [];
-  if (created) out.push({ title: 'Dokumen dibuat (Draft)', who: created.by ?? '—', when: formatLocalDate(created.date), tone: 'created' });
+  if (created) out.push({ title: 'Dokumen dibuat (Draft)', who: created.by ?? '—', when: created.at ? formatInstant(created.at) : formatLocalDate(created.date), tone: 'created' });
   for (const e of events) {
     const final = e.action === 'approve' && e.toStatus === 'approved';
     const base = final ? `${e.label} — dokumen final` : e.label;

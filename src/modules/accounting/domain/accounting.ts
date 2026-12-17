@@ -61,6 +61,10 @@ export interface Journal {
   reversedBy: string | null;
   /** Creator's display name ("System" for auto journals). */
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   postedAt: string | null;
   lines: JournalLine[];
   totalDebit: string;
@@ -214,13 +218,17 @@ export function sourceCode(j: Pick<Journal, 'source'>): string | null {
   return typeof j.source === 'string' ? j.source : j.source.code;
 }
 
-/** Only manual, non-reversal journals go through approval (the API's JournalApprovalHandler). */
-export function isApprovable(j: Pick<Journal, 'kind' | 'reversalOf'>): boolean {
-  return j.kind === 'manual' && !j.reversalOf;
+/**
+ * Only manual journals entered through the form go through approval (the API's
+ * JournalApprovalHandler). Reversals and opening balances are posted directly.
+ */
+export function isApprovable(j: Pick<Journal, 'kind' | 'reversalOf' | 'source'>): boolean {
+  const openingBalance = typeof j.source === 'object' && j.source?.type === 'opening_balance';
+  return j.kind === 'manual' && !j.reversalOf && !openingBalance;
 }
 
-export function approvableJournal(j: Pick<Journal, 'approvalStatus' | 'createdBy'>): ApprovableDoc {
-  return { type: 'JV', status: j.approvalStatus, createdByName: j.createdBy };
+export function approvableJournal(j: Pick<Journal, 'approvalStatus' | 'createdBy' | 'createdById'>): ApprovableDoc {
+  return { type: 'JV', status: j.approvalStatus, createdById: j.createdById, createdByName: j.createdBy };
 }
 
 export interface JournalPermissions {
@@ -231,12 +239,14 @@ export interface JournalPermissions {
 }
 
 export function journalPermissions(j: Journal, actor: Actor): JournalPermissions {
-  if (!isApprovable(j)) return { edit: false, actions: [], reverse: false };
+  // Any posted manual journal except a reversal can be reversed, opening balances included.
+  const reverse = j.kind === 'manual' && !j.reversalOf && actor.role === 'manager' && j.status === 'posted' && !j.reversedBy;
+  if (!isApprovable(j)) return { edit: false, actions: [], reverse };
   const doc = approvableJournal(j);
   return {
     edit: (j.approvalStatus === 'draft' || j.approvalStatus === 'rejected') && isCreator(doc, actor),
     actions: allowedActions(doc, actor),
-    reverse: actor.role === 'manager' && j.status === 'posted' && !j.reversedBy,
+    reverse,
   };
 }
 

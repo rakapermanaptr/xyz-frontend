@@ -163,6 +163,7 @@ export function PayableNewPage({ v }: ViewProps) {
     },
     {
       feedback,
+      values: { supplierCode, grnCodes: chosen },
       onSuccess: ({ ap, submitted }) => {
         void qc.invalidateQueries({ queryKey: ['approvals'] });
         feedback.toast(submitted ? `${ap.code} disubmit — menunggu persetujuan SPV` : `Draft ${ap.code} disimpan`, 'success');
@@ -336,7 +337,7 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
       </>
     ),
     notice: <RejectionNotice rejection={ap.approvalStatus === 'rejected' ? lastRejection(events) : null} />,
-    history: <ApprovalHistory entries={timeline(events, { by: ap.createdBy, date: ap.date })} loading={history.isLoading} />,
+    history: <ApprovalHistory entries={timeline(events, { by: ap.createdBy, date: ap.date, at: ap.createdAt })} loading={history.isLoading} />,
     steps,
     lines: ap.lines.map((l) => ({
       name: l.itemName,
@@ -410,6 +411,7 @@ function SettleForm({ v, code }: ViewProps & { code: string }) {
 
   const pay = useSubmit(() => services.purchasing.payPayable(code, { ...form, amount, bankAccountCode }, remaining), {
     feedback,
+    values: form,
     onSuccess: (r) => {
       for (const key of [apKeys.all, ['reports'], ['suppliers']]) void qc.invalidateQueries({ queryKey: key });
       feedback.toast(`Pembayaran ${formatRupiah(amount)} dicatat untuk ${r.code} — jurnal ${r.journal.code}`, 'success');

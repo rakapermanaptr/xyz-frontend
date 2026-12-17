@@ -78,6 +78,11 @@ describe('poPermissions', () => {
     expect(poPermissions(po({ status: 'waiting_spv', approvalStatus: 'waiting_spv' }), budi)).toMatchObject({ edit: false, delete: false });
   });
 
+  it('matches the creator on createdById when the API sends it, before the name', () => {
+    expect(poPermissions(po({ createdById: 'u-budi', createdBy: 'Budi S.' }), budi)).toMatchObject({ edit: true, delete: true });
+    expect(poPermissions(po({ createdById: 'u-other', createdBy: 'Budi Santoso' }), budi)).toMatchObject({ edit: false, delete: false });
+  });
+
   it('Manager closes an approved or partially received PO; receiving needs approval', () => {
     const approved = po({ status: 'approved', approvalStatus: 'approved' });
     const partial = po({ status: 'partially_received', approvalStatus: 'approved' });

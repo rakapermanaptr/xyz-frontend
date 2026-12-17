@@ -314,6 +314,7 @@ function MovementPanel({ itemCode, uom, avgCost, stock }: { itemCode: string; uo
 
   const post = useSubmit(() => inventory.postMovement(f, available), {
     feedback,
+    values: f,
     onSuccess: (r) => {
       refresh();
       const journal = r.journal ? ' · jurnal ' + r.journal.code : '';

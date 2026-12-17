@@ -47,6 +47,7 @@ export function ItemNewPage({ v }: ViewProps) {
   const code = suggestItemCode(codes.data ?? []);
   const save = useSubmit(() => services.master.createItem(code, form), {
     feedback,
+    values: { ...form, code },
     duplicateField: 'code',
     onSuccess: (it) => {
       qc.invalidateQueries({ queryKey: itemKeys.all });
@@ -98,6 +99,7 @@ function ItemEditForm({ v, item, onBack, onReload }: ViewProps & { item: Item; o
   const { form, on } = useForm<ItemForm>(itemToForm(item));
   const save = useSubmit(() => services.master.updateItem(item.code, form, item.version), {
     feedback,
+    values: form,
     onSuccess: (it) => {
       qc.invalidateQueries({ queryKey: itemKeys.all });
       qc.setQueryData(itemKeys.detail(it.code), it);

@@ -239,6 +239,14 @@ const CRUMBS: Record<string, readonly [string, string]> = {
   monitoring: ['Pengaturan', 'Monitoring API'],
 };
 
+/** Create pages double as edit forms; their breadcrumb follows the mode. */
+function editCrumbs(page: string, st: { userEditId: string; cnEditCode: string; asetEditCode: string }): readonly [string, string] | null {
+  if (page === 'user_new' && st.userEditId) return ['Pengaturan', 'Edit User'];
+  if (page === 'cn_new' && st.cnEditCode) return ['Nota Kredit', 'Edit Nota Kredit'];
+  if (page === 'aset_new' && st.asetEditCode) return ['Aset Tetap', 'Edit Aset'];
+  return null;
+}
+
 const BRANCH_NAME: Record<BranchFilter, string> = { ALL: 'Semua Branch', JKT: 'Jakarta', SBY: 'Surabaya', BOD: 'Head Office (BOD)' };
 const BRANCHES: BranchFilter[] = ['ALL', 'JKT', 'SBY', 'BOD'];
 
@@ -365,7 +373,7 @@ export class TradingLogic extends Store<State> {
           onClick: () => this.goto(it.page),
         })),
       }));
-    const crumbs = page === 'user_new' && this.state.userEditId ? (['Pengaturan', 'Edit User'] as const) : (CRUMBS[page] ?? CRUMBS.dashboard);
+    const crumbs = editCrumbs(page, this.state) ?? CRUMBS[page] ?? CRUMBS.dashboard;
 
     const branchOptions = BRANCHES.map((b) => ({
       name: BRANCH_NAME[b],

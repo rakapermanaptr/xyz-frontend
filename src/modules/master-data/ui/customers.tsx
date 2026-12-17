@@ -254,6 +254,7 @@ export function CustomerNewPage({ v }: ViewProps) {
   const { form, on } = useForm<CustomerForm>(EMPTY_CUSTOMER);
   const save = useSubmit(() => master.createCustomer(form), {
     feedback,
+    values: form,
     onSuccess: (cu) => {
       qc.invalidateQueries({ queryKey: customerKeys.all });
       feedback.toast('Customer "' + cu.name + '" (' + cu.code + ') berhasil ditambahkan', 'success');

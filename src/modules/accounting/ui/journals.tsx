@@ -276,6 +276,7 @@ export function JournalNewPage() {
   const [form, setForm] = useState<JournalForm>(() => newJournalForm(localDateOf(new Date())));
   const save = useSubmit(() => accounting.createJournal(form), {
     feedback,
+    values: form,
     onSuccess: (j) => {
       void qc.invalidateQueries({ queryKey: journalKeys.all });
       feedback.toast(j.code + ' disimpan sebagai Draft — submit untuk approval SPV', 'success');
@@ -330,6 +331,7 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
 
   const save = useSubmit(() => accounting.updateJournal(j.code, form!, j.version), {
     feedback,
+    values: form,
     onSuccess: (n) => {
       qc.setQueryData(journalKeys.detail(j.code), n);
       void qc.invalidateQueries({ queryKey: journalKeys.all });
@@ -339,6 +341,7 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
   });
   const reverseCmd = useSubmit(() => accounting.reverseJournal(j.code, reverse ?? {}), {
     feedback,
+    values: reverse,
     onSuccess: (r) => {
       refreshLedger();
       feedback.toast('Jurnal balik ' + r.code + ' diposting untuk ' + j.code, 'success');
@@ -510,7 +513,7 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
           </div>
         </>
       )}
-      {approvable && !j.reversalOf && <ApprovalHistory entries={timeline(events, { by: j.createdBy, date: j.date })} loading={history.isLoading} />}
+      {approvable && !j.reversalOf && <ApprovalHistory entries={timeline(events, { by: j.createdBy, date: j.date, at: j.createdAt })} loading={history.isLoading} />}
     </div>
   );
 }

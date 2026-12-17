@@ -17,6 +17,8 @@ export interface DashboardKpis {
   arOverdue: string;
   overdueInvoiceCount: number;
   apOutstanding: string;
+  /** Stock on hand × moving-average cost now (not at period end), same total as the stock list. */
+  inventoryValue: string;
 }
 
 export interface MonthPoint {
@@ -101,15 +103,14 @@ export function signedPct(pct: string): string {
 }
 
 /**
- * The four headline numbers. Every one comes from the API as posted (FR-7.5): AR/AP are open
- * balances today, sales and gross profit belong to the selected period and match the P&L report.
+ * The four headline numbers. Every one comes from the API as posted (FR-7.5): AR/AP and the
+ * inventory value are positions today, sales belong to the selected period and match the P&L.
  */
 export function kpiCards(s: Pick<DashboardSummary, 'period' | 'kpis'>): KpiCard[] {
   const k = s.kpis;
   const prev = periodLabel(previousPeriod(s.period));
   const overdue = k.overdueInvoiceCount > 0;
   const change = k.salesChangePct;
-  const margin = k.grossMarginPct;
   return [
     {
       label: 'Total AR Outstanding',
@@ -136,11 +137,11 @@ export function kpiCards(s: Pick<DashboardSummary, 'period' | 'kpis'>): KpiCard[
       color: '#16A34A',
     },
     {
-      label: 'Laba Kotor ' + periodLabel(s.period),
-      value: formatRupiah(k.grossProfit),
-      delta: margin === null ? '—' : formatDecimal(margin, 1) + '%',
-      deltaNote: margin === null ? 'belum ada pendapatan' : 'margin kotor dari pendapatan ' + formatRupiah(k.revenue),
-      tone: margin === null ? 'muted' : toDec(margin).isNegative() ? 'down' : 'up',
+      label: 'Total Inventory Value',
+      value: formatRupiah(k.inventoryValue),
+      delta: '',
+      deltaNote: 'posisi stok saat ini · harga rata-rata',
+      tone: 'muted',
       color: '#3B5BF6',
     },
   ];

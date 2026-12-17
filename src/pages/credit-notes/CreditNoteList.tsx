@@ -3,6 +3,7 @@ import type { FieldEvent } from '../../logic/types';
 
 export interface CreditNoteListVals {
   branchLabel: string;
+  canAddCn: boolean;
   onAddCn: () => void;
   cnStats: { label: string; value: string; note: string }[];
   cnPills: { label: string; count: number; style: string; countStyle: string; onClick: () => void }[];
@@ -43,26 +44,28 @@ export function CreditNoteList({ v }: { v: CreditNoteListVals }) {
             Koreksi Piutang (AR) &amp; Utang (AP) akibat kesalahan · {v.branchLabel}
           </p>
         </div>
-        <button
-          onClick={v.onAddCn}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 7,
-            background: '#3B5BF6',
-            color: '#fff',
-            border: 'none',
-            borderRadius: 7,
-            padding: '10px 16px',
-            fontFamily: 'inherit',
-            fontSize: 13,
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          <span style={{ fontSize: 16, lineHeight: '1' }}>+</span>
-          Buat Nota Kredit
-        </button>
+        {v.canAddCn && (
+          <button
+            onClick={v.onAddCn}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 7,
+              background: '#3B5BF6',
+              color: '#fff',
+              border: 'none',
+              borderRadius: 7,
+              padding: '10px 16px',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <span style={{ fontSize: 16, lineHeight: '1' }}>+</span>
+            Buat Nota Kredit
+          </button>
+        )}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 18 }}>
         {v.cnStats.map((s, i) => (

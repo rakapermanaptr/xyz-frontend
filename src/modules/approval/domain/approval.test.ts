@@ -37,6 +37,11 @@ describe('timeline', () => {
     expect(t[0]).toMatchObject({ who: 'Budi Santoso', tone: 'submit' });
     expect(t[1].who).toBe('—');
   });
+
+  it('shows the creation time when the API sends createdAt', () => {
+    const t = timeline([], { by: 'Budi Santoso', date: '2026-09-30', at: '2026-10-02T03:30:00.000Z' });
+    expect(t[0]).toMatchObject({ title: 'Dokumen dibuat (Draft)', when: '02 Okt 2026 · 10:30' });
+  });
 });
 
 describe('lastRejection', () => {

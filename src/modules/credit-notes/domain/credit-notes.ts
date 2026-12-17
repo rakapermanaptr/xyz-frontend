@@ -125,10 +125,25 @@ export function creditNotePayload(f: CreditNoteForm, version?: number) {
 }
 
 /** Balance of the referenced document before and after this credit note. */
-export function balanceEffect(cn: Pick<CreditNote, 'status' | 'amount'>, remaining: string): { before: string; after: string } {
+/**
+ * Balance rows of the detail page. A draft previews the effect on today's balance. Once posted,
+ * the balance before the note is unknown (payments may have followed), so only facts are shown:
+ * the note's amount and the balance left today.
+ */
+export function balanceEffect(cn: Pick<CreditNote, 'status' | 'amount'>, remaining: string): { label: string; value: string }[] {
   const r = Money.of(remaining);
   const a = Money.of(cn.amount);
-  return cn.status === 'posted' ? { before: r.add(a).toString(), after: r.toString() } : { before: r.toString(), after: r.sub(a).toString() };
+  if (cn.status === 'posted') {
+    return [
+      { label: 'Nilai Nota Kredit', value: a.toString() },
+      { label: 'Sisa Tagihan Saat Ini', value: r.toString() },
+    ];
+  }
+  const after = r.sub(a);
+  return [
+    { label: 'Sisa Sebelum NK', value: r.toString() },
+    { label: 'Sisa Setelah NK', value: after.isNegative() ? '0.00' : after.toString() },
+  ];
 }
 
 export function typeLabel(t: CreditNoteType, long = false): string {

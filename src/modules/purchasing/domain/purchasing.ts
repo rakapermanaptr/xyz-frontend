@@ -81,6 +81,10 @@ export interface PurchaseOrder {
   version: number;
   /** Creator's display name (the API sends no id). */
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   lines: PoLine[];
   subtotal: string;
   vat: string;
@@ -89,8 +93,8 @@ export interface PurchaseOrder {
 }
 
 /** Any approvable purchasing document as the shared approval policy sees it. */
-export function approvable(type: ApprovalDocType, doc: { approvalStatus: ApprovalStatus; createdBy: string | null }): ApprovableDoc {
-  return { type, status: doc.approvalStatus, createdByName: doc.createdBy };
+export function approvable(type: ApprovalDocType, doc: { approvalStatus: ApprovalStatus; createdBy: string | null; createdById?: string | null }): ApprovableDoc {
+  return { type, status: doc.approvalStatus, createdById: doc.createdById, createdByName: doc.createdBy };
 }
 
 export function canReceive(po: { status: PoStatus }): boolean {
@@ -223,6 +227,10 @@ export interface GoodsReceipt {
   statusLabel: string;
   version: number;
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   confirmedBy: string | null;
   confirmedAt: string | null;
   journal: string | null;
@@ -367,6 +375,10 @@ export interface Payable extends Omit<PayableRow, 'grnCodes'> {
   supplier: PartyRef & { npwp: string };
   version: number;
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   journal: string | null;
   lines: PayableLine[];
   payments: PayablePayment[];

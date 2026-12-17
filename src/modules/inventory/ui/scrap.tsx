@@ -212,6 +212,7 @@ export function ScrapNewPage() {
   const available = useAvailable(form);
   const save = useSubmit(() => inventory.createScrap(form, available), {
     feedback,
+    values: form,
     onSuccess: (s) => {
       void qc.invalidateQueries({ queryKey: scrapKeys.all });
       feedback.toast(s.code + ' dibuat sebagai Draft — submit untuk approval SPV', 'success');
@@ -272,6 +273,7 @@ function ScrapDetail({ s, approval, onBack, onReload }: { s: Scrap; approval: Re
 
   const save = useSubmit(() => inventory.updateScrap(s.code, form!, s.version, available), {
     feedback,
+    values: form,
     onSuccess: (n) => {
       qc.setQueryData(scrapKeys.detail(s.code), n);
       void qc.invalidateQueries({ queryKey: scrapKeys.all });
@@ -358,7 +360,7 @@ function ScrapDetail({ s, approval, onBack, onReload }: { s: Scrap; approval: Re
       {s.approvalStatus === 'approved' && (
         <div style={{ ...CARD, fontSize: 12.5, color: '#475569' }}>Stok keluar dan jurnal Beban Scrap / Persediaan sudah diposting saat disetujui.</div>
       )}
-      <ApprovalHistory entries={timeline(events, { by: s.by, date: s.date })} loading={history.isLoading} />
+      <ApprovalHistory entries={timeline(events, { by: s.by, date: s.date, at: s.createdAt })} loading={history.isLoading} />
     </div>
   );
 }

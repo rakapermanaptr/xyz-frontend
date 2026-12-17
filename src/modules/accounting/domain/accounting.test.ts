@@ -7,6 +7,7 @@ import {
   emptyJournalLine,
   formFieldOf,
   journalPayload,
+  isApprovable,
   journalPermissions,
   journalToForm,
   journalTotals,
@@ -164,6 +165,14 @@ describe('journal permissions', () => {
     expect(journalPermissions({ ...posted, reversalOf: 'JV-2026-0001' }, dewi)).toEqual({ edit: false, actions: [], reverse: false });
     expect(journalPermissions({ ...posted, kind: 'auto', createdBy: 'System' }, dewi)).toEqual({ edit: false, actions: [], reverse: false });
     expect(journalPermissions(posted, andi).reverse).toBe(false);
+  });
+
+  it('opening-balance journals skip approval (no stepper) but a Manager can still reverse them', () => {
+    const opening = journal({ approvalStatus: 'approved', status: 'posted', source: { type: 'opening_balance', code: 'SALDO-AWAL' } });
+    expect(isApprovable(opening)).toBe(false);
+    expect(isApprovable(journal())).toBe(true);
+    expect(journalPermissions(opening, dewi)).toEqual({ edit: false, actions: [], reverse: true });
+    expect(journalPermissions(opening, sari)).toEqual({ edit: false, actions: [], reverse: false });
   });
 
   it('only Data Entry with edit access creates journals; only Manager/Admin manage periods', () => {

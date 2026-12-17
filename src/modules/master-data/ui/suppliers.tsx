@@ -163,6 +163,7 @@ export function SupplierNewPage({ v }: ViewProps) {
   const { form, on } = useForm<SupplierForm>(EMPTY_SUPPLIER);
   const save = useSubmit(() => services.master.createSupplier(form), {
     feedback,
+    values: form,
     onSuccess: (sp) => {
       qc.invalidateQueries({ queryKey: supplierKeys.all });
       feedback.toast('Supplier "' + sp.name + '" (' + sp.code + ') berhasil ditambahkan', 'success');

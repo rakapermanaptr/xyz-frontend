@@ -50,8 +50,16 @@ describe('credit note form', () => {
   });
 
   it('shows the balance before/after for drafts and posted notes', () => {
-    expect(balanceEffect({ status: 'draft', amount: '1500000.00' }, '9400550.00')).toEqual({ before: '9400550.00', after: '7900550.00' });
-    expect(balanceEffect({ status: 'posted', amount: '10489500.00' }, '9400550.00')).toEqual({ before: '19890050.00', after: '9400550.00' });
+    expect(balanceEffect({ status: 'draft', amount: '1500000.00' }, '9400550.00')).toEqual([
+      { label: 'Sisa Sebelum NK', value: '9400550.00' },
+      { label: 'Sisa Setelah NK', value: '7900550.00' },
+    ]);
+    expect(balanceEffect({ status: 'draft', amount: '9500000.00' }, '9400550.00')[1].value).toBe('0.00');
+    // Posted: no reconstructed "before" balance, since later payments would distort it.
+    expect(balanceEffect({ status: 'posted', amount: '10489500.00' }, '9400550.00')).toEqual([
+      { label: 'Nilai Nota Kredit', value: '10489500.00' },
+      { label: 'Sisa Tagihan Saat Ini', value: '9400550.00' },
+    ]);
   });
 
   it('offers only approved documents with a balance left', () => {

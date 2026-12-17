@@ -268,8 +268,8 @@ export function transferPayload(f: MovementForm) {
 // ---------- Approval helpers ----------
 
 /** Any approvable inventory document as the shared approval policy sees it. */
-export function approvable(type: 'OPN' | 'SCR', doc: { approvalStatus: ApprovalStatus; createdBy: string | null }): ApprovableDoc {
-  return { type, status: doc.approvalStatus, createdByName: doc.createdBy };
+export function approvable(type: 'OPN' | 'SCR', doc: { approvalStatus: ApprovalStatus; createdBy: string | null; createdById?: string | null }): ApprovableDoc {
+  return { type, status: doc.approvalStatus, createdById: doc.createdById, createdByName: doc.createdBy };
 }
 
 // ---------- Stock opname ----------
@@ -288,6 +288,8 @@ export interface OpnameRow {
   itemsTotal: number;
   itemsCounted: number;
   itemsWithVariance: number;
+  /** Σ (counted − system) × cost over counted lines, as on the detail page. */
+  varianceValue: string;
   by: string | null;
 }
 
@@ -314,6 +316,10 @@ export interface Opname {
   version: number;
   startedAt: string | null;
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   lines: OpnameLine[];
   summary: { counted: number; withVariance: number; varianceValue: string };
 }
@@ -430,7 +436,7 @@ export interface OpnamePermissions {
 }
 
 /** Opname rules of the API: only the creating Data Entry works on it until it is submitted. */
-export function opnamePermissions(o: Pick<Opname, 'status' | 'approvalStatus' | 'createdBy' | 'summary'>, actor: Actor): OpnamePermissions {
+export function opnamePermissions(o: Pick<Opname, 'status' | 'approvalStatus' | 'createdBy' | 'createdById' | 'summary'>, actor: Actor): OpnamePermissions {
   const doc = approvable('OPN', o);
   const mine = isCreator(doc, actor);
   const actions = allowedActions(doc, actor).filter((a) => a !== 'submit' || (o.status === 'in_progress' && o.summary.counted > 0));
@@ -474,6 +480,9 @@ export interface Scrap {
   value: string;
   version: number;
   by: string | null;
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
 }
 
 export interface ScrapForm {
@@ -518,8 +527,8 @@ export function scrapValue(qty: string, unitCost: string): string {
   return (isDecimalString(qty) ? Money.of(unitCost).mul(qty) : Money.zero()).toString();
 }
 
-export function scrapPermissions(s: Pick<Scrap, 'approvalStatus' | 'by'>, actor: Actor): { edit: boolean; actions: ApprovalAction[] } {
-  const doc = approvable('SCR', { approvalStatus: s.approvalStatus, createdBy: s.by });
+export function scrapPermissions(s: Pick<Scrap, 'approvalStatus' | 'by' | 'createdById'>, actor: Actor): { edit: boolean; actions: ApprovalAction[] } {
+  const doc = approvable('SCR', { approvalStatus: s.approvalStatus, createdBy: s.by, createdById: s.createdById });
   return {
     edit: (s.approvalStatus === 'draft' || s.approvalStatus === 'rejected') && isCreator(doc, actor),
     actions: allowedActions(doc, actor),

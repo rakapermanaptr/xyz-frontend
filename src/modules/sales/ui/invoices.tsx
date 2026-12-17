@@ -162,6 +162,7 @@ export function InvoiceNewPage({ v }: ViewProps) {
     },
     {
       feedback,
+      values: { doCode, date },
       onSuccess: ({ inv, submitted, failed }) => {
         void qc.invalidateQueries({ queryKey: ['approvals'] });
         if (!failed) feedback.toast(submitted ? `${inv.code} disubmit — menunggu persetujuan SPV` : `Draft ${inv.code} disimpan`, 'success');
@@ -311,7 +312,7 @@ function InvDetail({ v, inv, onBack, onReload }: ViewProps & { inv: Invoice; onB
       </>
     ),
     notice: <RejectionNotice rejection={inv.approvalStatus === 'rejected' ? lastRejection(events) : null} />,
-    history: <ApprovalHistory entries={timeline(events, { by: inv.createdBy, date: inv.date })} loading={history.isLoading} />,
+    history: <ApprovalHistory entries={timeline(events, { by: inv.createdBy, date: inv.date, at: inv.createdAt })} loading={history.isLoading} />,
     steps: stepRows(approved ? invPaymentSteps(inv.status) : approvalSteps('INV', inv.approvalStatus)),
     lines: inv.lines.map((l) => ({
       name: l.itemName,
@@ -385,6 +386,7 @@ function SettleForm({ v, code }: ViewProps & { code: string }) {
 
   const pay = useSubmit(() => services.sales.payInvoice(code, { ...form, amount, bankAccountCode }, remaining), {
     feedback,
+    values: form,
     onSuccess: (r) => {
       for (const key of [invKeys.all, ['reports'], ['customers']]) void qc.invalidateQueries({ queryKey: key });
       feedback.toast(`Pembayaran ${formatRupiah(amount)} dicatat untuk ${r.code}` + (r.status === 'paid' ? ' — lunas' : '') + ` · jurnal ${r.journal.code}`, 'success');

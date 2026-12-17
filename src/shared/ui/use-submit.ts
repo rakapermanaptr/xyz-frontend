@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { fieldErrors, isAppError, presentError, userMessage } from '../application';
+import { liveFieldErrors } from './field-errors';
 
 export interface Feedback {
   toast(msg: string, tone: 'success' | 'info' | 'error'): void;
@@ -20,16 +21,20 @@ export function useSubmit<A extends unknown[], R>(
     refetch?: () => void;
     /** Form field a 409 DUPLICATE belongs to (e.g. `code`); the API sends no details for it. */
     duplicateField?: string;
+    /** The form being submitted: a field's error disappears as soon as the user changes that field. */
+    values?: unknown;
   },
 ) {
   const [busy, setBusy] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [submitted, setSubmitted] = useState<unknown>(undefined);
   const [banner, setBanner] = useState<unknown>(null);
 
   async function run(...args: A): Promise<R | undefined> {
     if (busy) return undefined;
     setBusy(true);
     setErrors({});
+    setSubmitted(opts.values);
     setBanner(null);
     try {
       const result = await command(...args);
@@ -63,7 +68,7 @@ export function useSubmit<A extends unknown[], R>(
   return {
     run,
     busy,
-    errors,
+    errors: liveFieldErrors(errors, submitted, opts.values),
     banner,
     clearBanner: () => setBanner(null),
   };

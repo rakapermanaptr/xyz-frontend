@@ -36,8 +36,8 @@ export function sumQty(values: string[]): string {
 }
 
 /** Any approvable sales document as the shared approval policy sees it. */
-export function approvable(type: ApprovalDocType, doc: { approvalStatus: ApprovalStatus; createdBy: string | null }): ApprovableDoc {
-  return { type, status: doc.approvalStatus, createdByName: doc.createdBy };
+export function approvable(type: ApprovalDocType, doc: { approvalStatus: ApprovalStatus; createdBy: string | null; createdById?: string | null }): ApprovableDoc {
+  return { type, status: doc.approvalStatus, createdById: doc.createdById, createdByName: doc.createdBy };
 }
 
 /** Step bar entries from a 0-based "current" index (`labels.length` = everything done). */
@@ -105,6 +105,10 @@ export interface SalesOrder {
   version: number;
   /** Creator's display name (the API sends no id). */
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   lines: SoLine[];
   subtotal: string;
   vat: string;
@@ -258,6 +262,10 @@ export interface DeliveryOrder {
   statusLabel: string;
   version: number;
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   dispatchedAt: string | null;
   deliveredAt: string | null;
   confirmedAt: string | null;
@@ -425,6 +433,10 @@ export interface Invoice extends InvoiceRow {
   customer: PartyRef & { type: string; npwp: string; address: string; city: string; pic: string };
   version: number;
   createdBy: string | null;
+  /** Creator's user id; null for system documents. Preferred over the name for creator checks. */
+  createdById?: string | null;
+  /** When the document was created (ISO instant); the document date may differ. */
+  createdAt?: string;
   journal: string | null;
   lines: InvoiceLine[];
   payments: InvoicePayment[];
@@ -462,7 +474,7 @@ export function isPosted(status: InvStatus): boolean {
   return status === 'issued' || status === 'partial' || status === 'paid';
 }
 
-export function invPermissions(inv: Pick<Invoice, 'status' | 'approvalStatus' | 'createdBy' | 'paid' | 'credited'>, actor: Actor) {
+export function invPermissions(inv: Pick<Invoice, 'status' | 'approvalStatus' | 'createdBy' | 'createdById' | 'paid' | 'credited'>, actor: Actor) {
   const doc = approvable('INV', inv);
   const untouched = !Money.of(inv.paid).isPositive() && !Money.of(inv.credited).isPositive();
   const cancelByRole = isPosted(inv.status) ? isCreator(doc, actor) || actor.role === 'manager' : canEdit(doc, actor);

@@ -15,6 +15,7 @@ const kpis: DashboardKpis = {
   arOverdue: '88944038.00',
   overdueInvoiceCount: 3,
   apOutstanding: '117203846.00',
+  inventoryValue: '2116631525.00',
 };
 
 describe('periods', () => {
@@ -30,7 +31,7 @@ describe('periods', () => {
 
 describe('kpiCards', () => {
   it('shows the API numbers exactly, with change vs the previous month', () => {
-    const [ar, ap, sales, gp] = kpiCards({ period: '2026-10', kpis });
+    const [ar, ap, sales, inv] = kpiCards({ period: '2026-10', kpis });
     expect(ar).toMatchObject({
       value: 'Rp 88.944.038',
       delta: 'Rp 88.944.038',
@@ -49,13 +50,12 @@ describe('kpiCards', () => {
       deltaNote: 'vs September 2026',
       tone: 'up',
     });
-    expect(gp).toMatchObject({
-      label: 'Laba Kotor Oktober 2026',
-      value: 'Rp 4.547.998',
-      delta: '26,1%',
-      tone: 'up',
+    expect(inv).toMatchObject({
+      label: 'Total Inventory Value',
+      value: 'Rp 2.116.631.525',
+      deltaNote: 'posisi stok saat ini · harga rata-rata',
+      tone: 'muted',
     });
-    expect(gp.deltaNote).toContain('Rp 17.400.000');
   });
 
   it('handles no base to compare, falling sales, losses and nothing overdue', () => {
@@ -64,7 +64,6 @@ describe('kpiCards', () => {
       kpis: {
         ...kpis,
         salesChangePct: null,
-        grossMarginPct: null,
         overdueInvoiceCount: 0,
         arOverdue: '0',
       },
@@ -79,17 +78,11 @@ describe('kpiCards', () => {
       deltaNote: 'tidak ada penjualan Desember 2025',
       tone: 'muted',
     });
-    expect(none[3]).toMatchObject({
-      delta: '—',
-      deltaNote: 'belum ada pendapatan',
-      tone: 'muted',
-    });
     const down = kpiCards({
       period: '2026-06',
-      kpis: { ...kpis, salesChangePct: '-12.25', grossMarginPct: '-59.1' },
+      kpis: { ...kpis, salesChangePct: '-12.25' },
     });
     expect(down[2]).toMatchObject({ delta: '-12,3%', tone: 'down' });
-    expect(down[3]).toMatchObject({ delta: '-59,1%', tone: 'down' });
   });
 
   it('signs percentages', () => {

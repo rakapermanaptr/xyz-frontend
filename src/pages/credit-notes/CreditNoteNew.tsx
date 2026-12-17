@@ -163,7 +163,6 @@ export function CreditNoteNew({ v }: { v: CreditNoteNewVals }) {
                   cursor: 'pointer',
                 }}
               >
-                <option value="">Pilih dokumen...</option>
                 {v.cnRefOptions.map((o, i) => (
                   <option key={i} value={o.value}>
                     {o.label}

@@ -302,6 +302,7 @@ function AssetFormView({ v, asset, onReload }: ViewProps & { asset: FixedAsset |
   const [form, setForm] = useState<AssetForm>(() => (asset ? assetToForm(asset) : newAssetForm(localDateOf(new Date()), user?.branch ?? 'JKT')));
   const save = useSubmit(() => (asset ? assets.update(asset.code, form, asset.version) : assets.create(form)), {
     feedback,
+    values: form,
     onSuccess: (a) => {
       qc.setQueryData(assetKeys.detail(a.code), a);
       void qc.invalidateQueries({ queryKey: assetKeys.all });

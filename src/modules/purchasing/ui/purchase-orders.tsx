@@ -186,6 +186,7 @@ export function PurchaseOrderNewPage({ v }: ViewProps) {
     },
     {
       feedback,
+      values: withSupplier,
       onSuccess: ({ po, submitted, failed }) => {
         void qc.invalidateQueries({ queryKey: ['approvals'] });
         if (!failed) feedback.toast(submitted ? `${po.code} disubmit — menunggu persetujuan SPV` : `Draft ${po.code} disimpan`, 'success');
@@ -291,6 +292,7 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
   };
   const save = useSubmit(() => services.purchasing.updatePurchaseOrder(po.code, form!, po.version), {
     feedback,
+    values: form,
     onSuccess: (updated) => {
       qc.setQueryData(poKeys.detail(po.code), updated);
       refresh();
@@ -421,7 +423,7 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
     subFmt: formatRupiah(totals ? totals.subtotal.toString() : po.subtotal),
     ppnFmt: formatRupiah(totals ? totals.vat.toString() : po.vat),
     totalFmt: formatRupiah(totals ? totals.total.toString() : po.total),
-    log: logRows(timeline(events, { by: po.createdBy, date: po.date })),
+    log: logRows(timeline(events, { by: po.createdBy, date: po.date, at: po.createdAt })),
   };
 
   return (

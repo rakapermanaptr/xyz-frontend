@@ -159,6 +159,7 @@ function StockOpening() {
   const [result, setResult] = useState<OpeningStockResult | null>(null);
   const save = useSubmit((f: OpeningStockForm) => services.opening.importStock(f), {
     feedback,
+    values: form,
     onSuccess: (r) => {
       for (const key of OPENING_EFFECTS) void qc.invalidateQueries({ queryKey: key });
       setResult(r);
@@ -352,6 +353,7 @@ function GlOpening() {
   const [posted, setPosted] = useState<string | null>(null);
   const save = useSubmit(() => services.opening.importGl(form), {
     feedback,
+    values: form,
     onSuccess: (j) => {
       for (const key of OPENING_EFFECTS) void qc.invalidateQueries({ queryKey: key });
       setPosted(j.code);

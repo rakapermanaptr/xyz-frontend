@@ -102,6 +102,7 @@ export function CoaNewPage({ v }: ViewProps) {
   const { form, on } = useForm<AccountForm>({ code: '', name: '', type: 'Aset Lancar', normal: 'D' });
   const save = useSubmit(() => services.master.createAccount(form), {
     feedback,
+    values: form,
     duplicateField: 'code',
     onSuccess: (a) => {
       qc.invalidateQueries({ queryKey: accountKeys.all });

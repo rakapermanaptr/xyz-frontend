@@ -137,7 +137,8 @@ export function CreditNoteListPage({ v }: ViewProps) {
             setPage(1);
             logic.setState({ cnQuery: e.target.value });
           },
-          onAddCn: () => (can('invoice_ap', 'edit') ? logic.navigate('cn_new', { cnEditCode: '' }) : undefined),
+          canAddCn: can('invoice_ap', 'edit'),
+          onAddCn: () => logic.navigate('cn_new', { cnEditCode: '' }),
         }}
       />
       <Pagination meta={list.data?.meta} onPage={setPage} />
@@ -199,8 +200,8 @@ function CreditNoteDetailView({ v, cn, onReload }: ViewProps & { cn: CreditNote;
             badgeStyle: statusStyle(!draft, 12),
             amount: formatRupiah(cn.amount),
             refTotal: ref.data ? formatRupiah(ref.data.total) : '—',
-            sisaBefore: effect ? formatRupiah(effect.before) : '—',
-            sisaAfter: effect ? formatRupiah(Money.of(effect.after).isNegative() ? '0' : effect.after) : '—',
+            balance: (effect ?? balanceEffect(cn, '0')).map((r) => ({ label: r.label, value: effect ? formatRupiah(r.value) : '—' })),
+            journalTitle: cn.journal ? 'Jurnal Koreksi · ' + cn.journal.code : 'Jurnal Koreksi (Preview)',
             journal,
             canEdit: editable,
             canPost: editable,
@@ -263,6 +264,7 @@ function CreditNoteFormView({ v, cn, onReload }: ViewProps & { cn: CreditNote | 
   const remaining = current.data?.remaining ?? null;
   const save = useSubmit(() => (cn ? notes.update(cn.code, form, cn.version, remaining) : notes.create(form, remaining)), {
     feedback,
+    values: form,
     onSuccess: (n) => {
       qc.setQueryData(cnKeys.detail(n.code), n);
       void qc.invalidateQueries({ queryKey: cnKeys.all });

@@ -96,9 +96,8 @@ export function StockOpnameListPage({ v }: ViewProps) {
     by: o.by ?? '—',
     counted: formatDecimal(o.itemsCounted) + ' / ' + formatDecimal(o.itemsTotal),
     varCnt: formatDecimal(o.itemsWithVariance),
-    // The list endpoint has no variance value; it is on the detail page.
-    varFmt: 'lihat detail',
-    varStyle: 'font-size:12px; color:#94A3B8;',
+    varFmt: o.itemsCounted ? signedRupiah(o.varianceValue) : '—',
+    varStyle: "font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; color:" + (o.itemsCounted ? varColor(o.varianceValue) : '#CBD5E1') + ';',
     statusLabel: opnameBadge(o.status).label,
     rowStyle: sx.row(i),
     badgeStyle: sx.badge(opnameBadge(o.status)),
@@ -163,10 +162,12 @@ export function StockOpnameNewPage({ v }: ViewProps) {
   };
   const saveDraft = useSubmit(() => inventory.createOpname(form), {
     feedback,
+    values: form,
     onSuccess: (o) => done(o.code, o.code + ' disimpan sebagai Draft — mulai hitung dari halaman detail'),
   });
   const start = useSubmit(() => inventory.createAndStartOpname(form, edits), {
     feedback,
+    values: form,
     onSuccess: ({ opname, failure }) => {
       if (failure) {
         void qc.invalidateQueries({ queryKey: opnameKeys.all });
@@ -376,7 +377,7 @@ function OpnameDetail({
     panel,
     notice: <RejectionNotice rejection={o.approvalStatus === 'rejected' ? lastRejection(events) : null} />,
     steps: stepRows(opnameSteps(o.status)),
-    history: <ApprovalHistory entries={timeline(events, { by: o.createdBy, date: o.date })} loading={history.isLoading} />,
+    history: <ApprovalHistory entries={timeline(events, { by: o.createdBy, date: o.date, at: o.createdAt })} loading={history.isLoading} />,
   };
 
   const failed = start.banner ?? saveCounts.banner ?? saveHeader.banner ?? approval.banner;
