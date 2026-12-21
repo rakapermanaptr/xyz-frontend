@@ -23,11 +23,12 @@ import {
   validateOpeningStock,
 } from '../domain/opening-balances';
 import { BRANCH_OPTIONS } from '../domain/users';
+import { Icon } from '../../../shared/ui/Icon';
 
 /** Every key a go-live import moves: stock, movements, items' cost, journals and reports. */
 const OPENING_EFFECTS = [['stock'], ['stock-movements'], ['items'], ['journals'], ['reports'], ['dashboard']] as const;
 
-const CELL: CSSProperties = { ...INPUT, padding: '7px 9px', fontSize: 12.5 };
+const CELL: CSSProperties = { ...INPUT, padding: '8px 8px', fontSize: 13 };
 const NUM_CELL: CSSProperties = {
   ...CELL,
   textAlign: 'right',
@@ -38,8 +39,6 @@ const TH: CSSProperties = {
   padding: '8px 8px',
   fontSize: 11,
   fontWeight: 600,
-  textTransform: 'uppercase',
-  letterSpacing: 0.4,
   color: '#64748B',
 };
 const tab = (on: boolean): CSSProperties => ({
@@ -48,7 +47,7 @@ const tab = (on: boolean): CSSProperties => ({
   fontSize: 13,
   fontWeight: 600,
   padding: '8px 16px',
-  borderRadius: 7,
+  borderRadius: 8,
   cursor: 'pointer',
   background: on ? '#3B5BF6' : 'transparent',
   color: on ? '#fff' : '#64748B',
@@ -65,21 +64,20 @@ export function OpeningBalancePage() {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         <div>
           <h1
             style={{
               margin: 0,
-              fontSize: 23,
-              fontWeight: 700,
-              letterSpacing: -0.3,
+              fontSize: 24,
+              fontWeight: 600,
             }}
           >
             Saldo Awal (Go-live)
           </h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Impor sekali saat mulai memakai sistem · langsung diposting tanpa approval · tidak bisa dibatalkan dari layar ini
           </p>
         </div>
@@ -89,7 +87,7 @@ export function OpeningBalancePage() {
             gap: 4,
             background: '#fff',
             border: '1px solid #E2E8F0',
-            borderRadius: 9,
+            borderRadius: 8,
             padding: 4,
           }}
         >
@@ -106,9 +104,9 @@ export function OpeningBalancePage() {
           background: '#FFFBEB',
           border: '1px solid #FDE68A',
           borderRadius: 10,
-          padding: '10px 14px',
+          padding: '10px 16px',
           marginBottom: 16,
-          fontSize: 12.5,
+          fontSize: 13,
           color: '#92400E',
           lineHeight: 1.5,
         }}
@@ -198,7 +196,7 @@ function StockOpening() {
             color: '#166534',
           }}
         >
-          ✓ Diposting · dokumen {result.documents.join(', ')} · jurnal {result.journals.join(', ') || '—'}
+          <Icon name="check" size={14} stroke={2} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: 6 }} />Diposting · dokumen {result.documents.join(', ')} · jurnal {result.journals.join(', ') || '—'}
         </div>
       )}
       <div style={CARD}>
@@ -207,7 +205,7 @@ function StockOpening() {
             display: 'flex',
             gap: 16,
             alignItems: 'flex-end',
-            marginBottom: 14,
+            marginBottom: 16,
           }}
         >
           <label style={{ width: 200 }}>
@@ -274,7 +272,7 @@ function StockOpening() {
                     padding: '6px 8px',
                     textAlign: 'right',
                     fontFamily: MONO,
-                    fontSize: 12.5,
+                    fontSize: 13,
                   }}
                 >
                   {formatRupiah(stockLineValue(l).toString())}
@@ -297,7 +295,7 @@ function StockOpening() {
                         fontSize: 15,
                       }}
                     >
-                      ✕
+                      <Icon name="x" size={14} />
                     </button>
                   )}
                 </td>
@@ -390,7 +388,7 @@ function GlOpening() {
             alignItems: 'center',
           }}
         >
-          ✓ Jurnal saldo awal {posted} diposting.
+          <Icon name="check" size={14} stroke={2} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: 6 }} />Jurnal saldo awal {posted} diposting.
           <button
             onClick={() => logic.navigate('jurnal_detail', { jeSelected: posted })}
             style={{
@@ -413,7 +411,7 @@ function GlOpening() {
             display: 'grid',
             gridTemplateColumns: '200px 200px 1fr',
             gap: 16,
-            marginBottom: 14,
+            marginBottom: 16,
           }}
         >
           <label>
@@ -491,7 +489,7 @@ function GlOpening() {
                         fontSize: 15,
                       }}
                     >
-                      ✕
+                      <Icon name="x" size={14} />
                     </button>
                   )}
                 </td>
@@ -501,7 +499,7 @@ function GlOpening() {
               style={{
                 borderTop: '2px solid #E2E8F0',
                 fontFamily: MONO,
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 600,
               }}
             >
@@ -515,7 +513,7 @@ function GlOpening() {
                   color: t.balanced ? '#16A34A' : '#DC2626',
                 }}
               >
-                {t.balanced ? '✓ Seimbang' : 'Selisih ' + formatRupiah((t.diff.isNegative() ? t.diff.neg() : t.diff).toString())}
+                {t.balanced ? 'Seimbang' : 'Selisih ' + formatRupiah((t.diff.isNegative() ? t.diff.neg() : t.diff).toString())}
               </td>
             </tr>
           </tbody>

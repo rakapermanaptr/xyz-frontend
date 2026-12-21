@@ -32,8 +32,8 @@ export function Sidebar({ v }: { v: SidebarVals }) {
         style={{
           display: 'flex',
           alignItems: 'center',
-          gap: 11,
-          padding: '18px 18px 16px',
+          gap: 12,
+          padding: '20px 24px 16px',
           position: 'sticky',
           top: 0,
           background: '#0F1C2E',
@@ -50,9 +50,8 @@ export function Sidebar({ v }: { v: SidebarVals }) {
             alignItems: 'center',
             justifyContent: 'center',
             color: '#fff',
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 13,
-            letterSpacing: 0.5,
             flexShrink: 0,
           }}
         >
@@ -60,7 +59,7 @@ export function Sidebar({ v }: { v: SidebarVals }) {
         </div>
         <div style={{ lineHeight: '1.2' }}>
           <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>PT. XYZ</div>
-          <div style={{ color: '#94A3B8', fontSize: 11, letterSpacing: 0.3 }}>Trading System</div>
+          <div style={{ color: '#94A3B8', fontSize: 11 }}>Trading System</div>
         </div>
       </div>
       <nav style={{ padding: '4px 12px 24px', display: 'flex', flexDirection: 'column', gap: 2 }}>
@@ -70,10 +69,9 @@ export function Sidebar({ v }: { v: SidebarVals }) {
               <div
                 style={{
                   color: '#64748B',
-                  fontSize: 10.5,
+                  fontSize: 11,
                   fontWeight: 600,
-                  letterSpacing: 1.2,
-                  padding: '14px 8px 5px',
+                  padding: '20px 12px 8px',
                 }}
               >
                 {group.label}

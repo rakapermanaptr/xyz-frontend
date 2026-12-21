@@ -29,10 +29,10 @@ export function stepRows(steps: { label: string; state: StepState }[]) {
       hasConnector: !isLast,
       wrapStyle: isLast ? 'flex:0 0 auto;' : 'flex:1;',
       circleStyle:
-        "width:28px; height:28px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; font-family:'JetBrains Mono',monospace; background:" +
+        "width:28px; height:28px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; font-family:'JetBrains Mono',monospace; background:" +
         bg + '; color:' + fg + '; border:2px solid ' + bd + ';',
       labelStyle:
-        'font-size:12.5px; font-weight:' + (done || cur ? '600' : '500') + '; white-space:nowrap; color:' + (!rejected && (done || cur) ? '#1E293B' : '#94A3B8') + ';',
+        'font-size:13px; font-weight:' + (done || cur ? '600' : '500') + '; white-space:nowrap; color:' + (!rejected && (done || cur) ? '#1E293B' : '#94A3B8') + ';',
       connectorStyle:
         'flex:1; height:2px; border-radius:2px; margin:0 12px; min-width:18px; background:' + (done ? '#3B5BF6' : '#E2E8F0') + ';',
     };
@@ -46,7 +46,7 @@ export function logRows(entries: TimelineEntry[]) {
     who: e.who,
     when: e.when,
     dotStyle:
-      'width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:3px; background:' + DOT[e.tone] + '; box-shadow:0 0 0 3px ' + DOT[e.tone] + '22;',
+      'width:10px; height:10px; border-radius:50%; flex-shrink:0; margin-top:4px; background:' + DOT[e.tone] + '; box-shadow:0 0 0 3px ' + DOT[e.tone] + '22;',
     lineStyle: 'width:2px; flex:1; background:' + (i < entries.length - 1 ? '#E2E8F0' : 'transparent') + '; margin-top:2px;',
   }));
 }

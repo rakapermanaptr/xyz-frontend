@@ -169,6 +169,13 @@ export function millionsLabel(rupiah: number): string {
   return formatDecimal(jt.toFixed(Math.abs(jt) < 10 && jt !== 0 ? 1 : 0), 1) + 'jt';
 }
 
+/** Smallest round axis step (1, 2, 2.5, 3, 4, 5, 6, 8 × 10ⁿ) at or above `raw`, so ticks read as round amounts. */
+function niceStep(raw: number): number {
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  const f = raw / mag;
+  return ([1, 2, 2.5, 3, 4, 5, 6, 8, 10].find((s) => s >= f - 1e-9) ?? 10) * mag;
+}
+
 /**
  * SVG geometry of the 6-month line chart (viewBox 640×240). Plotting needs floats; the amounts
  * themselves are only rounded for the picture, never for any number shown as text. Negative
@@ -178,7 +185,7 @@ export function chartGeometry(months: MonthPoint[]): ChartGeometry {
   const rev = months.map((m) => Math.max(0, toDec(m.revenue).toNumber()));
   const cogs = months.map((m) => Math.max(0, toDec(m.cogs).toNumber()));
   const top = Math.max(...rev, ...cogs, 0);
-  const maxV = top > 0 ? top * 1.18 : 1_000_000;
+  const maxV = top > 0 ? niceStep((top * 1.05) / 4) * 4 : 4_000_000;
   const n = Math.max(months.length - 1, 1);
   const px = (i: number) => X0 + (X1 - X0) * (i / n);
   const py = (v: number) => Y1 - (Y1 - Y0) * (v / maxV);

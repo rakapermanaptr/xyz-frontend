@@ -32,6 +32,7 @@ import {
   type FixedAsset,
 } from '../domain/assets';
 import { assetKeys } from './keys';
+import { Icon } from '../../../shared/ui/Icon';
 
 
 function useAssets() {
@@ -39,13 +40,13 @@ function useAssets() {
 }
 
 const pill = (active: boolean) =>
-  'display:flex; align-items:center; gap:6px; border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 11px; border-radius:7px; cursor:pointer; white-space:nowrap; background:' +
+  'display:flex; align-items:center; gap:6px; border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 12px; border-radius:8px; cursor:pointer; white-space:nowrap; background:' +
   (active ? '#3B5BF6' : 'transparent') +
   '; color:' +
   (active ? '#fff' : '#64748B') +
   ';';
 const pillCount = (active: boolean) =>
-  "font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:600; padding:1px 6px; border-radius:20px; background:" +
+  "font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:1px 6px; border-radius:20px; background:" +
   (active ? 'rgba(255,255,255,.22)' : '#F1F5F9') +
   '; color:' +
   (active ? '#fff' : '#94A3B8') +
@@ -53,7 +54,7 @@ const pillCount = (active: boolean) =>
 const statusStyle = (fully: boolean, size: 11 | 12 = 11) =>
   'display:inline-block; font-size:' +
   size +
-  'px; font-weight:600; padding:3px ' +
+  'px; font-weight:600; padding:4px ' +
   (size === 11 ? 9 : 11) +
   'px; border-radius:20px; background:' +
   (fully ? '#F1F5F9; color:#64748B;' : '#DCFCE7; color:#16A34A;');
@@ -110,7 +111,7 @@ export function AssetListPage({ v }: ViewProps) {
             book: rp(a.bookValue),
             status: a.disposedAt ? 'Dilepas' : a.fullyDepreciated ? 'Susut Penuh' : 'Aktif',
             rowStyle: sx.row(i),
-            catStyle: 'display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:500; color:#475569;',
+            catStyle: 'display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:#475569;',
             dotStyle: 'width:8px; height:8px; border-radius:2px; background:' + (CATEGORY_COLOR[a.category] ?? '#64748B') + ';',
             statusStyle: statusStyle(a.fullyDepreciated || !!a.disposedAt),
             onDetail: () => logic.navigate('aset_detail', { asetSelected: a.code, asetSchedView: 'tahun' }),
@@ -150,9 +151,9 @@ function DepreciationPanel() {
   return (
     <>
       <ErrorBanner error={run.banner ?? runs.error} onClose={run.clearBanner} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: '#fff', border: '1px solid #E2E8F0', borderRadius: 10, padding: '10px 14px', marginBottom: 16 }}>
-        <span style={{ fontSize: 12.5, fontWeight: 600, color: '#475569' }}>Penyusutan bulanan</span>
-        <select value={period} onChange={(e) => setPeriod(e.target.value)} style={{ ...INPUT, width: 170, padding: '7px 10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: '#fff', border: '1px solid #E2E8F0', borderRadius: 10, padding: '10px 16px', marginBottom: 16 }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: '#475569' }}>Penyusutan bulanan</span>
+        <select value={period} onChange={(e) => setPeriod(e.target.value)} style={{ ...INPUT, width: 170, padding: '8px 10px' }}>
           {options.map((p) => (
             <option key={p} value={p}>
               {monthLabel(p, true)}
@@ -160,17 +161,17 @@ function DepreciationPanel() {
           ))}
         </select>
         {done.length > 0 ? (
-          <span style={{ fontSize: 12.5, color: '#15803D' }}>
-            ✓ Sudah dijalankan · {done.map((r) => r.branch + ' ' + r.journal + ' (' + rp(r.amount) + ')').join(' · ')} · {formatInstant(done[0].createdAt)}
+          <span style={{ fontSize: 13, color: '#15803D' }}>
+            <Icon name="check" size={14} stroke={2} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: 6 }} />Sudah dijalankan · {done.map((r) => r.branch + ' ' + r.journal + ' (' + rp(r.amount) + ')').join(' · ')} · {formatInstant(done[0].createdAt)}
           </span>
         ) : (
-          <span style={{ fontSize: 12.5, color: '#94A3B8' }}>Belum dijalankan — membuat satu jurnal penyusutan per cabang, tanggal akhir bulan.</span>
+          <span style={{ fontSize: 13, color: '#94A3B8' }}>Belum dijalankan — membuat satu jurnal penyusutan per cabang, tanggal akhir bulan.</span>
         )}
         <div style={{ flex: 1 }} />
         <button
           disabled={run.busy || done.length > 0 || runs.isLoading}
           onClick={() => void run.run()}
-          style={{ ...BTN_PRIMARY, padding: '7px 14px', opacity: run.busy || done.length > 0 || runs.isLoading ? 0.5 : 1 }}
+          style={{ ...BTN_PRIMARY, padding: '8px 16px', opacity: run.busy || done.length > 0 || runs.isLoading ? 0.5 : 1 }}
         >
           Jalankan Penyusutan
         </button>
@@ -200,8 +201,8 @@ export function AssetDetailPage({ v }: ViewProps) {
   const yearOpen = openingValues(yearRows, a.cost);
   const monthRows = byMonth.data?.rows ?? [];
   const monthOpen = openingValues(monthRows, a.cost);
-  const tabOn = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 13px; border-radius:6px; cursor:pointer; background:#fff; color:#1E293B; box-shadow:0 1px 2px rgba(15,23,42,.08);';
-  const tabOff = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 13px; border-radius:6px; cursor:pointer; background:transparent; color:#64748B;';
+  const tabOn = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 12px; border-radius:6px; cursor:pointer; background:#fff; color:#1E293B; box-shadow:0 1px 2px rgba(15,23,42,.08);';
+  const tabOff = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 12px; border-radius:6px; cursor:pointer; background:transparent; color:#64748B;';
 
   return (
     <>
@@ -215,8 +216,8 @@ export function AssetDetailPage({ v }: ViewProps) {
             cat: a.category,
             life: a.lifeYears,
             abbr: a.category.slice(0, 2).toUpperCase(),
-            avatarStyle: 'width:54px; height:54px; border-radius:13px; background:' + col + '1A; color:' + col + '; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:17px; flex-shrink:0;',
-            catStyle: 'display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:600; padding:3px 11px; border-radius:20px; background:' + col + '1A; color:' + col + ';',
+            avatarStyle: 'width:54px; height:54px; border-radius:12px; background:' + col + '1A; color:' + col + '; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:16px; flex-shrink:0;',
+            catStyle: 'display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:600; padding:4px 12px; border-radius:20px; background:' + col + '1A; color:' + col + ';',
             statusStyle: statusStyle(fully || !!a.disposedAt, 12),
             statusLabel: a.disposedAt ? 'Dilepas ' + formatLocalDate(a.disposedAt) : fully ? 'Susut Penuh' : 'Aktif',
           },

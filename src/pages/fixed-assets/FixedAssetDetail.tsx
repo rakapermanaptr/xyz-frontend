@@ -63,7 +63,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar aset
@@ -82,7 +82,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
           <div style={css(v.adHeader.avatarStyle)}>{v.adHeader.abbr}</div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-              <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: -0.3 }}>
+              <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>
                 {v.adHeader.name}
               </h1>
               <span style={css(v.adHeader.catStyle)}>{v.adHeader.cat}</span>
@@ -107,8 +107,8 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
-              padding: '10px 18px',
+              borderRadius: 8,
+              padding: '10px 20px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -126,15 +126,15 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Informasi Aset</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 16 }}>Informasi Aset</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {v.adInfo.map((f, i) => (
                 <div
                   key={i}
-                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}
+                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}
                 >
                   <span style={{ color: '#94A3B8' }}>{f.label}</span>
                   <span style={{ fontWeight: 500, textAlign: 'right' }}>{f.value}</span>
@@ -147,15 +147,15 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Dasar Penyusutan</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 16 }}>Dasar Penyusutan</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {v.adBasis.map((f, i) => (
                 <div
                   key={i}
-                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}
+                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}
                 >
                   <span style={{ color: '#94A3B8' }}>{f.label}</span>
                   <span
@@ -166,8 +166,8 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                 </div>
               ))}
             </div>
-            <div style={{ height: 1, background: '#EEF2F6', margin: '14px 0' }} />
-            <div style={{ fontSize: 11.5, lineHeight: '1.6', color: '#94A3B8' }}>
+            <div style={{ height: 1, background: '#EEF2F6', margin: '16px 0' }} />
+            <div style={{ fontSize: 12, lineHeight: '1.6', color: '#94A3B8' }}>
               Penyusutan / tahun = (Harga Perolehan − Nilai Residu) ÷ Umur Ekonomis
             </div>
           </div>
@@ -181,24 +181,23 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                   background: '#fff',
                   border: '1px solid #E2E8F0',
                   borderRadius: 12,
-                  padding: '16px 18px',
+                  padding: '16px 20px',
                 }}
               >
-                <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
+                <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
                 <div
                   style={{
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 18,
                     fontWeight: 600,
-                    letterSpacing: -0.5,
-                    marginTop: 9,
+                    marginTop: 8,
                     color: '#1E293B',
                     whiteSpace: 'nowrap',
                   }}
                 >
                   {s.value}
                 </div>
-                <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
+                <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
               </div>
             ))}
           </div>
@@ -207,7 +206,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
             <div
@@ -230,8 +229,8 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
               style={{
                 display: 'flex',
                 justifyContent: 'space-between',
-                marginTop: 9,
-                fontSize: 11.5,
+                marginTop: 8,
+                fontSize: 12,
                 color: '#94A3B8',
               }}
             >
@@ -244,7 +243,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
           >
             <div
               style={{
-                padding: '14px 20px',
+                padding: '16px 20px',
                 borderBottom: '1px solid #EEF2F6',
                 display: 'flex',
                 alignItems: 'center',
@@ -255,7 +254,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
             >
               <span style={{ fontSize: 14, fontWeight: 600 }}>Jadwal Penyusutan — Garis Lurus</span>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <div style={{ display: 'flex', gap: 4, background: '#F1F5F9', borderRadius: 8, padding: 3 }}>
+                <div style={{ display: 'flex', gap: 4, background: '#F1F5F9', borderRadius: 8, padding: 4 }}>
                   <button onClick={v.setSchedTahun} style={css(v.schedTahunStyle)}>
                     Tahunan
                   </button>
@@ -263,7 +262,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                     Bulanan
                   </button>
                 </div>
-                <span style={{ fontSize: 11.5, color: '#94A3B8' }}>{v.adHeader.life} tahun</span>
+                <span style={{ fontSize: 12, color: '#94A3B8' }}>{v.adHeader.life} tahun</span>
               </div>
             </div>
             <div style={{ overflowX: 'auto', maxHeight: 420, overflowY: 'auto' }}>
@@ -277,8 +276,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 20px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -290,8 +287,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 12px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -303,8 +298,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 12px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -316,8 +309,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 12px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -329,8 +320,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 20px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -341,7 +330,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                   <tbody>
                     {v.adSchedule.map((r, i) => (
                       <tr key={i} style={css(r.rowStyle)}>
-                        <td style={{ padding: '10px 20px', fontSize: 12.5 }}>
+                        <td style={{ padding: '10px 20px', fontSize: 13 }}>
                           <span style={{ fontWeight: 600 }}>{r.year}</span>{' '}
                           <span
                             style={{
@@ -358,7 +347,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                             padding: '10px 12px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: '#64748B',
                           }}
                         >
@@ -369,7 +358,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                             padding: '10px 12px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: '#B45309',
                           }}
                         >
@@ -380,7 +369,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                             padding: '10px 12px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: '#64748B',
                           }}
                         >
@@ -391,7 +380,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                             padding: '10px 20px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
-                            fontSize: 12.5,
+                            fontSize: 13,
                             fontWeight: 600,
                           }}
                         >
@@ -412,8 +401,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 20px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -425,8 +412,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 12px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -438,8 +423,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 12px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -451,8 +434,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 12px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -464,8 +445,6 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                           padding: '10px 20px',
                           fontSize: 11,
                           fontWeight: 600,
-                          textTransform: 'uppercase',
-                          letterSpacing: 0.4,
                           color: '#64748B',
                         }}
                       >
@@ -476,14 +455,14 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                   <tbody>
                     {v.adScheduleMonthly.map((r, i) => (
                       <tr key={i} style={css(r.rowStyle)}>
-                        <td style={{ padding: '9px 20px', fontSize: 12 }}>
+                        <td style={{ padding: '8px 20px', fontSize: 12 }}>
                           <span style={{ fontWeight: 600 }}>{r.label}</span>{' '}
                           {r.isCurrent && (
                             <span
                               style={{
                                 color: '#3B5BF6',
                                 fontFamily: "'JetBrains Mono',monospace",
-                                fontSize: 10.5,
+                                fontSize: 11,
                                 fontWeight: 600,
                               }}
                             >
@@ -493,7 +472,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         </td>
                         <td
                           style={{
-                            padding: '9px 12px',
+                            padding: '8px 12px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
                             fontSize: 12,
@@ -504,7 +483,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         </td>
                         <td
                           style={{
-                            padding: '9px 12px',
+                            padding: '8px 12px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
                             fontSize: 12,
@@ -515,7 +494,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         </td>
                         <td
                           style={{
-                            padding: '9px 12px',
+                            padding: '8px 12px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
                             fontSize: 12,
@@ -526,7 +505,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         </td>
                         <td
                           style={{
-                            padding: '9px 20px',
+                            padding: '8px 20px',
                             textAlign: 'right',
                             fontFamily: "'JetBrains Mono',monospace",
                             fontSize: 12,

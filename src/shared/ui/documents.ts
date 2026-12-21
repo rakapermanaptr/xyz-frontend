@@ -9,7 +9,7 @@ export function inp(bad: boolean, align: 'right' | 'left' = 'right'): string {
   return (
     "width:100%; box-sizing:border-box; font-family:'JetBrains Mono',monospace; font-size:13px; text-align:" +
     align +
-    '; padding:7px 9px; border:1px solid ' +
+    '; padding:8px 8px; border:1px solid ' +
     (bad ? '#DC2626' : '#E2E8F0') +
     '; border-radius:6px; background:' +
     (bad ? '#FEF2F2' : '#fff') +

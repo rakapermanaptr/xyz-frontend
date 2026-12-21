@@ -1,5 +1,6 @@
 import type { FieldEvent } from '../../logic/types';
 import { css } from '../../lib/css';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface GoodsReceiptDetailVals {
   grnD: {
@@ -55,7 +56,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -66,7 +67,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
@@ -74,9 +75,8 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
             <h1
               style={{
                 margin: 0,
-                fontSize: 23,
-                fontWeight: 700,
-                letterSpacing: -0.3,
+                fontSize: 24,
+                fontWeight: 600,
                 fontFamily: "'JetBrains Mono',monospace",
                 whiteSpace: 'nowrap',
               }}
@@ -85,7 +85,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
             </h1>
             <span style={css(grnD.badgeStyle)}>{grnD.statusLabel}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             {grnD.sup} · dari{' '}
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>{grnD.po}</span>
           </p>
@@ -97,8 +97,8 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -114,8 +114,8 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
                 background: '#3B5BF6',
                 color: '#fff',
                 border: 'none',
-                borderRadius: 7,
-                padding: '10px 18px',
+                borderRadius: 8,
+                padding: '10px 20px',
                 fontFamily: 'inherit',
                 fontSize: 13,
                 fontWeight: 600,
@@ -135,8 +135,8 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
             gap: 10,
             background: '#ECFEFF',
             border: '1px solid #A5F3FC',
-            borderRadius: 9,
-            padding: '11px 16px',
+            borderRadius: 8,
+            padding: '12px 16px',
             marginBottom: 16,
           }}
         >
@@ -151,7 +151,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 11,
-              fontWeight: 700,
+              fontWeight: 600,
               flexShrink: 0,
             }}
           >
@@ -168,11 +168,11 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 9,
+            gap: 8,
             background: '#DCFCE7',
             border: '1px solid #86EFAC',
-            borderRadius: 9,
-            padding: '11px 16px',
+            borderRadius: 8,
+            padding: '12px 16px',
             marginBottom: 16,
           }}
         >
@@ -187,11 +187,11 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 12,
-              fontWeight: 700,
+              fontWeight: 600,
               flexShrink: 0,
             }}
           >
-            ✓
+            <Icon name="check" size={14} stroke={2} />
           </span>
           <span style={{ fontSize: 13, color: '#15803D', fontWeight: 500 }}>
             GRN ini sudah dikonfirmasi — stok dan jurnal penerimaan telah diperbarui.
@@ -203,20 +203,18 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           background: '#fff',
           border: '1px solid #E2E8F0',
           borderRadius: 12,
-          padding: '18px 22px',
+          padding: '20px 24px',
           marginBottom: 16,
           display: 'grid',
           gridTemplateColumns: 'repeat(4,1fr)',
-          gap: 18,
+          gap: 20,
         }}
       >
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
               marginBottom: 4,
             }}
           >
@@ -225,7 +223,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           <div
             style={{
               fontFamily: "'JetBrains Mono',monospace",
-              fontSize: 13.5,
+              fontSize: 14,
               fontWeight: 600,
               color: '#3B5BF6',
             }}
@@ -236,44 +234,38 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
               marginBottom: 4,
             }}
           >
             Supplier
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{grnD.sup}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{grnD.sup}</div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
               marginBottom: 4,
             }}
           >
             Tanggal Terima
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{grnD.date}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{grnD.date}</div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
               marginBottom: 4,
             }}
           >
             Diterima Oleh
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{grnD.by}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{grnD.by}</div>
         </div>
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
@@ -283,11 +275,9 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               <th
                 style={{
                   textAlign: 'left',
-                  padding: '11px 20px',
+                  padding: '12px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -296,11 +286,9 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               <th
                 style={{
                   textAlign: 'right',
-                  padding: '11px 12px',
+                  padding: '12px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -309,11 +297,9 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               <th
                 style={{
                   textAlign: 'right',
-                  padding: '11px 12px',
+                  padding: '12px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: 160,
                 }}
@@ -323,11 +309,9 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               <th
                 style={{
                   textAlign: 'right',
-                  padding: '11px 12px',
+                  padding: '12px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -336,11 +320,9 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               <th
                 style={{
                   textAlign: 'center',
-                  padding: '11px 20px',
+                  padding: '12px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -351,15 +333,15 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           <tbody>
             {grnD.rows.map((r, i) => (
               <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                <td style={{ padding: '11px 20px' }}>
+                <td style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
-                  <div style={{ fontSize: 11.5, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
+                  <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {r.code}
                   </div>
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 13,
@@ -368,7 +350,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
                 >
                   {r.qtyPo}
                 </td>
-                <td style={{ padding: '9px 12px', textAlign: 'right' }}>
+                <td style={{ padding: '8px 12px', textAlign: 'right' }}>
                   {r.editable ? (
                     <input type="number" value={r.rec} onChange={r.onRec} style={css(r.recStyle)} />
                   ) : null}{' '}
@@ -378,10 +360,10 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
                     </span>
                   ) : null}
                 </td>
-                <td style={{ padding: '11px 12px', textAlign: 'right' }}>
+                <td style={{ padding: '12px 12px', textAlign: 'right' }}>
                   <span style={css(r.selStyle)}>{r.selisih}</span>
                 </td>
-                <td style={{ padding: '11px 20px', textAlign: 'center' }}>
+                <td style={{ padding: '12px 20px', textAlign: 'center' }}>
                   <span style={css(r.statusStyle)}>{r.statusText}</span>
                 </td>
               </tr>
@@ -389,7 +371,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           </tbody>
           <tfoot>
             <tr style={{ background: '#F8FAFC', borderTop: '2px solid #E2E8F0' }}>
-              <td style={{ padding: '12px 20px', fontSize: 12.5, fontWeight: 700, color: '#475569' }}>
+              <td style={{ padding: '12px 20px', fontSize: 13, fontWeight: 600, color: '#475569' }}>
                 TOTAL
               </td>
               <td

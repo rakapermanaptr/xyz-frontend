@@ -56,7 +56,7 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -66,14 +66,14 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
           style={{
             width: 54,
             height: 54,
-            borderRadius: 13,
+            borderRadius: 12,
             flexShrink: 0,
             background: '#3B5BF6',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             color: '#fff',
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 18,
             fontFamily: "'JetBrains Mono',monospace",
           }}
@@ -82,7 +82,7 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
         </div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: -0.3 }}>{custD.name}</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{custD.name}</h1>
             <span style={css(custD.typeStyle)}>{custD.type}</span>
           </div>
           <p
@@ -109,15 +109,15 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Informasi Customer</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 16 }}>Informasi Customer</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {custD.fields.map((f, i) => (
                 <div
                   key={i}
-                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}
+                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}
                 >
                   <span style={{ color: '#94A3B8' }}>{f.label}</span>
                   <span style={{ fontWeight: 500, textAlign: 'right' }}>{f.value}</span>
@@ -130,15 +130,15 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
               display: 'flex',
               flexDirection: 'column',
-              gap: 14,
+              gap: 16,
             }}
           >
             <div>
               <div
-                style={{ fontSize: 11.5, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: 0.4 }}
+                style={{ fontSize: 12, color: '#94A3B8' }}
               >
                 Limit Kredit
               </div>
@@ -155,7 +155,7 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
             </div>
             <div>
               <div
-                style={{ fontSize: 11.5, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: 0.4 }}
+                style={{ fontSize: 12, color: '#94A3B8' }}
               >
                 Piutang Berjalan
               </div>
@@ -178,7 +178,7 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
         >
           <div
             style={{
-              padding: '14px 20px',
+              padding: '16px 20px',
               borderBottom: '1px solid #EEF2F6',
               display: 'flex',
               alignItems: 'center',
@@ -200,8 +200,6 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                       padding: '10px 20px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -213,8 +211,6 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -226,8 +222,6 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -239,8 +233,6 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -252,8 +244,6 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                       padding: '10px 20px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -265,19 +255,19 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                 {custD.invRows.map((row, i) => (
                   <Fragment key={i}>
                     <tr style={css(row.rowStyle)}>
-                      <td style={{ padding: '11px 20px' }}>
+                      <td style={{ padding: '12px 20px' }}>
                         <button
                           onClick={row.onToggle}
                           style={{
                             display: 'inline-flex',
                             alignItems: 'center',
-                            gap: 7,
+                            gap: 8,
                             background: 'none',
                             border: 'none',
                             padding: 0,
                             cursor: 'pointer',
                             fontFamily: "'JetBrains Mono',monospace",
-                            fontSize: 12.5,
+                            fontSize: 13,
                             color: '#3B5BF6',
                             fontWeight: 500,
                           }}
@@ -286,29 +276,29 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                           {row.code}
                         </button>
                       </td>
-                      <td style={{ padding: '11px 12px', fontSize: 12.5, color: '#64748B' }}>{row.date}</td>
+                      <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{row.date}</td>
                       <td
                         style={{
-                          padding: '11px 12px',
+                          padding: '12px 12px',
                           textAlign: 'right',
                           fontFamily: "'JetBrains Mono',monospace",
-                          fontSize: 12.5,
+                          fontSize: 13,
                         }}
                       >
                         {row.total}
                       </td>
                       <td
                         style={{
-                          padding: '11px 12px',
+                          padding: '12px 12px',
                           textAlign: 'right',
                           fontFamily: "'JetBrains Mono',monospace",
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: 600,
                         }}
                       >
                         {row.sisa}
                       </td>
-                      <td style={{ padding: '11px 20px' }}>
+                      <td style={{ padding: '12px 20px' }}>
                         <span style={css(row.badgeStyle)}>{row.statusLabel}</span>
                       </td>
                     </tr>
@@ -320,8 +310,6 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                               style={{
                                 fontSize: 11,
                                 fontWeight: 600,
-                                textTransform: 'uppercase',
-                                letterSpacing: 0.4,
                                 color: '#94A3B8',
                                 margin: '10px 0 8px',
                               }}
@@ -343,11 +331,9 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                                   <th
                                     style={{
                                       textAlign: 'left',
-                                      padding: '8px 14px',
-                                      fontSize: 10.5,
+                                      padding: '8px 16px',
+                                      fontSize: 11,
                                       fontWeight: 600,
-                                      textTransform: 'uppercase',
-                                      letterSpacing: 0.4,
                                       color: '#64748B',
                                     }}
                                   >
@@ -357,10 +343,8 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                                     style={{
                                       textAlign: 'right',
                                       padding: '8px 12px',
-                                      fontSize: 10.5,
+                                      fontSize: 11,
                                       fontWeight: 600,
-                                      textTransform: 'uppercase',
-                                      letterSpacing: 0.4,
                                       color: '#64748B',
                                     }}
                                   >
@@ -370,10 +354,8 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                                     style={{
                                       textAlign: 'right',
                                       padding: '8px 12px',
-                                      fontSize: 10.5,
+                                      fontSize: 11,
                                       fontWeight: 600,
-                                      textTransform: 'uppercase',
-                                      letterSpacing: 0.4,
                                       color: '#64748B',
                                     }}
                                   >
@@ -382,11 +364,9 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                                   <th
                                     style={{
                                       textAlign: 'right',
-                                      padding: '8px 14px',
-                                      fontSize: 10.5,
+                                      padding: '8px 16px',
+                                      fontSize: 11,
                                       fontWeight: 600,
-                                      textTransform: 'uppercase',
-                                      letterSpacing: 0.4,
                                       color: '#64748B',
                                     }}
                                   >
@@ -397,8 +377,8 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                               <tbody>
                                 {row.items.map((li, j) => (
                                   <tr key={j} style={{ borderTop: '1px solid #F1F5F9' }}>
-                                    <td style={{ padding: '8px 14px' }}>
-                                      <div style={{ fontSize: 12.5, fontWeight: 500 }}>{li.name}</div>
+                                    <td style={{ padding: '8px 16px' }}>
+                                      <div style={{ fontSize: 13, fontWeight: 500 }}>{li.name}</div>
                                       <div
                                         style={{
                                           fontSize: 11,
@@ -434,7 +414,7 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                                     </td>
                                     <td
                                       style={{
-                                        padding: '8px 14px',
+                                        padding: '8px 16px',
                                         textAlign: 'right',
                                         fontFamily: "'JetBrains Mono',monospace",
                                         fontSize: 12,
@@ -451,9 +431,9 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                                   <td
                                     colSpan={3}
                                     style={{
-                                      padding: '8px 14px',
+                                      padding: '8px 16px',
                                       textAlign: 'right',
-                                      fontSize: 11.5,
+                                      fontSize: 12,
                                       fontWeight: 600,
                                       color: '#64748B',
                                     }}
@@ -462,11 +442,11 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
                                   </td>
                                   <td
                                     style={{
-                                      padding: '8px 14px',
+                                      padding: '8px 16px',
                                       textAlign: 'right',
                                       fontFamily: "'JetBrains Mono',monospace",
                                       fontSize: 12,
-                                      fontWeight: 700,
+                                      fontWeight: 600,
                                       color: '#1E293B',
                                     }}
                                   >

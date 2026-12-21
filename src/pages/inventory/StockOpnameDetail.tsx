@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { FieldEvent } from '../../logic/types';
 import { css } from '../../lib/css';
+import { Glyph } from '../../shared/ui/Icon';
 
 export interface StockOpnameDetailVals {
   opnD: {
@@ -67,7 +68,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -86,9 +87,8 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
             <h1
               style={{
                 margin: 0,
-                fontSize: 23,
-                fontWeight: 700,
-                letterSpacing: -0.3,
+                fontSize: 24,
+                fontWeight: 600,
                 fontFamily: "'JetBrains Mono',monospace",
                 whiteSpace: 'nowrap',
               }}
@@ -97,7 +97,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
             </h1>
             <span style={css(opnD.badgeStyle)}>{opnD.statusLabel}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             {opnD.wh} · {opnD.date}
           </p>
         </div>
@@ -110,15 +110,15 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
             background: '#fff',
             border: '1px solid #E2E8F0',
             borderRadius: 12,
-            padding: '16px 22px',
+            padding: '16px 24px',
             marginBottom: 16,
             display: 'flex',
             alignItems: 'center',
           }}
         >
           {opnD.steps.map((st, i) => (
-            <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 9 }}>
-              <span style={css(st.circleStyle)}>{st.icon}</span>
+            <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
               <span style={css(st.labelStyle)}>{st.label}</span>
               {st.hasConnector && <span style={css(st.connectorStyle)} />}
             </div>
@@ -128,35 +128,35 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
       {opnD.panel}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 16 }}>
         <div
-          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 18px' }}
+          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 20px' }}
         >
-          <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>Item Dihitung</div>
+          <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>Item Dihitung</div>
           <div
-            style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 18, fontWeight: 600, marginTop: 9 }}
+            style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 18, fontWeight: 600, marginTop: 8 }}
           >
             {opnD.countedFmt}
           </div>
         </div>
         <div
-          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 18px' }}
+          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 20px' }}
         >
-          <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>Item Selisih</div>
+          <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>Item Selisih</div>
           <div
-            style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 18, fontWeight: 600, marginTop: 9 }}
+            style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 18, fontWeight: 600, marginTop: 8 }}
           >
             {opnD.varCntFmt}
           </div>
         </div>
         <div
-          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 18px' }}
+          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 20px' }}
         >
-          <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>Nilai Penyesuaian</div>
+          <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>Nilai Penyesuaian</div>
           <div
             style={{
               fontFamily: "'JetBrains Mono',monospace",
               fontSize: 18,
               fontWeight: 600,
-              marginTop: 9,
+              marginTop: 8,
               color: opnD.varValColor,
             }}
           >
@@ -164,15 +164,15 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
           </div>
         </div>
         <div
-          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 18px' }}
+          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 20px' }}
         >
-          <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>Petugas</div>
-          <div style={{ fontSize: 14, fontWeight: 600, marginTop: 11 }}>{opnD.by}</div>
+          <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>Petugas</div>
+          <div style={{ fontSize: 14, fontWeight: 600, marginTop: 12 }}>{opnD.by}</div>
         </div>
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div
-          style={{ padding: '14px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
+          style={{ padding: '16px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
         >
           Hasil Hitung Fisik
         </div>
@@ -185,8 +185,6 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -198,8 +196,6 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -211,8 +207,6 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -224,8 +218,6 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -237,8 +229,6 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -249,7 +239,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
           <tbody>
             {opnD.rows.map((r, i) => (
               <tr key={i} style={css(r.rowStyle)}>
-                <td style={{ padding: '11px 20px' }}>
+                <td style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                   <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {r.code} · {r.uom}
@@ -257,10 +247,10 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: '#64748B',
                   }}
                 >
@@ -268,10 +258,10 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: 600,
                   }}
                 >
@@ -287,12 +277,12 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                     r.phys
                   )}
                 </td>
-                <td style={{ padding: '11px 12px' }}>
+                <td style={{ padding: '12px 12px' }}>
                   <div style={css(r.selStyle)}>{r.selFmt}</div>
                 </td>
                 <td
                   style={{
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 12,

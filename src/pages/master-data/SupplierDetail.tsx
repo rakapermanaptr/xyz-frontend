@@ -45,7 +45,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -55,14 +55,14 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
           style={{
             width: 54,
             height: 54,
-            borderRadius: 13,
+            borderRadius: 12,
             flexShrink: 0,
             background: '#0F1C2E',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
             color: '#fff',
-            fontWeight: 700,
+            fontWeight: 600,
             fontSize: 18,
             fontFamily: "'JetBrains Mono',monospace",
           }}
@@ -71,7 +71,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
         </div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: -0.3 }}>{supD.name}</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{supD.name}</h1>
             <span style={css(supD.catStyle)}>{supD.cat}</span>
           </div>
           <p
@@ -93,15 +93,15 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Informasi Supplier</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 16 }}>Informasi Supplier</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {supD.fields.map((f, i) => (
                 <div
                   key={i}
-                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}
+                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}
                 >
                   <span style={{ color: '#94A3B8' }}>{f.label}</span>
                   <span style={{ fontWeight: 500, textAlign: 'right' }}>{f.value}</span>
@@ -114,15 +114,15 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
               display: 'flex',
               flexDirection: 'column',
-              gap: 14,
+              gap: 16,
             }}
           >
             <div>
               <div
-                style={{ fontSize: 11.5, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: 0.4 }}
+                style={{ fontSize: 12, color: '#94A3B8' }}
               >
                 Hutang Berjalan
               </div>
@@ -140,7 +140,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
             </div>
             <div>
               <div
-                style={{ fontSize: 11.5, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: 0.4 }}
+                style={{ fontSize: 12, color: '#94A3B8' }}
               >
                 Jumlah Tagihan
               </div>
@@ -162,7 +162,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
         >
           <div
             style={{
-              padding: '14px 20px',
+              padding: '16px 20px',
               borderBottom: '1px solid #EEF2F6',
               display: 'flex',
               alignItems: 'center',
@@ -182,8 +182,6 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                       padding: '10px 20px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -195,8 +193,6 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -208,8 +204,6 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -221,8 +215,6 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -234,8 +226,6 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                       padding: '10px 20px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -248,9 +238,9 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                   <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
                     <td
                       style={{
-                        padding: '11px 20px',
+                        padding: '12px 20px',
                         fontFamily: "'JetBrains Mono',monospace",
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: '#3B5BF6',
                         fontWeight: 500,
                       }}
@@ -259,7 +249,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                     </td>
                     <td
                       style={{
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         fontFamily: "'JetBrains Mono',monospace",
                         fontSize: 12,
                         color: '#64748B',
@@ -269,26 +259,26 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                     </td>
                     <td
                       style={{
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         textAlign: 'right',
                         fontFamily: "'JetBrains Mono',monospace",
-                        fontSize: 12.5,
+                        fontSize: 13,
                       }}
                     >
                       {b.total}
                     </td>
                     <td
                       style={{
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         textAlign: 'right',
                         fontFamily: "'JetBrains Mono',monospace",
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: 600,
                       }}
                     >
                       {b.sisa}
                     </td>
-                    <td style={{ padding: '11px 20px' }}>
+                    <td style={{ padding: '12px 20px' }}>
                       <span style={css(b.badgeStyle)}>{b.statusLabel}</span>
                     </td>
                   </tr>

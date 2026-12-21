@@ -91,7 +91,7 @@ export function AppView({ v: base }: ViewProps) {
         {/* TOPBAR */}
         <Header v={v} />
         {/* CONTENT */}
-        <main style={{ flex: 1, overflowY: 'auto', padding: '26px 30px 60px' }}>
+        <main style={{ flex: 1, overflowY: 'auto', padding: '28px 32px 60px' }}>
           {/* DASHBOARD */}
           {v.isForbidden && <StatePage kind="forbidden" onBack={v.gotoDashboard} />}
           {v.isDashboard && <DashboardPage v={v} />}

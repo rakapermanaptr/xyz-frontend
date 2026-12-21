@@ -116,23 +116,23 @@ describe('chartGeometry', () => {
       { x: '338.0', label: 'Jun' },
       { x: '626.0', label: 'Jul' },
     ]);
-    // 100 jt scaled against 118 jt: y = 210 − 192 × 100/118
+    // 100 jt scaled against a round 120 jt axis: y = 210 − 192 × 100/120
     expect(g.revDots[1]).toEqual({
       cx: '338.0',
-      cy: (210 - (192 * 100) / 118).toFixed(1),
+      cy: (210 - (192 * 100) / 120).toFixed(1),
     });
     // negative revenue (net returns) sits on the baseline
     expect(g.revDots[2].cy).toBe('210.0');
     expect(g.revPoly.split(' ')).toHaveLength(3);
     expect(g.revArea.startsWith('M50.0,210.0')).toBe(true);
     expect(g.revArea.endsWith('Z')).toBe(true);
-    expect(g.yTicks.map((t) => t.label)).toEqual(['0jt', '30jt', '59jt', '89jt', '118jt']);
+    expect(g.yTicks.map((t) => t.label)).toEqual(['0jt', '30jt', '60jt', '90jt', '120jt']);
   });
 
   it('draws an empty, flat chart when there is nothing to plot', () => {
     const g = chartGeometry(months.slice(0, 1));
     expect(g.revDots).toEqual([{ cx: '50.0', cy: '210.0' }]);
-    expect(g.yTicks[4].label).toBe('1jt');
+    expect(g.yTicks[4].label).toBe('4jt');
     expect(chartGeometry([]).revArea).toBe('');
   });
 

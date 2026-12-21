@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import type { FieldEvent } from '../../logic/types';
 import { css } from '../../lib/css';
+import { Glyph } from '../../shared/ui/Icon';
 
 export interface SalesOrderDetailVals {
   soD: {
@@ -78,7 +79,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -97,9 +98,8 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
             <h1
               style={{
                 margin: 0,
-                fontSize: 23,
-                fontWeight: 700,
-                letterSpacing: -0.3,
+                fontSize: 24,
+                fontWeight: 600,
                 fontFamily: "'JetBrains Mono',monospace",
                 whiteSpace: 'nowrap',
               }}
@@ -108,7 +108,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
             </h1>
             <span style={css(soD.badgeStyle)}>{soD.statusLabel}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             {soD.cust} · {soD.date}
           </p>
         </div>
@@ -121,7 +121,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                 background: '#fff',
                 color: '#3B5BF6',
                 border: '1px solid #C7D2FE',
-                borderRadius: 7,
+                borderRadius: 8,
                 padding: '10px 16px',
                 fontFamily: 'inherit',
                 fontSize: 13,
@@ -139,7 +139,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                 background: '#fff',
                 color: '#475569',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 padding: '10px 16px',
                 fontFamily: 'inherit',
                 fontSize: 13,
@@ -158,8 +158,8 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                 background: '#3B5BF6',
                 color: '#fff',
                 border: 'none',
-                borderRadius: 7,
-                padding: '10px 18px',
+                borderRadius: 8,
+                padding: '10px 20px',
                 fontFamily: 'inherit',
                 fontSize: 13,
                 fontWeight: 600,
@@ -175,8 +175,8 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -192,8 +192,8 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                 background: '#3B5BF6',
                 color: '#fff',
                 border: 'none',
-                borderRadius: 7,
-                padding: '10px 18px',
+                borderRadius: 8,
+                padding: '10px 20px',
                 fontFamily: 'inherit',
                 fontSize: 13,
                 fontWeight: 600,
@@ -210,11 +210,11 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 9,
+            gap: 8,
             background: '#FEE2E2',
             border: '1px solid #FCA5A5',
-            borderRadius: 9,
-            padding: '11px 16px',
+            borderRadius: 8,
+            padding: '12px 16px',
             marginBottom: 16,
           }}
         >
@@ -229,7 +229,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 12,
-              fontWeight: 700,
+              fontWeight: 600,
               flexShrink: 0,
             }}
           >
@@ -247,15 +247,15 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
           background: '#fff',
           border: '1px solid #E2E8F0',
           borderRadius: 12,
-          padding: '22px 26px',
+          padding: '24px 28px',
           marginBottom: 16,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {soD.steps.map((st, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', ...css(st.wrapStyle) }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <span style={css(st.circleStyle)}>{st.icon}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
                 <span style={css(st.labelStyle)}>{st.label}</span>
               </div>
               {st.hasConnector && <div style={css(st.connectorStyle)} />}
@@ -271,26 +271,24 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '20px 22px',
+              padding: '20px 24px',
               display: 'grid',
               gridTemplateColumns: '1fr 1fr 1fr',
-              gap: '18px 24px',
+              gap: '20px 24px',
             }}
           >
             {soD.fields.map((fld, i) => (
               <div key={i}>
                 <div
                   style={{
-                    fontSize: 11.5,
+                    fontSize: 12,
                     color: '#94A3B8',
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
-                    marginBottom: 5,
+                    marginBottom: 4,
                   }}
                 >
                   {fld.label}
                 </div>
-                <div style={{ fontSize: 13.5, fontWeight: 500, color: '#1E293B' }}>{fld.value}</div>
+                <div style={{ fontSize: 14, fontWeight: 500, color: '#1E293B' }}>{fld.value}</div>
               </div>
             ))}
           </div>
@@ -299,7 +297,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
           >
             <div
               style={{
-                padding: '14px 20px',
+                padding: '16px 20px',
                 borderBottom: '1px solid #EEF2F6',
                 fontSize: 14,
                 fontWeight: 600,
@@ -316,8 +314,6 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                       padding: '10px 20px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -329,8 +325,6 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -342,8 +336,6 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -355,8 +347,6 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                       padding: '10px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -368,8 +358,6 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                       padding: '10px 20px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -380,20 +368,20 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
               <tbody>
                 {soD.lines.map((l, i) => (
                   <tr key={i} style={css(l.rowStyle)}>
-                    <td style={{ padding: '11px 20px' }}>
+                    <td style={{ padding: '12px 20px' }}>
                       <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                       <div
-                        style={{ fontSize: 11.5, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}
+                        style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}
                       >
                         {l.code}
                       </div>
                     </td>
                     <td
                       style={{
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         textAlign: 'right',
                         fontFamily: "'JetBrains Mono',monospace",
-                        fontSize: 12.5,
+                        fontSize: 13,
                       }}
                     >
                       {l.viewing && <>{l.qty}</>}
@@ -403,10 +391,10 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                     </td>
                     <td
                       style={{
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         textAlign: 'right',
                         fontFamily: "'JetBrains Mono',monospace",
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: '#64748B',
                       }}
                     >
@@ -422,10 +410,10 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                     </td>
                     <td
                       style={{
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         textAlign: 'right',
                         fontFamily: "'JetBrains Mono',monospace",
-                        fontSize: 12.5,
+                        fontSize: 13,
                         color: '#64748B',
                       }}
                     >
@@ -436,10 +424,10 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                     </td>
                     <td
                       style={{
-                        padding: '11px 20px',
+                        padding: '12px 20px',
                         textAlign: 'right',
                         fontFamily: "'JetBrains Mono',monospace",
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: 500,
                       }}
                     >
@@ -458,7 +446,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                 borderTop: '1px solid #EEF2F6',
               }}
             >
-              <div style={{ width: 280, display: 'flex', flexDirection: 'column', gap: 9 }}>
+              <div style={{ width: 280, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 <div
                   style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}
                 >
@@ -480,15 +468,15 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                    paddingTop: 9,
+                    paddingTop: 8,
                     borderTop: '1px solid #E2E8F0',
                   }}
                 >
-                  <span style={{ fontSize: 13.5, fontWeight: 700 }}>Total Akhir</span>
+                  <span style={{ fontSize: 14, fontWeight: 600 }}>Total Akhir</span>
                   <span
                     style={{
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 17,
+                      fontSize: 16,
                       fontWeight: 600,
                       color: '#3B5BF6',
                     }}
@@ -502,7 +490,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
         </div>
         {/* right: activity */}
         <div
-          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '18px 20px' }}
+          style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '20px 20px' }}
         >
           <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 16 }}>Riwayat Aktivitas</div>
           <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
@@ -518,7 +506,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                   <div style={{ fontSize: 13, fontWeight: 500, color: '#1E293B', lineHeight: '1.35' }}>
                     {e.title}
                   </div>
-                  <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 3 }}>
+                  <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 4 }}>
                     {e.who} · {e.when}
                   </div>
                 </div>

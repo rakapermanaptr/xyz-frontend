@@ -38,12 +38,12 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Aset Tetap</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Aset Tetap</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Daftar aset &amp; penyusutan metode garis lurus · {v.branchLabel}
           </p>
         </div>
@@ -53,11 +53,11 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: 7,
+              gap: 8,
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
+              borderRadius: 8,
               padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
@@ -70,7 +70,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
           </button>
         )}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 18 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
         {v.asetStats.map((s, i) => (
           <div
             key={i}
@@ -78,35 +78,34 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '16px 18px',
+              padding: '16px 20px',
             }}
           >
-            <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
+            <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
             <div
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: 18,
                 fontWeight: 600,
-                letterSpacing: -0.5,
-                marginTop: 9,
+                marginTop: 8,
                 color: '#1E293B',
                 whiteSpace: 'nowrap',
               }}
             >
               {s.value}
             </div>
-            <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
+            <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
           </div>
         ))}
       </div>
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 14, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
         <div
           style={{
             display: 'flex',
             gap: 4,
             background: '#fff',
             border: '1px solid #E2E8F0',
-            borderRadius: 9,
+            borderRadius: 8,
             padding: 4,
             flexWrap: 'wrap',
           }}
@@ -126,7 +125,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
             minWidth: 260,
             fontFamily: 'inherit',
             fontSize: 13,
-            padding: '9px 13px',
+            padding: '8px 12px',
             border: '1px solid #E2E8F0',
             borderRadius: 8,
             background: '#fff',
@@ -142,11 +141,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 18px',
+                    padding: '12px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -155,11 +152,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -168,11 +163,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -181,11 +174,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -194,11 +185,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -207,11 +196,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'center',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -220,11 +207,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -233,11 +218,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -246,11 +229,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -259,11 +240,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -272,11 +251,9 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 18px',
+                    padding: '12px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -289,43 +266,43 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                 <tr key={i} style={css(r.rowStyle)}>
                   <td
                     style={{
-                      padding: '11px 18px',
+                      padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#3B5BF6',
                       fontWeight: 500,
                     }}
                   >
                     {r.code}
                   </td>
-                  <td style={{ padding: '11px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
-                  <td style={{ padding: '11px 12px' }}>
+                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
+                  <td style={{ padding: '12px 12px' }}>
                     <span style={css(r.catStyle)}>
                       <span style={css(r.dotStyle)} />
                       {r.cat}
                     </span>
                   </td>
                   <td
-                    style={{ padding: '11px 12px', fontSize: 12.5, color: '#64748B', whiteSpace: 'nowrap' }}
+                    style={{ padding: '12px 12px', fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}
                   >
                     {r.acq}
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                     }}
                   >
                     {r.cost}
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'center',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#64748B',
                     }}
                   >
@@ -333,10 +310,10 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#64748B',
                     }}
                   >
@@ -344,10 +321,10 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#B45309',
                     }}
                   >
@@ -355,19 +332,19 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: 600,
                     }}
                   >
                     {r.book}
                   </td>
-                  <td style={{ padding: '11px 12px' }}>
+                  <td style={{ padding: '12px 12px' }}>
                     <span style={css(r.statusStyle)}>{r.status}</span>
                   </td>
-                  <td style={{ padding: '11px 18px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '12px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onDetail}
                       style={{
@@ -375,7 +352,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                         border: 'none',
                         color: '#3B5BF6',
                         fontFamily: 'inherit',
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: 600,
                         cursor: 'pointer',
                         padding: '4px 6px',
@@ -392,7 +369,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
         {v.asetListEmpty && (
           <div style={{ padding: 48, textAlign: 'center', color: '#94A3B8' }}>
             <div style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Tidak ada aset yang cocok</div>
-            <div style={{ fontSize: 13, marginTop: 5 }}>Coba ubah filter kategori atau kata kunci.</div>
+            <div style={{ fontSize: 13, marginTop: 4 }}>Coba ubah filter kategori atau kata kunci.</div>
           </div>
         )}
       </div>

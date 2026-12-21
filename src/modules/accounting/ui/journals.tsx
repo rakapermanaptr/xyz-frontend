@@ -43,11 +43,12 @@ import {
 } from '../domain/accounting';
 import { BackLink, BRANCH_NAME, BTN_PRIMARY, BTN_SECONDARY, CARD, INPUT, invalid, LABEL, MONO, PAGE_SIZE, statusPills, useAccounting, useLedgerRefresh } from './common';
 import { accountOptionKeys, journalKeys } from './keys';
+import { Glyph } from '../../../shared/ui/Icon';
 
 const JE_PILLS = JOURNAL_FILTERS.map((key) => ({ key: key as string, label: statusBadge({ status: key }).label }));
 
 const typeStyle = (manual: boolean) =>
-  'display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:5px; white-space:nowrap; background:' +
+  'display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:6px; white-space:nowrap; background:' +
   (manual ? '#F1F5F9' : '#EEF2FF') +
   '; color:' +
   (manual ? '#64748B' : '#3B5BF6') +
@@ -143,7 +144,7 @@ function usePostableAccounts() {
 
 const CELL_INPUT = { ...INPUT, padding: '8px 10px' };
 const NUM_INPUT = { ...CELL_INPUT, textAlign: 'right' as const, fontFamily: MONO };
-const TH = { padding: '10px 12px', fontSize: 11.5, fontWeight: 600, color: '#64748B', textAlign: 'left' as const, background: '#F8FAFC' };
+const TH = { padding: '10px 12px', fontSize: 12, fontWeight: 600, color: '#64748B', textAlign: 'left' as const, background: '#F8FAFC' };
 
 function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: JournalForm) => void; errors: Record<string, string> }) {
   const accounts = usePostableAccounts();
@@ -157,7 +158,7 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
   return (
     <>
       <div style={CARD}>
-        <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr 2fr', gap: 14, alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr 2fr', gap: 16, alignItems: 'start' }}>
           <div>
             <label style={LABEL}>
               Tanggal <span style={{ color: '#DC2626' }}>*</span>
@@ -180,7 +181,7 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
         </div>
       </div>
       <div style={{ ...CARD, padding: 0, overflow: 'hidden' }}>
-        <div style={{ padding: '14px 18px', fontSize: 14, fontWeight: 600, borderBottom: '1px solid #F1F5F9' }}>Baris Jurnal</div>
+        <div style={{ padding: '16px 20px', fontSize: 14, fontWeight: 600, borderBottom: '1px solid #F1F5F9' }}>Baris Jurnal</div>
         <table style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
@@ -226,23 +227,23 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
             ))}
           </tbody>
         </table>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '14px 18px', borderTop: '1px solid #F1F5F9' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', padding: '16px 20px', borderTop: '1px solid #F1F5F9' }}>
           <div>
-            <button onClick={() => set({ ...form, lines: [...form.lines, emptyJournalLine()] })} style={{ ...BTN_SECONDARY, padding: '8px 13px' }}>
+            <button onClick={() => set({ ...form, lines: [...form.lines, emptyJournalLine()] })} style={{ ...BTN_SECONDARY, padding: '8px 12px' }}>
               + Tambah Baris
             </button>
             <FieldError msg={errors.lines} />
           </div>
           <div style={{ minWidth: 300, fontSize: 13 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', color: '#64748B' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', color: '#64748B' }}>
               <span>Total Debit</span>
               <span style={{ fontFamily: MONO, color: '#1E293B' }}>{formatRupiah(totals.debit)}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '3px 0', color: '#64748B' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', color: '#64748B' }}>
               <span>Total Kredit</span>
               <span style={{ fontFamily: MONO, color: '#1E293B' }}>{formatRupiah(totals.credit)}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '7px 0 0', marginTop: 4, borderTop: '1px solid #E2E8F0', fontWeight: 700 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', padding: '8px 0 0', marginTop: 4, borderTop: '1px solid #E2E8F0', fontWeight: 600 }}>
               <span>Selisih</span>
               <span style={{ fontFamily: MONO, color: totals.balanced ? '#16A34A' : diff.isZero() ? '#94A3B8' : '#DC2626' }}>{formatRupiah(totals.diff)}</span>
             </div>
@@ -252,7 +253,7 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
       <div
         style={{
           ...CARD,
-          padding: '12px 18px',
+          padding: '12px 20px',
           fontSize: 13,
           fontWeight: 500,
           background: totals.balanced ? '#F0FDF4' : '#FFFBEB',
@@ -261,7 +262,7 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
         }}
       >
         {totals.balanced
-          ? '✓ Jurnal balance — debit dan kredit sama. Simpan sebagai draft lalu submit untuk approval.'
+          ? 'Jurnal balance — debit dan kredit sama. Simpan sebagai draft lalu submit untuk approval.'
           : 'Jurnal belum balance — total debit dan kredit harus sama sebelum disimpan.'}
       </div>
     </>
@@ -287,10 +288,10 @@ export function JournalNewPage() {
   return (
     <div>
       <BackLink onClick={() => logic.navigate('jurnal')} />
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Buat Jurnal Entry</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>Jurnal manual · nomor dibuat otomatis · diposting setelah disetujui SPV dan Manager</p>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Buat Jurnal Entry</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>Jurnal manual · nomor dibuat otomatis · diposting setelah disetujui SPV dan Manager</p>
         </div>
         <button disabled={save.busy} onClick={() => void save.run()} style={{ ...BTN_PRIMARY, opacity: save.busy ? 0.6 : 1 }}>
           Simpan Draft
@@ -382,10 +383,10 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3, fontFamily: MONO }}>{j.code}</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600, fontFamily: MONO }}>{j.code}</h1>
             <span style={css(sx.badge(badge, 'md'))}>{badge.label}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>{j.description}</p>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>{j.description}</p>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           {form ? (
@@ -423,8 +424,8 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
       {approvable && !j.reversalOf && (
         <div style={{ ...CARD, display: 'flex', alignItems: 'center' }}>
           {steps.map((st, i) => (
-            <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 9 }}>
-              <span style={css(st.circleStyle)}>{st.icon}</span>
+            <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
               <span style={css(st.labelStyle)}>{st.label}</span>
               {st.hasConnector && <span style={css(st.connectorStyle)} />}
             </div>
@@ -434,10 +435,10 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
       {reverse && (
         <div style={{ ...CARD, borderColor: '#FDE68A', background: '#FFFBEB' }}>
           <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Buat jurnal balik untuk {j.code}</div>
-          <div style={{ fontSize: 12.5, color: '#92400E', marginBottom: 14 }}>
+          <div style={{ fontSize: 13, color: '#92400E', marginBottom: 16 }}>
             Semua baris dibalik (debit ↔ kredit) dan langsung diposting. Tanggal harus berada di periode yang masih terbuka.
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr auto', gap: 14, alignItems: 'end' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr auto', gap: 16, alignItems: 'end' }}>
             <div>
               <label style={LABEL}>Tanggal</label>
               <input type="date" value={reverse.date} onChange={(e) => setReverse({ ...reverse, date: e.target.value })} style={invalid(INPUT, !!reverseCmd.errors.date)} />
@@ -469,11 +470,11 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
       ) : (
         <>
           <div style={CARD}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px 24px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px 24px' }}>
               {fields.map((f) => (
                 <div key={f.label}>
                   <div style={{ fontSize: 12, color: '#94A3B8' }}>{f.label}</div>
-                  <div style={{ fontSize: 13.5, fontWeight: 500, marginTop: 3 }}>{f.value}</div>
+                  <div style={{ fontSize: 14, fontWeight: 500, marginTop: 4 }}>{f.value}</div>
                 </div>
               ))}
             </div>
@@ -501,12 +502,12 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
                     <td style={{ padding: '10px 12px', textAlign: 'right', fontFamily: MONO }}>{Money.of(l.credit).isZero() ? '' : formatDecimal(l.credit)}</td>
                   </tr>
                 ))}
-                <tr style={{ borderTop: '2px solid #E2E8F0', background: '#F8FAFC', fontWeight: 700 }}>
-                  <td style={{ padding: '11px 12px' }} colSpan={2}>
+                <tr style={{ borderTop: '2px solid #E2E8F0', background: '#F8FAFC', fontWeight: 600 }}>
+                  <td style={{ padding: '12px 12px' }} colSpan={2}>
                     Total {j.balanced ? <span style={{ color: '#16A34A', fontWeight: 600, fontSize: 12 }}>· balance</span> : <span style={{ color: '#DC2626', fontSize: 12 }}>· tidak balance</span>}
                   </td>
-                  <td style={{ padding: '11px 12px', textAlign: 'right', fontFamily: MONO }}>{formatDecimal(j.totalDebit)}</td>
-                  <td style={{ padding: '11px 12px', textAlign: 'right', fontFamily: MONO }}>{formatDecimal(j.totalCredit)}</td>
+                  <td style={{ padding: '12px 12px', textAlign: 'right', fontFamily: MONO }}>{formatDecimal(j.totalDebit)}</td>
+                  <td style={{ padding: '12px 12px', textAlign: 'right', fontFamily: MONO }}>{formatDecimal(j.totalCredit)}</td>
                 </tr>
               </tbody>
             </table>

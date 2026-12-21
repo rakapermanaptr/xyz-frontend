@@ -40,12 +40,12 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Listing Inventory</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Listing Inventory</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Kelola seluruh stok barang · {v.branchLabel}
           </p>
         </div>
@@ -54,11 +54,11 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
           style={{
             display: 'inline-flex',
             alignItems: 'center',
-            gap: 7,
+            gap: 8,
             background: '#3B5BF6',
             color: '#fff',
             border: 'none',
-            borderRadius: 7,
+            borderRadius: 8,
             padding: '10px 16px',
             fontFamily: 'inherit',
             fontSize: 13,
@@ -70,7 +70,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
           Tambah Item
         </button>
       </div>
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 14 }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16 }}>
         <input
           value={v.invQuery}
           onChange={v.onInvQuery}
@@ -80,7 +80,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
             maxWidth: 340,
             fontFamily: 'inherit',
             fontSize: 13,
-            padding: '9px 13px',
+            padding: '8px 12px',
             border: '1px solid #E2E8F0',
             borderRadius: 8,
             background: '#fff',
@@ -93,7 +93,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
           style={{
             fontFamily: 'inherit',
             fontSize: 13,
-            padding: '9px 12px',
+            padding: '8px 12px',
             border: '1px solid #E2E8F0',
             borderRadius: 8,
             background: '#fff',
@@ -110,7 +110,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
         <div
           style={{
             marginLeft: 'auto',
-            fontSize: 12.5,
+            fontSize: 13,
             color: '#94A3B8',
             fontFamily: "'JetBrains Mono',monospace",
           }}
@@ -126,11 +126,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 18px',
+                    padding: '12px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -139,11 +137,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -152,11 +148,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -165,11 +159,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -178,11 +170,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -191,11 +181,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -204,11 +192,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -217,11 +203,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -230,11 +214,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -243,11 +225,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -256,11 +236,9 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 18px',
+                    padding: '12px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -273,34 +251,34 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                 <tr key={i} style={css(r.rowStyle)}>
                   <td
                     style={{
-                      padding: '11px 18px',
+                      padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#3B5BF6',
                       fontWeight: 500,
                     }}
                   >
                     {r.code}
                   </td>
-                  <td style={{ padding: '11px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
-                  <td style={{ padding: '11px 12px', fontSize: 12.5, color: '#64748B' }}>{r.cat}</td>
-                  <td style={{ padding: '11px 12px', fontSize: 12.5, color: '#64748B' }}>{r.uom}</td>
+                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
+                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.cat}</td>
+                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.uom}</td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                     }}
                   >
                     {r.qty}
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#64748B',
                     }}
                   >
@@ -308,22 +286,22 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: 500,
                     }}
                   >
                     {r.value}
                   </td>
-                  <td style={{ padding: '11px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '12px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <span style={css(r.marginStyle)}>{r.marginPct}</span>
                     <div
                       style={{
-                        fontSize: 10.5,
+                        fontSize: 11,
                         color: '#94A3B8',
-                        marginTop: 3,
+                        marginTop: 4,
                         fontFamily: "'JetBrains Mono',monospace",
                       }}
                     >
@@ -332,19 +310,19 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#94A3B8',
                     }}
                   >
                     {r.reorder}
                   </td>
-                  <td style={{ padding: '11px 12px' }}>
+                  <td style={{ padding: '12px 12px' }}>
                     <span style={css(r.badgeStyle)}>{r.status}</span>
                   </td>
-                  <td style={{ padding: '11px 18px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '12px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onMutasi}
                       style={{
@@ -352,7 +330,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                         border: 'none',
                         color: '#3B5BF6',
                         fontFamily: 'inherit',
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: 600,
                         cursor: 'pointer',
                         padding: '4px 6px',
@@ -367,7 +345,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                         border: 'none',
                         color: '#64748B',
                         fontFamily: 'inherit',
-                        fontSize: 12.5,
+                        fontSize: 13,
                         fontWeight: 600,
                         cursor: 'pointer',
                         padding: '4px 6px',
@@ -384,7 +362,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
         {v.invEmpty && (
           <div style={{ padding: 48, textAlign: 'center', color: '#94A3B8' }}>
             <div style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Tidak ada item yang cocok</div>
-            <div style={{ fontSize: 13, marginTop: 5 }}>Coba ubah kata kunci atau filter kategori.</div>
+            <div style={{ fontSize: 13, marginTop: 4 }}>Coba ubah kata kunci atau filter kategori.</div>
           </div>
         )}
       </div>

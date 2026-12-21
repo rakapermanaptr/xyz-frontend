@@ -9,10 +9,10 @@ export function Pagination({ meta, onPage }: { meta: Page<unknown>['meta'] | und
   const btn = (disabled: boolean) => ({
     border: '1px solid #E2E8F0',
     background: '#fff',
-    borderRadius: 7,
-    padding: '6px 11px',
+    borderRadius: 8,
+    padding: '6px 12px',
     fontFamily: 'inherit',
-    fontSize: 12.5,
+    fontSize: 13,
     cursor: disabled ? 'default' : 'pointer',
     color: disabled ? '#CBD5E1' : '#1E293B',
   });
@@ -22,9 +22,9 @@ export function Pagination({ meta, onPage }: { meta: Page<unknown>['meta'] | und
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '11px 20px',
+        padding: '12px 20px',
         borderTop: '1px solid #F1F5F9',
-        fontSize: 12.5,
+        fontSize: 13,
         color: '#64748B',
       }}
     >

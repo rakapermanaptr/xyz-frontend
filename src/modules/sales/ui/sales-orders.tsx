@@ -57,7 +57,7 @@ import { doKeys, soKeys, stockKeys } from './keys';
 
 const SO_PILLS = SO_FILTERS.map((key) => ({ key, label: key === 'partial' ? 'Partial DO' : statusBadge({ status: key }).label }));
 
-const BTN_DANGER = { background: '#fff', color: '#DC2626', border: '1px solid #FCA5A5', borderRadius: 7, padding: '10px 16px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' };
+const BTN_DANGER = { background: '#fff', color: '#DC2626', border: '1px solid #FCA5A5', borderRadius: 8, padding: '10px 16px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' };
 
 export function SalesOrderListPage({ v }: ViewProps) {
   const { logic } = useApp();
@@ -240,9 +240,9 @@ export function SalesOrderNewPage({ v }: ViewProps) {
               subtotal: formatDecimal(soLineAmount(l).toString()),
               over,
               stockText: l.itemCode && available !== undefined ? 'stok ' + formatQty(available) : '—',
-              stockStyle: "font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:500; color:" + (over ? '#DC2626' : '#94A3B8') + ';',
+              stockStyle: "font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:500; color:" + (over ? '#DC2626' : '#94A3B8') + ';',
               rowStyle: 'border-top:1px solid #F1F5F9; background:' + (over ? '#FEF6F6' : '#fff') + ';',
-              warn: over ? '⚠ Stok tersedia ' + formatQty(available) + ', Anda input ' + formatQty(l.qty) : '',
+              warn: over ? 'Stok tersedia ' + formatQty(available) + ', Anda input ' + formatQty(l.qty) : '',
               qtyStyle: inp(over || !!save.errors[`lines[${i}].qty`]),
               priceStyle: inp(!!save.errors[`lines[${i}].price`]),
               discStyle: inp(!!save.errors[`lines[${i}].disc`]),

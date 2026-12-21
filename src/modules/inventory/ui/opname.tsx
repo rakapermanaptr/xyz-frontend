@@ -37,11 +37,11 @@ const OPN_PILLS = OPNAME_FILTERS.map((key) => ({ key: key as string, label: opna
 const varColor = (v: string) => (toDec(v).isZero() ? '#16A34A' : toDec(v).isPositive() ? '#0369A1' : '#DC2626');
 const signedRupiah = (v: string) => (toDec(v).isZero() ? formatRupiah('0') : (toDec(v).isPositive() ? '+' : '−') + formatRupiah(toDec(v).abs().toString()));
 const selStyle = (counted: boolean, variance: string) =>
-  "font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; text-align:right; color:" + (!counted ? '#CBD5E1' : varColor(variance)) + ';';
+  "font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; text-align:right; color:" + (!counted ? '#CBD5E1' : varColor(variance)) + ';';
 const countStyle = (has: boolean, bad: boolean) =>
-  "width:90px; box-sizing:border-box; font-family:'JetBrains Mono',monospace; font-size:13px; text-align:right; padding:7px 9px; border:1px solid " +
+  "width:90px; box-sizing:border-box; font-family:'JetBrains Mono',monospace; font-size:13px; text-align:right; padding:8px 8px; border:1px solid " +
   (bad ? '#DC2626' : has ? '#C7D2FE' : '#E2E8F0') +
-  '; border-radius:7px; background:' +
+  '; border-radius:8px; background:' +
   (bad ? '#FEF2F2' : '#fff') +
   '; color:#1E293B;';
 
@@ -97,7 +97,7 @@ export function StockOpnameListPage({ v }: ViewProps) {
     counted: formatDecimal(o.itemsCounted) + ' / ' + formatDecimal(o.itemsTotal),
     varCnt: formatDecimal(o.itemsWithVariance),
     varFmt: o.itemsCounted ? signedRupiah(o.varianceValue) : '—',
-    varStyle: "font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; color:" + (o.itemsCounted ? varColor(o.varianceValue) : '#CBD5E1') + ';',
+    varStyle: "font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:" + (o.itemsCounted ? varColor(o.varianceValue) : '#CBD5E1') + ';',
     statusLabel: opnameBadge(o.status).label,
     rowStyle: sx.row(i),
     badgeStyle: sx.badge(opnameBadge(o.status)),
@@ -321,7 +321,7 @@ function OpnameDetail({
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, marginBottom: perms.editHeader ? 16 : 0 }}>
             <div>
               <div style={{ fontSize: 14, fontWeight: 600 }}>Mulai hitung fisik</div>
-              <div style={{ fontSize: 12.5, color: '#94A3B8', marginTop: 3 }}>Stok sistem {o.warehouse} saat ini dikunci sebagai pembanding hasil hitung.</div>
+              <div style={{ fontSize: 13, color: '#94A3B8', marginTop: 4 }}>Stok sistem {o.warehouse} saat ini dikunci sebagai pembanding hasil hitung.</div>
             </div>
             <button disabled={start.busy} style={{ ...BTN_PRIMARY, opacity: start.busy ? 0.6 : 1 }} onClick={() => void start.run()}>
               Mulai Hitung
@@ -329,7 +329,7 @@ function OpnameDetail({
           </div>
         )}
         {perms.editHeader && (
-          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr auto', gap: 14, alignItems: 'end' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr auto', gap: 16, alignItems: 'end' }}>
             <div>
               <label style={LABEL}>Tanggal Opname</label>
               <input type="date" value={header.date} onChange={(e) => setHeader((h) => ({ ...h, date: e.target.value }))} style={invalid(INPUT, !!saveHeader.errors.date)} />

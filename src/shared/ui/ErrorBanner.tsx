@@ -18,13 +18,13 @@ export function ErrorBanner({ error, message, onClose }: { error?: unknown; mess
         background: '#FEF2F2',
         border: '1px solid #FECACA',
         color: '#B91C1C',
-        borderRadius: 9,
-        padding: '11px 14px',
+        borderRadius: 8,
+        padding: '12px 16px',
         fontSize: 13,
-        marginBottom: 14,
+        marginBottom: 16,
       }}
     >
-      <span style={{ fontWeight: 700 }}>!</span>
+      <span style={{ fontWeight: 600 }}>!</span>
       <span style={{ flex: 1 }}>{message ?? userMessage(error)}</span>
       {onClose && (
         <button

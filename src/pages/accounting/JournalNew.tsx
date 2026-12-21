@@ -1,5 +1,6 @@
 import { css } from '../../lib/css';
 import type { FieldEvent } from '../../logic/types';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface JournalNewVals {
   gotoJeList: () => void;
@@ -54,7 +55,7 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -65,12 +66,12 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Buat Jurnal Entry</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Buat Jurnal Entry</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Jurnal manual baru ·{' '}
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>JV-2026-0232</span>
           </p>
@@ -82,8 +83,8 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -98,8 +99,8 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
-              padding: '10px 18px',
+              borderRadius: 8,
+              padding: '10px 20px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -115,7 +116,7 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
           background: '#fff',
           border: '1px solid #E2E8F0',
           borderRadius: 12,
-          padding: '20px 22px',
+          padding: '20px 24px',
           marginBottom: 16,
         }}
       >
@@ -137,7 +138,7 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                 fontSize: 13,
                 padding: '8px 12px',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#fff',
                 color: '#1E293B',
               }}
@@ -158,9 +159,9 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                 boxSizing: 'border-box',
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#fff',
                 color: '#1E293B',
               }}
@@ -181,9 +182,9 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                 boxSizing: 'border-box',
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#fff',
                 color: '#1E293B',
               }}
@@ -194,7 +195,7 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div
           style={{
-            padding: '14px 20px',
+            padding: '16px 20px',
             borderBottom: '1px solid #EEF2F6',
             display: 'flex',
             alignItems: 'center',
@@ -215,8 +216,6 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -228,8 +227,6 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: 180,
                 }}
@@ -242,8 +239,6 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: 180,
                 }}
@@ -256,7 +251,7 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
           <tbody>
             {v.jeNewLines.map((r, i) => (
               <tr key={i} style={css(r.rowStyle)}>
-                <td style={{ padding: '9px 20px' }}>
+                <td style={{ padding: '8px 20px' }}>
                   <select value={r.acc} onChange={r.onAcc} style={css(r.accStyle)}>
                     {v.coaOptions.map((o, j) => (
                       <option key={j} value={o.value}>
@@ -265,13 +260,13 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                     ))}
                   </select>
                 </td>
-                <td style={{ padding: '9px 12px' }}>
+                <td style={{ padding: '8px 12px' }}>
                   <input type="number" value={r.dr} onChange={r.onDr} style={css(r.drStyle)} />
                 </td>
-                <td style={{ padding: '9px 12px' }}>
+                <td style={{ padding: '8px 12px' }}>
                   <input type="number" value={r.cr} onChange={r.onCr} style={css(r.crStyle)} />
                 </td>
-                <td style={{ padding: '9px 12px', textAlign: 'center' }}>
+                <td style={{ padding: '8px 12px', textAlign: 'center' }}>
                   <button
                     onClick={r.onRemove}
                     style={{
@@ -301,9 +296,9 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
               color: '#3B5BF6',
               border: '1px dashed #C7D2FE',
               borderRadius: 8,
-              padding: '9px 14px',
+              padding: '8px 16px',
               fontFamily: 'inherit',
-              fontSize: 12.5,
+              fontSize: 13,
               fontWeight: 600,
               cursor: 'pointer',
             }}
@@ -321,7 +316,7 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
             borderTop: '1px solid #EEF2F6',
           }}
         >
-          <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 9 }}>
+          <div style={{ width: 320, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}>
               <span>Total Debit</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 600 }}>
@@ -339,16 +334,16 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                paddingTop: 9,
+                paddingTop: 8,
                 borderTop: '1px solid #E2E8F0',
               }}
             >
-              <span style={{ fontSize: 13, fontWeight: 700 }}>Selisih</span>
+              <span style={{ fontSize: 13, fontWeight: 600 }}>Selisih</span>
               <span
                 style={{
                   fontFamily: "'JetBrains Mono',monospace",
                   fontSize: 15,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: v.jeDiffColor,
                 }}
               >
@@ -359,10 +354,10 @@ export function JournalNew({ v }: { v: JournalNewVals }) {
         </div>
       </div>
       <div style={css(v.jeBalanceStyle)}>
-        {v.jeBalanced && <span>✓ Jurnal balance — debit dan kredit sama. Siap untuk diposting.</span>}{' '}
+        {v.jeBalanced && <span><Icon name="check" size={14} stroke={2} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: 6 }} />Jurnal balance — debit dan kredit sama. Siap untuk diposting.</span>}{' '}
         {v.jeUnbalanced && (
           <span>
-            ⚠ Jurnal belum balance. Total debit harus sama dengan total kredit dan tidak boleh nol sebelum
+            <Icon name="alert" size={14} stroke={2} style={{ display: 'inline-block', verticalAlign: '-2px', marginRight: 6 }} />Jurnal belum balance. Total debit harus sama dengan total kredit dan tidak boleh nol sebelum
             bisa diposting.
           </span>
         )}

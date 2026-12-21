@@ -26,7 +26,7 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -37,12 +37,12 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Tambah Akun COA</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Tambah Akun COA</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Buat akun buku besar baru · chart of account
           </p>
         </div>
@@ -53,8 +53,8 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -69,8 +69,8 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
-              padding: '10px 18px',
+              borderRadius: 8,
+              padding: '10px 20px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -86,13 +86,13 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
           style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}
         >
           <div
-            style={{ padding: '14px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
+            style={{ padding: '16px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
           >
             Detail Akun
           </div>
           <div
             style={{
-              padding: '20px 22px',
+              padding: '20px 24px',
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',
               gap: '16px 20px',
@@ -112,9 +112,9 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
                   width: '100%',
                   fontFamily: "'JetBrains Mono',monospace",
                   fontSize: 13,
-                  padding: '9px 12px',
+                  padding: '8px 12px',
                   border: '1px solid #E2E8F0',
-                  borderRadius: 7,
+                  borderRadius: 8,
                   background: '#fff',
                   color: '#1E293B',
                 }}
@@ -134,9 +134,9 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
                   width: '100%',
                   fontFamily: 'inherit',
                   fontSize: 13,
-                  padding: '9px 12px',
+                  padding: '8px 12px',
                   border: '1px solid #E2E8F0',
-                  borderRadius: 7,
+                  borderRadius: 8,
                   background: '#fff',
                   color: '#1E293B',
                   cursor: 'pointer',
@@ -161,9 +161,9 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
                   width: '100%',
                   fontFamily: 'inherit',
                   fontSize: 13,
-                  padding: '9px 12px',
+                  padding: '8px 12px',
                   border: '1px solid #E2E8F0',
-                  borderRadius: 7,
+                  borderRadius: 8,
                   background: '#fff',
                   color: '#1E293B',
                 }}
@@ -183,9 +183,9 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
                   width: '100%',
                   fontFamily: 'inherit',
                   fontSize: 13,
-                  padding: '9px 12px',
+                  padding: '8px 12px',
                   border: '1px solid #E2E8F0',
-                  borderRadius: 7,
+                  borderRadius: 8,
                   background: '#fff',
                   color: '#1E293B',
                   cursor: 'pointer',
@@ -210,11 +210,11 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
             background: '#F8FAFC',
             border: '1px solid #E2E8F0',
             borderRadius: 12,
-            padding: '18px 20px',
+            padding: '20px 20px',
           }}
         >
           <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Konvensi Saldo Normal</div>
-          <p style={{ margin: 0, fontSize: 12.5, lineHeight: '1.6', color: '#64748B' }}>
+          <p style={{ margin: 0, fontSize: 13, lineHeight: '1.6', color: '#64748B' }}>
             Aset &amp; Beban umumnya bersaldo normal <strong>Debit</strong>. Kewajiban, Ekuitas &amp;
             Pendapatan bersaldo normal <strong>Kredit</strong>. Kode &amp; nama akun wajib diisi dan harus
             unik.

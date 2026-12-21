@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { css } from '../../lib/css';
+import { Glyph } from '../../shared/ui/Icon';
 
 export interface PayableDetailVals {
   apD: {
@@ -57,7 +58,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -76,9 +77,8 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
             <h1
               style={{
                 margin: 0,
-                fontSize: 23,
-                fontWeight: 700,
-                letterSpacing: -0.3,
+                fontSize: 24,
+                fontWeight: 600,
                 fontFamily: "'JetBrains Mono',monospace",
                 whiteSpace: 'nowrap',
               }}
@@ -87,7 +87,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
             </h1>
             <span style={css(apD.badgeStyle)}>{apD.statusLabel}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             {apD.sup} · {apD.grn}
           </p>
         </div>
@@ -100,8 +100,8 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                 background: '#16A34A',
                 color: '#fff',
                 border: 'none',
-                borderRadius: 7,
-                padding: '10px 18px',
+                borderRadius: 8,
+                padding: '10px 20px',
                 fontFamily: 'inherit',
                 fontSize: 13,
                 fontWeight: 600,
@@ -119,15 +119,15 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
           background: '#fff',
           border: '1px solid #E2E8F0',
           borderRadius: 12,
-          padding: 22,
+          padding: 24,
           marginBottom: 16,
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center' }}>
           {apD.steps.map((s, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', ...css(s.wrapStyle) }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <span style={css(s.circleStyle)}>{s.icon}</span>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={css(s.circleStyle)}><Glyph ch={s.icon} /></span>
                 <span style={css(s.labelStyle)}>{s.label}</span>
               </div>
               {s.hasConnector && <span style={css(s.connectorStyle)} />}
@@ -140,7 +140,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
           style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}
         >
           <div
-            style={{ padding: '14px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
+            style={{ padding: '16px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
           >
             Item Tagihan
           </div>
@@ -153,8 +153,6 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     padding: '10px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -166,8 +164,6 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     padding: '10px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -179,8 +175,6 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     padding: '10px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -192,8 +186,6 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     padding: '10px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -204,7 +196,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
             <tbody>
               {apD.lines.map((l, i) => (
                 <tr key={i} style={css(l.rowStyle)}>
-                  <td style={{ padding: '11px 20px' }}>
+                  <td style={{ padding: '12px 20px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                     <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                       {l.code}
@@ -212,10 +204,10 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: 600,
                     }}
                   >
@@ -223,7 +215,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
                       fontSize: 12,
@@ -234,10 +226,10 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '11px 20px',
+                      padding: '12px 20px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: 600,
                     }}
                   >
@@ -251,7 +243,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
             <>
               <div
                 style={{
-                  padding: '14px 20px',
+                  padding: '16px 20px',
                   borderTop: '8px solid #F8FAFC',
                   fontSize: 14,
                   fontWeight: 600,
@@ -265,11 +257,9 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '9px 20px',
+                        padding: '8px 20px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -278,11 +268,9 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '9px 12px',
+                        padding: '8px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -291,11 +279,9 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '9px 12px',
+                        padding: '8px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -304,11 +290,9 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                     <th
                       style={{
                         textAlign: 'right',
-                        padding: '9px 20px',
+                        padding: '8px 20px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -319,12 +303,12 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                 <tbody>
                   {apD.payRows.map((p, i) => (
                     <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '10px 20px', fontSize: 12.5 }}>{p.date}</td>
-                      <td style={{ padding: '10px 12px', fontSize: 12.5 }}>{p.method}</td>
+                      <td style={{ padding: '10px 20px', fontSize: 13 }}>{p.date}</td>
+                      <td style={{ padding: '10px 12px', fontSize: 13 }}>{p.method}</td>
                       <td
                         style={{
                           padding: '10px 12px',
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontFamily: "'JetBrains Mono',monospace",
                           color: '#64748B',
                         }}
@@ -336,7 +320,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                           padding: '10px 20px',
                           textAlign: 'right',
                           fontFamily: "'JetBrains Mono',monospace",
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: 600,
                           color: '#16A34A',
                         }}
@@ -356,15 +340,15 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Informasi Tagihan</div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 16 }}>Informasi Tagihan</div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {apD.fields.map((f, i) => (
                 <div
                   key={i}
-                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}
+                  style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}
                 >
                   <span style={{ color: '#94A3B8' }}>{f.label}</span>
                   <span style={{ fontWeight: 500, textAlign: 'right' }}>{f.value}</span>
@@ -377,12 +361,12 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
               <div
-                style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#475569' }}
+                style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}
               >
                 <span>Subtotal</span>
                 <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
@@ -390,7 +374,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                 </span>
               </div>
               <div
-                style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#475569' }}
+                style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}
               >
                 <span>PPN Masukan</span>
                 <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
@@ -402,17 +386,17 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  paddingTop: 9,
+                  paddingTop: 8,
                   borderTop: '1px solid #E2E8F0',
                 }}
               >
-                <span style={{ fontSize: 13, fontWeight: 700 }}>Total Hutang</span>
-                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 15, fontWeight: 700 }}>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>Total Hutang</span>
+                <span style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 15, fontWeight: 600 }}>
                   {apD.totalFmt}
                 </span>
               </div>
               <div
-                style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#16A34A' }}
+                style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#16A34A' }}
               >
                 <span>Terbayar</span>
                 <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
@@ -424,16 +408,16 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center',
-                  paddingTop: 9,
+                  paddingTop: 8,
                   borderTop: '1px solid #E2E8F0',
                 }}
               >
-                <span style={{ fontSize: 13, fontWeight: 700 }}>Sisa Hutang</span>
+                <span style={{ fontSize: 13, fontWeight: 600 }}>Sisa Hutang</span>
                 <span
                   style={{
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 15,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: apD.sisaColor,
                   }}
                 >

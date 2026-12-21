@@ -37,7 +37,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar aset
@@ -48,12 +48,12 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>{v.asetFormTitle}</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{v.asetFormTitle}</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             {v.asetFormSubtitle} · kode{' '}
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>
               {v.asetNewCode}
@@ -67,8 +67,8 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -83,8 +83,8 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
-              padding: '10px 18px',
+              borderRadius: 8,
+              padding: '10px 20px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -102,7 +102,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
           >
             <div
               style={{
-                padding: '14px 20px',
+                padding: '16px 20px',
                 borderBottom: '1px solid #EEF2F6',
                 fontSize: 14,
                 fontWeight: 600,
@@ -112,7 +112,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
             </div>
             <div
               style={{
-                padding: '20px 22px',
+                padding: '20px 24px',
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
                 gap: '16px 20px',
@@ -134,9 +134,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                   style={{
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #EEF2F6',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#F8FAFC',
                     color: '#64748B',
                   }}
@@ -163,9 +163,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     width: '100%',
                     fontFamily: 'inherit',
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#fff',
                     color: '#1E293B',
                     cursor: 'pointer',
@@ -198,9 +198,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     width: '100%',
                     fontFamily: 'inherit',
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#fff',
                     color: '#1E293B',
                   }}
@@ -226,9 +226,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     width: '100%',
                     fontFamily: 'inherit',
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#fff',
                     color: '#1E293B',
                   }}
@@ -253,9 +253,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     width: '100%',
                     fontFamily: 'inherit',
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#fff',
                     color: '#1E293B',
                     cursor: 'pointer',
@@ -273,7 +273,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
           >
             <div
               style={{
-                padding: '14px 20px',
+                padding: '16px 20px',
                 borderBottom: '1px solid #EEF2F6',
                 fontSize: 14,
                 fontWeight: 600,
@@ -283,7 +283,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
             </div>
             <div
               style={{
-                padding: '20px 22px',
+                padding: '20px 24px',
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr 1fr',
                 gap: '16px 20px',
@@ -310,9 +310,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     width: '100%',
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#fff',
                     color: '#1E293B',
                   }}
@@ -339,9 +339,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     width: '100%',
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#fff',
                     color: '#1E293B',
                   }}
@@ -368,9 +368,9 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     width: '100%',
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 13,
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     background: '#fff',
                     color: '#1E293B',
                   }}
@@ -384,14 +384,14 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
             background: '#F8FAFC',
             border: '1px solid #E2E8F0',
             borderRadius: 12,
-            padding: '18px 20px',
+            padding: '20px 20px',
           }}
         >
           <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4 }}>Perhitungan Penyusutan</div>
-          <div style={{ fontSize: 11.5, color: '#94A3B8', marginBottom: 14 }}>
+          <div style={{ fontSize: 12, color: '#94A3B8', marginBottom: 16 }}>
             Metode Garis Lurus (Straight Line)
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 11, fontSize: 12.5 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: 13 }}>
             {v.asetPreview.map((f, i) => (
               <div key={i} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
                 <span style={{ color: '#94A3B8' }}>{f.label}</span>

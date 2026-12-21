@@ -38,6 +38,7 @@ import {
 } from '../domain/inventory';
 import { BRANCH_NAME, BTN_PRIMARY, BTN_SECONDARY, CARD, INPUT, invalid, LABEL, MONO, PAGE_SIZE, statusPills, useInventory, usePostableWarehouses, useStockRefresh } from './common';
 import { scrapKeys, stockKeys } from './keys';
+import { Glyph } from '../../../shared/ui/Icon';
 
 const SCRAP_PILLS = SCRAP_FILTERS.map((key) => ({ key: key as string, label: statusBadge({ status: key }).label }));
 
@@ -128,7 +129,7 @@ function ScrapFields({ form, set, errors, warehouseName }: { form: ScrapForm; se
   const rows = (stock.data ?? []).filter((r) => r.code === form.itemCode || (r.isActive && onHandIn(r, form.warehouse) !== '0'));
   const item = stock.data?.find((r) => r.code === form.itemCode);
   const available = onHandIn(item, form.warehouse);
-  const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 14, alignItems: 'start' } as const;
+  const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 16, alignItems: 'start' } as const;
   return (
     <div style={grid}>
       <div style={{ gridColumn: 'span 2' }}>
@@ -162,7 +163,7 @@ function ScrapFields({ form, set, errors, warehouseName }: { form: ScrapForm; se
         />
         <FieldError msg={errors.qty} />
         {item && !errors.qty && (
-          <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 4 }}>
+          <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 4 }}>
             Tersedia {formatQty(available)} {item.uom} · nilai ≈ {formatRupiah(scrapValue(form.qty, item.avgCost))}
           </div>
         )}
@@ -194,7 +195,7 @@ function Back({ onClick, label }: { onClick: () => void; label: string }) {
   return (
     <button
       onClick={onClick}
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', color: '#64748B', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer', padding: 0, marginBottom: 14 }}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, background: 'none', border: 'none', color: '#64748B', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer', padding: 0, marginBottom: 16 }}
     >
       ← {label}
     </button>
@@ -224,10 +225,10 @@ export function ScrapNewPage() {
   return (
     <div>
       <Back onClick={back} label="Kembali ke daftar" />
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 18 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Ajukan Scrap</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>Stok baru dikurangi setelah disetujui SPV · nomor dibuat otomatis</p>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Ajukan Scrap</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>Stok baru dikurangi setelah disetujui SPV · nomor dibuat otomatis</p>
         </div>
         <button disabled={save.busy} onClick={() => void save.run()} style={{ ...BTN_PRIMARY, opacity: save.busy ? 0.6 : 1 }}>
           Simpan Draft
@@ -304,10 +305,10 @@ function ScrapDetail({ s, approval, onBack, onReload }: { s: Scrap; approval: Re
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3, fontFamily: MONO }}>{s.code}</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600, fontFamily: MONO }}>{s.code}</h1>
             <span style={css(sx.badge(badge, 'md'))}>{badge.label}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Scrap · {s.itemName} · {formatLocalDate(s.date)}
           </p>
         </div>
@@ -336,8 +337,8 @@ function ScrapDetail({ s, approval, onBack, onReload }: { s: Scrap; approval: Re
       <RejectionNotice rejection={s.approvalStatus === 'rejected' ? lastRejection(events) : null} />
       <div style={{ ...CARD, display: 'flex', alignItems: 'center' }}>
         {steps.map((st, i) => (
-          <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 9 }}>
-            <span style={css(st.circleStyle)}>{st.icon}</span>
+          <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
             <span style={css(st.labelStyle)}>{st.label}</span>
             {st.hasConnector && <span style={css(st.connectorStyle)} />}
           </div>
@@ -347,18 +348,18 @@ function ScrapDetail({ s, approval, onBack, onReload }: { s: Scrap; approval: Re
         {form ? (
           <ScrapFields form={form} set={(p) => setForm({ ...form, ...p })} errors={save.errors} warehouseName={s.location} />
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px 24px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px 24px' }}>
             {fields.map((f) => (
               <div key={f.label}>
                 <div style={{ fontSize: 12, color: '#94A3B8' }}>{f.label}</div>
-                <div style={{ fontSize: 13.5, fontWeight: 500, marginTop: 3 }}>{f.value}</div>
+                <div style={{ fontSize: 14, fontWeight: 500, marginTop: 4 }}>{f.value}</div>
               </div>
             ))}
           </div>
         )}
       </div>
       {s.approvalStatus === 'approved' && (
-        <div style={{ ...CARD, fontSize: 12.5, color: '#475569' }}>Stok keluar dan jurnal Beban Scrap / Persediaan sudah diposting saat disetujui.</div>
+        <div style={{ ...CARD, fontSize: 13, color: '#475569' }}>Stok keluar dan jurnal Beban Scrap / Persediaan sudah diposting saat disetujui.</div>
       )}
       <ApprovalHistory entries={timeline(events, { by: s.by, date: s.date, at: s.createdAt })} loading={history.isLoading} />
     </div>

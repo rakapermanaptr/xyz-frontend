@@ -39,17 +39,17 @@ function useCreditNotes() {
 }
 
 const typeStyle = (t: CreditNoteType, size: 11 | 12 = 11) =>
-  'display:inline-block; font-size:' + size + 'px; font-weight:600; padding:3px ' + (size === 11 ? 9 : 11) + 'px; border-radius:20px; background:' + TYPE_COLOR[t] + '1A; color:' + TYPE_COLOR[t] + ';';
+  'display:inline-block; font-size:' + size + 'px; font-weight:600; padding:4px ' + (size === 11 ? 9 : 11) + 'px; border-radius:20px; background:' + TYPE_COLOR[t] + '1A; color:' + TYPE_COLOR[t] + ';';
 const statusStyle = (posted: boolean, size: 11 | 12 = 11) =>
-  'display:inline-block; font-size:' + size + 'px; font-weight:600; padding:3px ' + (size === 11 ? 9 : 11) + 'px; border-radius:20px; background:' + (posted ? '#DCFCE7; color:#16A34A;' : '#F1F5F9; color:#64748B;');
+  'display:inline-block; font-size:' + size + 'px; font-weight:600; padding:4px ' + (size === 11 ? 9 : 11) + 'px; border-radius:20px; background:' + (posted ? '#DCFCE7; color:#16A34A;' : '#F1F5F9; color:#64748B;');
 const pill = (active: boolean) =>
-  'display:flex; align-items:center; gap:6px; border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 11px; border-radius:7px; cursor:pointer; white-space:nowrap; background:' +
+  'display:flex; align-items:center; gap:6px; border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 12px; border-radius:8px; cursor:pointer; white-space:nowrap; background:' +
   (active ? '#3B5BF6' : 'transparent') +
   '; color:' +
   (active ? '#fff' : '#64748B') +
   ';';
 const pillCount = (active: boolean) =>
-  "font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:600; padding:1px 6px; border-radius:20px; background:" +
+  "font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:1px 6px; border-radius:20px; background:" +
   (active ? 'rgba(255,255,255,.22)' : '#F1F5F9') +
   '; color:' +
   (active ? '#fff' : '#94A3B8') +
@@ -215,7 +215,7 @@ function CreditNoteDetailView({ v, cn, onReload }: ViewProps & { cn: CreditNote;
       />
       {cn.lines.length > 0 && (
         <div style={{ ...CARD, marginTop: 16, padding: 0, overflow: 'hidden' }}>
-          <div style={{ padding: '14px 20px', fontSize: 14, fontWeight: 600, borderBottom: '1px solid #F1F5F9' }}>
+          <div style={{ padding: '16px 20px', fontSize: 14, fontWeight: 600, borderBottom: '1px solid #F1F5F9' }}>
             Barang Retur {cn.restock && <span style={{ fontSize: 12, fontWeight: 500, color: '#94A3B8' }}>· {draft ? 'masuk stok saat diposting' : 'sudah masuk stok'}</span>}
           </div>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
@@ -277,8 +277,8 @@ function CreditNoteFormView({ v, cn, onReload }: ViewProps & { cn: CreditNote | 
   const setType = (t: CreditNoteType) => (cn || t === form.type ? undefined : set({ type: t, ref: '', returns: {}, reason: t === 'AP' && form.reason === 'Retur Barang' ? 'Kesalahan Harga' : form.reason }));
   const amount = isDecimalString(form.amount) ? form.amount : '0';
   const after = remaining != null ? Money.of(remaining).sub(Money.of(amount)) : null;
-  const tabOn = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 13px; border-radius:6px; cursor:pointer; background:#fff; color:#1E293B; box-shadow:0 1px 2px rgba(15,23,42,.08); flex:1;';
-  const tabOff = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 13px; border-radius:6px; cursor:' + (cn ? 'not-allowed' : 'pointer') + '; background:transparent; color:#64748B; flex:1;';
+  const tabOn = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 12px; border-radius:6px; cursor:pointer; background:#fff; color:#1E293B; box-shadow:0 1px 2px rgba(15,23,42,.08); flex:1;';
+  const tabOff = 'border:none; font-family:inherit; font-size:12px; font-weight:600; padding:6px 12px; border-radius:6px; cursor:' + (cn ? 'not-allowed' : 'pointer') + '; background:transparent; color:#64748B; flex:1;';
   const refOptions = cn
     ? [{ value: cn.ref, label: cn.ref + ' — ' + cn.party + (remaining ? ' (sisa ' + formatRupiah(remaining) + ')' : '') }]
     : [
@@ -320,21 +320,21 @@ function CreditNoteFormView({ v, cn, onReload }: ViewProps & { cn: CreditNote | 
           gotoCnList: () => (cn ? logic.navigate('cn_detail', { cnSelected: cn.code, cnEditCode: '' }) : logic.navigate('cn')),
         }}
       />
-      <div style={{ ...CARD, marginTop: 16, display: 'grid', gridTemplateColumns: '200px 1fr', gap: 14, alignItems: 'start' }}>
+      <div style={{ ...CARD, marginTop: 16, display: 'grid', gridTemplateColumns: '200px 1fr', gap: 16, alignItems: 'start' }}>
         <div>
           <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}>Tanggal Nota Kredit</label>
           <input type="date" value={form.date} onChange={(e) => set({ date: e.target.value })} style={invalid(INPUT, !!save.errors.date)} />
           <FieldError msg={save.errors.date} />
         </div>
-        <div style={{ fontSize: 12.5, color: '#64748B', paddingTop: 26 }}>Tanggal jurnal saat diposting · harus berada di periode yang masih terbuka.</div>
+        <div style={{ fontSize: 13, color: '#64748B', paddingTop: 28 }}>Tanggal jurnal saat diposting · harus berada di periode yang masih terbuka.</div>
       </div>
       {returns && (
         <div style={{ ...CARD, padding: 0, overflow: 'hidden' }}>
-          <div style={{ padding: '14px 20px', borderBottom: '1px solid #F1F5F9' }}>
+          <div style={{ padding: '16px 20px', borderBottom: '1px solid #F1F5F9' }}>
             <div style={{ fontSize: 14, fontWeight: 600 }}>Barang Retur (opsional)</div>
-            <div style={{ fontSize: 12.5, color: '#94A3B8', marginTop: 2 }}>Isi qty barang yang dikembalikan — stok masuk kembali @ HPP pengiriman saat nota kredit diposting.</div>
+            <div style={{ fontSize: 13, color: '#94A3B8', marginTop: 2 }}>Isi qty barang yang dikembalikan — stok masuk kembali @ HPP pengiriman saat nota kredit diposting.</div>
           </div>
-          {lines.isLoading && <div style={{ padding: '14px 20px', fontSize: 13, color: '#94A3B8' }}>Memuat baris invoice…</div>}
+          {lines.isLoading && <div style={{ padding: '16px 20px', fontSize: 13, color: '#94A3B8' }}>Memuat baris invoice…</div>}
           <ErrorBanner error={lines.error} />
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
             <tbody>

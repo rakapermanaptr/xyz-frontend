@@ -45,8 +45,8 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
         background: 'rgba(15,28,46,.55)',
         zIndex: 130,
         overflowY: 'auto',
-        padding: '30px 0',
-        animation: 'xyzfade .14s ease',
+        padding: '32px 0',
+        animation: 'xyzfade .14s cubic-bezier(.22,1,.36,1)',
       }}
     >
       <div
@@ -70,8 +70,8 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               background: 'rgba(255,255,255,.14)',
               color: '#fff',
               border: '1px solid rgba(255,255,255,.22)',
-              borderRadius: 7,
-              padding: '8px 15px',
+              borderRadius: 8,
+              padding: '8px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -86,7 +86,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
+              borderRadius: 8,
               padding: '8px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
@@ -107,7 +107,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
           margin: '0 auto',
           background: '#fff',
           boxShadow: '0 24px 60px rgba(15,28,46,.3)',
-          padding: '54px 56px',
+          padding: '56px 56px',
           boxSizing: 'border-box',
           color: '#1E293B',
           position: 'relative',
@@ -119,21 +119,21 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
             alignItems: 'flex-start',
             justifyContent: 'space-between',
             borderBottom: '2px solid #0F1C2E',
-            paddingBottom: 18,
+            paddingBottom: 20,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 13 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div
               style={{
                 width: 46,
                 height: 46,
-                borderRadius: 9,
+                borderRadius: 8,
                 background: '#3B5BF6',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: '#fff',
-                fontWeight: 700,
+                fontWeight: 600,
                 fontSize: 15,
                 letterSpacing: 0.5,
               }}
@@ -141,7 +141,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               XYZ
             </div>
             <div style={{ lineHeight: '1.35' }}>
-              <div style={{ fontSize: 16, fontWeight: 700, color: '#0F1C2E' }}>PT. XYZ INDONESIA</div>
+              <div style={{ fontSize: 16, fontWeight: 600, color: '#0F1C2E' }}>PT. XYZ INDONESIA</div>
               <div style={{ fontSize: 11, color: '#64748B' }}>
                 Jl. Kebon Jeruk Raya No. 27, Jakarta Barat 11530
               </div>
@@ -151,7 +151,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <div style={{ fontSize: 19, fontWeight: 700, letterSpacing: 0.5, color: '#0F1C2E' }}>
+            <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: 0.5, color: '#0F1C2E' }}>
               FAKTUR / INVOICE
             </div>
             <div style={{ fontSize: 11, color: '#64748B', letterSpacing: 1 }}>TAX INVOICE</div>
@@ -168,32 +168,32 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
             </div>
           </div>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px 24px', marginTop: 22 }}>
-          <div style={{ display: 'flex', gap: 8, fontSize: 12.5 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px 24px', marginTop: 24 }}>
+          <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
             <span style={{ width: 118, color: '#94A3B8', flexShrink: 0 }}>Ditagihkan Kepada</span>
             <span style={{ fontWeight: 600 }}>{v.invPrintDoc.custName}</span>
           </div>
-          <div style={{ display: 'flex', gap: 8, fontSize: 12.5 }}>
+          <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
             <span style={{ width: 118, color: '#94A3B8', flexShrink: 0 }}>Tanggal Terbit</span>
             <span style={{ fontWeight: 500 }}>{v.invPrintDoc.date}</span>
           </div>
-          <div style={{ display: 'flex', gap: 8, fontSize: 12.5 }}>
+          <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
             <span style={{ width: 118, color: '#94A3B8', flexShrink: 0 }}>Ref. Sales Order</span>
             <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
               {v.invPrintDoc.so}
             </span>
           </div>
-          <div style={{ display: 'flex', gap: 8, fontSize: 12.5 }}>
+          <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
             <span style={{ width: 118, color: '#94A3B8', flexShrink: 0 }}>Jatuh Tempo</span>
             <span style={{ fontWeight: 500 }}>{v.invPrintDoc.due}</span>
           </div>
-          <div style={{ display: 'flex', gap: 8, fontSize: 12.5 }}>
+          <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
             <span style={{ width: 118, color: '#94A3B8', flexShrink: 0 }}>Ref. Delivery Order</span>
             <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
               {v.invPrintDoc.doRef}
             </span>
           </div>
-          <div style={{ display: 'flex', gap: 8, fontSize: 12.5 }}>
+          <div style={{ display: 'flex', gap: 8, fontSize: 13 }}>
             <span style={{ width: 118, color: '#94A3B8', flexShrink: 0 }}>Termin · Branch</span>
             <span style={{ fontWeight: 500 }}>
               {v.invPrintDoc.term} · {v.invPrintDoc.branch}
@@ -206,9 +206,9 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               <th
                 style={{
                   textAlign: 'left',
-                  padding: '9px 12px',
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  padding: '8px 12px',
+                  fontSize: 11,
+                  fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: 0.4,
                   color: '#475569',
@@ -221,9 +221,9 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               <th
                 style={{
                   textAlign: 'left',
-                  padding: '9px 12px',
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  padding: '8px 12px',
+                  fontSize: 11,
+                  fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: 0.4,
                   color: '#475569',
@@ -235,9 +235,9 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               <th
                 style={{
                   textAlign: 'right',
-                  padding: '9px 12px',
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  padding: '8px 12px',
+                  fontSize: 11,
+                  fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: 0.4,
                   color: '#475569',
@@ -250,9 +250,9 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               <th
                 style={{
                   textAlign: 'right',
-                  padding: '9px 12px',
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  padding: '8px 12px',
+                  fontSize: 11,
+                  fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: 0.4,
                   color: '#475569',
@@ -265,9 +265,9 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               <th
                 style={{
                   textAlign: 'right',
-                  padding: '9px 12px',
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  padding: '8px 12px',
+                  fontSize: 11,
+                  fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: 0.4,
                   color: '#475569',
@@ -280,9 +280,9 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               <th
                 style={{
                   textAlign: 'right',
-                  padding: '9px 12px',
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  padding: '8px 12px',
+                  fontSize: 11,
+                  fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: 0.4,
                   color: '#475569',
@@ -299,7 +299,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               <tr key={i}>
                 <td
                   style={{
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     fontSize: 12,
                     border: '1px solid #E2E8F0',
                     fontFamily: "'JetBrains Mono',monospace",
@@ -308,16 +308,16 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
                 >
                   {l.no}
                 </td>
-                <td style={{ padding: '9px 12px', border: '1px solid #E2E8F0' }}>
-                  <div style={{ fontSize: 12.5, fontWeight: 500 }}>{l.name}</div>
+                <td style={{ padding: '8px 12px', border: '1px solid #E2E8F0' }}>
+                  <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                   <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {l.code}
                   </div>
                 </td>
                 <td
                   style={{
-                    padding: '9px 12px',
-                    fontSize: 12.5,
+                    padding: '8px 12px',
+                    fontSize: 13,
                     border: '1px solid #E2E8F0',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
@@ -328,7 +328,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     fontSize: 12,
                     border: '1px solid #E2E8F0',
                     textAlign: 'right',
@@ -340,7 +340,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     fontSize: 12,
                     border: '1px solid #E2E8F0',
                     textAlign: 'right',
@@ -352,8 +352,8 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '9px 12px',
-                    fontSize: 12.5,
+                    padding: '8px 12px',
+                    fontSize: 13,
                     border: '1px solid #E2E8F0',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
@@ -382,7 +382,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
             {v.invPrintDoc.terbilang && (
               <div
                 style={{
-                  marginTop: 14,
+                  marginTop: 16,
                   fontSize: 12,
                   color: '#475569',
                   fontStyle: 'italic',
@@ -392,7 +392,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
                 Terbilang: {v.invPrintDoc.terbilang}
               </div>
             )}
-            <div style={{ marginTop: 18, fontSize: 11, color: '#94A3B8', lineHeight: '1.55' }}>
+            <div style={{ marginTop: 20, fontSize: 11, color: '#94A3B8', lineHeight: '1.55' }}>
               Pembayaran ditransfer ke a/n PT. XYZ Indonesia · BCA 588-301-7788
               <br />
               Mohon cantumkan nomor invoice sebagai berita transfer.
@@ -400,7 +400,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
           </div>
           <div style={{ width: 300, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div
-              style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#475569' }}
+              style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}
             >
               <span>Subtotal</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
@@ -408,7 +408,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               </span>
             </div>
             <div
-              style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#475569' }}
+              style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}
             >
               <span>PPN 11%</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
@@ -424,12 +424,12 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
                 borderTop: '1px solid #E2E8F0',
               }}
             >
-              <span style={{ fontSize: 13, fontWeight: 700 }}>Total Tagihan</span>
+              <span style={{ fontSize: 13, fontWeight: 600 }}>Total Tagihan</span>
               <span
                 style={{
                   fontFamily: "'JetBrains Mono',monospace",
                   fontSize: 15,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: '#0F1C2E',
                 }}
               >
@@ -437,7 +437,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               </span>
             </div>
             <div
-              style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12.5, color: '#16A34A' }}
+              style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#16A34A' }}
             >
               <span>Terbayar</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
@@ -453,12 +453,12 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
                 borderTop: '1px solid #E2E8F0',
               }}
             >
-              <span style={{ fontSize: 13, fontWeight: 700 }}>Sisa Tagihan</span>
+              <span style={{ fontSize: 13, fontWeight: 600 }}>Sisa Tagihan</span>
               <span
                 style={{
                   fontFamily: "'JetBrains Mono',monospace",
                   fontSize: 15,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: '#3B5BF6',
                 }}
               >
@@ -468,14 +468,14 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
           </div>
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24, marginTop: 48 }}>
-          <div style={{ fontSize: 11.5, color: '#64748B', lineHeight: '1.6' }}>
+          <div style={{ fontSize: 12, color: '#64748B', lineHeight: '1.6' }}>
             <div style={{ fontWeight: 600, color: '#475569', marginBottom: 4 }}>Catatan</div>
             Faktur sah tanpa tanda tangan basah bila dikirim secara elektronik. Keterlambatan pembayaran dapat
             dikenakan denda sesuai kesepakatan.
           </div>
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 12, color: '#475569', marginBottom: 58 }}>Hormat Kami,</div>
-            <div style={{ borderTop: '1px solid #94A3B8', paddingTop: 7, fontSize: 11.5, color: '#64748B' }}>
+            <div style={{ fontSize: 12, color: '#475569', marginBottom: 60 }}>Hormat Kami,</div>
+            <div style={{ borderTop: '1px solid #94A3B8', paddingTop: 8, fontSize: 12, color: '#64748B' }}>
               Finance · PT. XYZ Indonesia
             </div>
           </div>
@@ -487,7 +487,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
             borderTop: '1px solid #EEF2F6',
             display: 'flex',
             justifyContent: 'space-between',
-            fontSize: 10.5,
+            fontSize: 11,
             color: '#94A3B8',
           }}
         >

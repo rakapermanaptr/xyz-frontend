@@ -35,12 +35,12 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Mutasi Stok</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Mutasi Stok</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Kartu stok &amp; riwayat pergerakan barang · {v.branchLabel}
           </p>
         </div>
@@ -50,8 +50,8 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
             background: '#fff',
             color: '#475569',
             border: '1px solid #E2E8F0',
-            borderRadius: 7,
-            padding: '10px 15px',
+            borderRadius: 8,
+            padding: '10px 16px',
             fontFamily: 'inherit',
             fontSize: 13,
             fontWeight: 600,
@@ -61,7 +61,7 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
           Export Kartu Stok
         </button>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 18 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
         {v.mutStats.map((s, i) => (
           <div
             key={i}
@@ -69,35 +69,34 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '16px 18px',
+              padding: '16px 20px',
             }}
           >
-            <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
+            <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
             <div
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: 18,
                 fontWeight: 600,
-                letterSpacing: -0.5,
-                marginTop: 9,
+                marginTop: 8,
                 color: '#1E293B',
                 whiteSpace: 'nowrap',
               }}
             >
               {s.value}
             </div>
-            <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
+            <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
           </div>
         ))}
       </div>
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 14, flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
         <div
           style={{
             display: 'flex',
             gap: 4,
             background: '#fff',
             border: '1px solid #E2E8F0',
-            borderRadius: 9,
+            borderRadius: 8,
             padding: 4,
             flexWrap: 'wrap',
           }}
@@ -117,7 +116,7 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
             minWidth: 260,
             fontFamily: 'inherit',
             fontSize: 13,
-            padding: '9px 13px',
+            padding: '8px 12px',
             border: '1px solid #E2E8F0',
             borderRadius: 8,
             background: '#fff',
@@ -133,11 +132,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                     width: 120,
                   }}
@@ -147,11 +144,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                     width: 160,
                   }}
@@ -161,11 +156,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -174,11 +167,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -187,11 +178,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -200,11 +189,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                     width: 90,
                   }}
@@ -214,11 +201,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                     width: 100,
                   }}
@@ -228,11 +213,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                     width: 130,
                   }}
@@ -245,15 +228,15 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
               {v.mutRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
                   <td
-                    style={{ padding: '11px 20px', fontSize: 12.5, color: '#64748B', whiteSpace: 'nowrap' }}
+                    style={{ padding: '12px 20px', fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}
                   >
                     {r.date}
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#3B5BF6',
                       fontWeight: 500,
                       whiteSpace: 'nowrap',
@@ -261,32 +244,32 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                   >
                     {r.ref}
                   </td>
-                  <td style={{ padding: '11px 12px' }}>
+                  <td style={{ padding: '12px 12px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                     <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                       {r.code}
                     </div>
                   </td>
-                  <td style={{ padding: '11px 12px' }}>
+                  <td style={{ padding: '12px 12px' }}>
                     <span style={css(r.typeStyle)}>{r.typeLabel}</span>
                   </td>
-                  <td style={{ padding: '11px 12px', fontSize: 12.5, color: '#475569' }}>{r.loc}</td>
-                  <td style={{ padding: '11px 12px', textAlign: 'right' }}>
+                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.loc}</td>
+                  <td style={{ padding: '12px 12px', textAlign: 'right' }}>
                     <span style={css(r.qtyStyle)}>{r.qty}</span>
                   </td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       fontWeight: 500,
                       color: '#1E293B',
                     }}
                   >
                     {r.saldo}
                   </td>
-                  <td style={{ padding: '11px 20px', fontSize: 12, color: '#64748B', whiteSpace: 'nowrap' }}>
+                  <td style={{ padding: '12px 20px', fontSize: 12, color: '#64748B', whiteSpace: 'nowrap' }}>
                     {r.by}
                   </td>
                 </tr>
@@ -297,7 +280,7 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
         {v.mutListEmpty && (
           <div style={{ padding: 48, textAlign: 'center', color: '#94A3B8' }}>
             <div style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Tidak ada mutasi yang cocok</div>
-            <div style={{ fontSize: 13, marginTop: 5 }}>Coba ubah filter tipe, kata kunci, atau branch.</div>
+            <div style={{ fontSize: 13, marginTop: 4 }}>Coba ubah filter tipe, kata kunci, atau branch.</div>
           </div>
         )}
       </div>

@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../../lib/css';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface HeaderVals {
   crumbRoot: string;
@@ -46,7 +47,7 @@ export function Header({ v }: { v: HeaderVals }) {
         <span style={{ color: '#CBD5E1' }}>/</span>
         <span style={{ color: '#1E293B', fontWeight: 600 }}>{v.crumbLeaf}</span>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
         <div style={{ position: 'relative' }}>
           <button
             onClick={v.toggleBranch}
@@ -57,7 +58,7 @@ export function Header({ v }: { v: HeaderVals }) {
               background: '#F1F5F9',
               border: '1px solid #E2E8F0',
               borderRadius: 8,
-              padding: '7px 12px',
+              padding: '8px 12px',
               cursor: v.canPickBranch ? 'pointer' : 'default',
               fontFamily: 'inherit',
               fontSize: 13,
@@ -68,7 +69,7 @@ export function Header({ v }: { v: HeaderVals }) {
             <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#16A34A' }} />
             <span style={{ color: '#94A3B8', fontWeight: 400 }}>Branch:</span>
             {v.branchLabel}
-            {v.canPickBranch && <span style={{ color: '#94A3B8', fontSize: 10 }}>▾</span>}
+            {v.canPickBranch && <Icon name="chevronDown" size={14} style={{ color: '#94A3B8' }} />}
           </button>
           {v.branchOpen && (
             <div
@@ -83,14 +84,14 @@ export function Header({ v }: { v: HeaderVals }) {
                 padding: 6,
                 minWidth: 200,
                 zIndex: 40,
-                animation: 'xyzpop .14s ease',
+                animation: 'xyzpop .14s cubic-bezier(.22,1,.36,1)',
               }}
             >
               {v.branchOptions.map((b, i) => (
                 <Fragment key={i}>
                   <button onClick={b.onClick} style={css(b.style)}>
                     <span>{b.name}</span>{' '}
-                    {b.active ? <span style={{ color: '#3B5BF6', fontWeight: 700 }}>✓</span> : null}
+                    {b.active ? <Icon name="check" size={16} stroke={2} style={{ color: '#3B5BF6' }} /> : null}
                   </button>{' '}
                 </Fragment>
               ))}
@@ -104,7 +105,7 @@ export function Header({ v }: { v: HeaderVals }) {
               position: 'relative',
               width: 38,
               height: 38,
-              borderRadius: 9,
+              borderRadius: 8,
               border: '1px solid #E2E8F0',
               background: '#F8FAFC',
               cursor: 'pointer',
@@ -114,7 +115,7 @@ export function Header({ v }: { v: HeaderVals }) {
               fontSize: 16,
             }}
           >
-            <span>🔔</span>
+            <Icon name="bell" size={18} style={{ color: '#475569' }} />
             {v.hasNotif && (
               <span
                 style={{
@@ -125,11 +126,11 @@ export function Header({ v }: { v: HeaderVals }) {
                   height: 18,
                   padding: '0 4px',
                   boxSizing: 'border-box',
-                  borderRadius: 9,
+                  borderRadius: 8,
                   background: '#DC2626',
                   color: '#fff',
-                  fontSize: 10.5,
-                  fontWeight: 700,
+                  fontSize: 11,
+                  fontWeight: 600,
                   fontFamily: "'JetBrains Mono',monospace",
                   display: 'flex',
                   alignItems: 'center',
@@ -154,7 +155,7 @@ export function Header({ v }: { v: HeaderVals }) {
                 boxShadow: '0 16px 40px rgba(15,28,46,.16)',
                 zIndex: 50,
                 overflow: 'hidden',
-                animation: 'xyzpop .14s ease',
+                animation: 'xyzpop .14s cubic-bezier(.22,1,.36,1)',
               }}
             >
               <div
@@ -162,12 +163,12 @@ export function Header({ v }: { v: HeaderVals }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '13px 16px',
+                  padding: '12px 16px',
                   borderBottom: '1px solid #EEF2F6',
                 }}
               >
-                <span style={{ fontSize: 13.5, fontWeight: 700 }}>Notifikasi</span>
-                <span style={{ fontSize: 11.5, color: '#94A3B8' }}>{v.notifSub}</span>
+                <span style={{ fontSize: 14, fontWeight: 600 }}>Notifikasi</span>
+                <span style={{ fontSize: 12, color: '#94A3B8' }}>{v.notifSub}</span>
               </div>
               <div style={{ maxHeight: 320, overflowY: 'auto' }}>
                 {v.notifItems.map((n, i) => (
@@ -175,10 +176,10 @@ export function Header({ v }: { v: HeaderVals }) {
                     <button onClick={n.onClick} style={css(n.style)}>
                       <span style={css(n.dotStyle)} />{' '}
                       <span style={{ flex: 1, minWidth: 0 }}>
-                        <span style={{ display: 'block', fontSize: 12.5, fontWeight: 600, color: '#1E293B' }}>
+                        <span style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#1E293B' }}>
                           {n.title}
                         </span>
-                        <span style={{ display: 'block', fontSize: 11.5, color: '#94A3B8', marginTop: 2 }}>
+                        <span style={{ display: 'block', fontSize: 12, color: '#94A3B8', marginTop: 2 }}>
                           {n.sub}
                         </span>
                       </span>
@@ -187,7 +188,7 @@ export function Header({ v }: { v: HeaderVals }) {
                 ))}
                 {v.notifEmpty && (
                   <div
-                    style={{ padding: '30px 16px', textAlign: 'center', color: '#94A3B8', fontSize: 12.5 }}
+                    style={{ padding: '32px 16px', textAlign: 'center', color: '#94A3B8', fontSize: 13 }}
                   >
                     Tidak ada dokumen yang menunggu tindakan Anda.
                   </div>
@@ -202,9 +203,9 @@ export function Header({ v }: { v: HeaderVals }) {
                   background: '#F8FAFC',
                   color: '#3B5BF6',
                   fontFamily: 'inherit',
-                  fontSize: 12.5,
+                  fontSize: 13,
                   fontWeight: 600,
-                  padding: 11,
+                  padding: 12,
                   cursor: 'pointer',
                 }}
               >
@@ -233,7 +234,7 @@ export function Header({ v }: { v: HeaderVals }) {
               <div style={{ fontSize: 11, color: '#94A3B8' }}>{v.currUserSub}</div>
             </div>
             <div style={css(v.currUserAvatar)}>{v.currUserInit}</div>
-            <span style={{ color: '#94A3B8', fontSize: 10 }}>▾</span>
+            <Icon name="chevronDown" size={14} style={{ color: '#94A3B8' }} />
           </button>
           {v.roleMenuOpen && (
             <div
@@ -247,13 +248,13 @@ export function Header({ v }: { v: HeaderVals }) {
                 borderRadius: 12,
                 boxShadow: '0 16px 40px rgba(15,28,46,.16)',
                 zIndex: 50,
-                padding: 7,
-                animation: 'xyzpop .14s ease',
+                padding: 8,
+                animation: 'xyzpop .14s cubic-bezier(.22,1,.36,1)',
               }}
             >
-              <div style={{ padding: '9px 9px 11px' }}>
+              <div style={{ padding: '8px 8px 12px' }}>
                 <div style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>{v.currUserName}</div>
-                <div style={{ fontSize: 11.5, color: '#64748B', marginTop: 2 }}>{v.currUserEmail}</div>
+                <div style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>{v.currUserEmail}</div>
                 <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 6 }}>{v.currUserSub}</div>
               </div>
               <button
@@ -262,20 +263,20 @@ export function Header({ v }: { v: HeaderVals }) {
                   width: '100%',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 9,
+                  gap: 8,
                   border: 'none',
                   borderTop: '1px solid #F1F5F9',
                   background: 'none',
                   fontFamily: 'inherit',
-                  fontSize: 12.5,
+                  fontSize: 13,
                   fontWeight: 600,
                   color: '#DC2626',
-                  padding: '10px 9px 5px',
+                  padding: '10px 8px 4px',
                   cursor: 'pointer',
                   textAlign: 'left',
                 }}
               >
-                <span style={{ fontSize: 13 }}>→]</span>
+                <Icon name="logOut" size={16} />
                 Keluar
               </button>
             </div>

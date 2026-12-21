@@ -19,7 +19,7 @@ export function varianceCells(kind: keyof typeof VARIANCE, diff: string, fmt: (s
     selisih: v.sign + fmt(diff),
     selStyle: "font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:" + v.color + ';',
     statusText: v.text,
-    statusStyle: 'font-size:11px; font-weight:600; padding:2px 8px; border-radius:5px; background:' + v.bg + '; color:' + v.fg + ';',
+    statusStyle: 'font-size:11px; font-weight:600; padding:2px 8px; border-radius:6px; background:' + v.bg + '; color:' + v.fg + ';',
   };
 }
 

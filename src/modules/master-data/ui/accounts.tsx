@@ -58,10 +58,10 @@ export function CoaListPage({ v }: ViewProps) {
     type: a.type,
     normal: a.normalSide === 'D' ? 'Debit' : 'Kredit',
     rowStyle: sx.row(i),
-    typeStyle: 'display:inline-flex; align-items:center; gap:7px; font-size:12.5px; font-weight:500; color:#475569;',
+    typeStyle: 'display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:500; color:#475569;',
     dotStyle: 'width:8px; height:8px; border-radius:2px; background:' + (TYPE_COLOR[a.type] ?? '#64748B') + ';',
     normalStyle:
-      "display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:2px 9px; border-radius:5px; background:" +
+      "display:inline-block; font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:2px 8px; border-radius:6px; background:" +
       (a.normalSide === 'D' ? '#EEF2FF' : '#FEF3C7') +
       '; color:' +
       (a.normalSide === 'D' ? '#3B5BF6' : '#B45309') +

@@ -1,4 +1,5 @@
 import { css } from '../../lib/css';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface ApprovalInboxVals {
   perluRoleName: string;
@@ -34,12 +35,12 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Perlu Tindakan</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Perlu Tindakan</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Dokumen yang menunggu tindakan {v.perluRoleName} · {v.perluRoleLabel}
           </p>
         </div>
@@ -51,10 +52,10 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
             background: '#fff',
             border: '1px solid #E2E8F0',
             borderRadius: 10,
-            padding: '9px 16px',
+            padding: '8px 16px',
           }}
         >
-          <span style={{ fontSize: 11.5, color: '#94A3B8', textTransform: 'uppercase', letterSpacing: 0.4 }}>
+          <span style={{ fontSize: 12, color: '#94A3B8' }}>
             Total Antrian
           </span>
           <span
@@ -89,17 +90,17 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: 26,
-              fontWeight: 700,
-              margin: '0 auto 14px',
+              fontSize: 28,
+              fontWeight: 600,
+              margin: '0 auto 16px',
             }}
           >
-            ✓
+            <Icon name="check" size={14} stroke={2} />
           </div>
           <div style={{ fontSize: 15, fontWeight: 600, color: '#1E293B' }}>
             Tidak ada dokumen yang menunggu Anda
           </div>
-          <div style={{ fontSize: 13, color: '#94A3B8', marginTop: 5 }}>
+          <div style={{ fontSize: 13, color: '#94A3B8', marginTop: 4 }}>
             Semua dokumen untuk peran ini sudah tertangani. Ganti role di kanan atas untuk melihat antrean
             peran lain.
           </div>
@@ -115,13 +116,13 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                   background: '#fff',
                   border: '1px solid #E2E8F0',
                   borderRadius: 10,
-                  padding: '9px 15px',
+                  padding: '8px 16px',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: 9,
+                  gap: 8,
                 }}
               >
-                <span style={{ fontSize: 12.5, fontWeight: 600, color: '#475569' }}>{s.type}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: '#475569' }}>{s.type}</span>
                 <span
                   style={{
                     fontFamily: "'JetBrains Mono',monospace",
@@ -145,11 +146,9 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '11px 20px',
+                        padding: '12px 20px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -158,11 +157,9 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -171,11 +168,9 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -184,11 +179,9 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -197,11 +190,9 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <th
                       style={{
                         textAlign: 'right',
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -210,11 +201,9 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <th
                       style={{
                         textAlign: 'left',
-                        padding: '11px 12px',
+                        padding: '12px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -223,11 +212,9 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <th
                       style={{
                         textAlign: 'right',
-                        padding: '11px 20px',
+                        padding: '12px 20px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -240,37 +227,37 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                     <tr key={i} style={css(r.rowStyle)}>
                       <td
                         style={{
-                          padding: '11px 20px',
+                          padding: '12px 20px',
                           fontFamily: "'JetBrains Mono',monospace",
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: '#3B5BF6',
                           fontWeight: 500,
                         }}
                       >
                         {r.code}
                       </td>
-                      <td style={{ padding: '11px 12px', fontSize: 13, fontWeight: 500 }}>{r.typeLabel}</td>
-                      <td style={{ padding: '11px 12px', fontSize: 12.5, color: '#475569' }}>{r.party}</td>
-                      <td style={{ padding: '11px 12px', fontSize: 12.5, color: '#64748B' }}>{r.branch}</td>
+                      <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.typeLabel}</td>
+                      <td style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.party}</td>
+                      <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.branch}</td>
                       <td
                         style={{
-                          padding: '11px 12px',
+                          padding: '12px 12px',
                           textAlign: 'right',
                           fontFamily: "'JetBrains Mono',monospace",
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: 500,
                         }}
                       >
                         {r.total}
                       </td>
-                      <td style={{ padding: '11px 12px' }}>
+                      <td style={{ padding: '12px 12px' }}>
                         <span style={css(r.badgeStyle)}>{r.statusLabel}</span>
                       </td>
-                      <td style={{ padding: '9px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                      <td style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                         <div
                           style={{
                             display: 'inline-flex',
-                            gap: 5,
+                            gap: 4,
                             alignItems: 'center',
                             justifyContent: 'flex-end',
                             flexWrap: 'wrap',
@@ -283,7 +270,7 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                               border: 'none',
                               color: '#64748B',
                               fontFamily: 'inherit',
-                              fontSize: 12.5,
+                              fontSize: 13,
                               fontWeight: 600,
                               cursor: 'pointer',
                               padding: '4px 6px',
@@ -299,10 +286,10 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                                 border: 'none',
                                 color: '#fff',
                                 fontFamily: 'inherit',
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 fontWeight: 600,
                                 cursor: 'pointer',
-                                padding: '5px 11px',
+                                padding: '4px 12px',
                                 borderRadius: 6,
                               }}
                             >
@@ -317,10 +304,10 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                                 border: 'none',
                                 color: '#DC2626',
                                 fontFamily: 'inherit',
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 fontWeight: 600,
                                 cursor: 'pointer',
-                                padding: '5px 11px',
+                                padding: '4px 12px',
                                 borderRadius: 6,
                               }}
                             >
@@ -335,10 +322,10 @@ export function ApprovalInbox({ v }: { v: ApprovalInboxVals }) {
                                 border: 'none',
                                 color: '#B45309',
                                 fontFamily: 'inherit',
-                                fontSize: 12.5,
+                                fontSize: 13,
                                 fontWeight: 600,
                                 cursor: 'pointer',
-                                padding: '5px 11px',
+                                padding: '4px 12px',
                                 borderRadius: 6,
                               }}
                             >

@@ -47,7 +47,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar nota kredit
@@ -64,7 +64,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: -0.3 }}>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>
               {v.cnDetail.code}
             </h1>
             <span style={css(v.cnDetail.typeStyle)}>{v.cnDetail.typeLabel}</span>
@@ -82,8 +82,8 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                 background: '#fff',
                 color: '#475569',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
-                padding: '10px 15px',
+                borderRadius: 8,
+                padding: '10px 16px',
                 fontFamily: 'inherit',
                 fontSize: 13,
                 fontWeight: 600,
@@ -101,8 +101,8 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                 background: '#3B5BF6',
                 color: '#fff',
                 border: 'none',
-                borderRadius: 7,
-                padding: '10px 18px',
+                borderRadius: 8,
+                padding: '10px 20px',
                 fontFamily: 'inherit',
                 fontSize: 13,
                 fontWeight: 600,
@@ -121,12 +121,12 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Detail Koreksi</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 16 }}>Detail Koreksi</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
                 <span style={{ color: '#94A3B8' }}>Referensi</span>
                 <span
                   style={{
@@ -139,19 +139,19 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                   {v.cnDetail.ref}
                 </span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
                 <span style={{ color: '#94A3B8' }}>Pihak</span>
                 <span style={{ fontWeight: 500, textAlign: 'right' }}>{v.cnDetail.party}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
                 <span style={{ color: '#94A3B8' }}>Alasan</span>
                 <span style={{ fontWeight: 500, textAlign: 'right' }}>{v.cnDetail.reason}</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
                 <span style={{ color: '#94A3B8' }}>Jumlah Koreksi</span>
                 <span
                   style={{
-                    fontWeight: 700,
+                    fontWeight: 600,
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
                     color: '#DC2626',
@@ -161,9 +161,9 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                 </span>
               </div>
             </div>
-            <div style={{ height: 1, background: '#EEF2F6', margin: '14px 0' }} />
+            <div style={{ height: 1, background: '#EEF2F6', margin: '16px 0' }} />
             <div style={{ fontSize: 12, color: '#475569', marginBottom: 6, fontWeight: 600 }}>Catatan</div>
-            <div style={{ fontSize: 12.5, color: '#64748B', lineHeight: '1.6' }}>{v.cnDetail.note}</div>
+            <div style={{ fontSize: 13, color: '#64748B', lineHeight: '1.6' }}>{v.cnDetail.note}</div>
             <button
               onClick={v.cnDetail.onGotoRef}
               style={{
@@ -172,7 +172,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                 border: 'none',
                 color: '#3B5BF6',
                 fontFamily: 'inherit',
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer',
                 padding: 0,
@@ -186,12 +186,12 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '18px 20px',
+              padding: '20px 20px',
             }}
           >
-            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 14 }}>Dampak Saldo</div>
+            <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 16 }}>Dampak Saldo</div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
                 <span style={{ color: '#94A3B8' }}>Total Dokumen</span>
                 <span
                   style={{ fontWeight: 500, textAlign: 'right', fontFamily: "'JetBrains Mono',monospace" }}
@@ -200,7 +200,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                 </span>
               </div>
               {v.cnDetail.balance.map((b, i) => (
-                <div key={b.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 12.5 }}>
+                <div key={b.label} style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: 13 }}>
                   <span style={{ color: '#94A3B8' }}>{b.label}</span>
                   <span
                     style={{
@@ -221,7 +221,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
           style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}
         >
           <div
-            style={{ padding: '14px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
+            style={{ padding: '16px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
           >
             {v.cnDetail.journalTitle}
           </div>
@@ -234,8 +234,6 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                     padding: '10px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -247,8 +245,6 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                     padding: '10px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -260,8 +256,6 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                     padding: '10px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -272,23 +266,23 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
             <tbody>
               {v.cnDetail.journal.map((j, i) => (
                 <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '11px 20px', fontSize: 12.5, fontWeight: 500 }}>{j.acc}</td>
+                  <td style={{ padding: '12px 20px', fontSize: 13, fontWeight: 500 }}>{j.acc}</td>
                   <td
                     style={{
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                     }}
                   >
                     {j.dr}
                   </td>
                   <td
                     style={{
-                      padding: '11px 20px',
+                      padding: '12px 20px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                     }}
                   >
                     {j.cr}
@@ -298,7 +292,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
             </tbody>
           </table>
           <div
-            style={{ padding: '14px 20px', fontSize: 11.5, color: '#94A3B8', borderTop: '1px solid #EEF2F6' }}
+            style={{ padding: '16px 20px', fontSize: 12, color: '#94A3B8', borderTop: '1px solid #EEF2F6' }}
           >
             Jurnal otomatis akan diposting ke Buku Besar saat status "Diposting".
           </div>

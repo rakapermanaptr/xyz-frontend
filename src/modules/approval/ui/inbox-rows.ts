@@ -70,9 +70,9 @@ export function useApprovalShell(v: Vals): Partial<Vals> {
       title: e.code + (rej ? ' ditolak — perlu revisi' : ' menunggu persetujuan Anda'),
       sub: e.typeLabel + ' · ' + e.party + ' · ' + formatRupiah(e.total),
       style:
-        'display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; border:none; border-bottom:1px solid #F4F6F9; background:#fff; cursor:pointer; padding:11px 16px; font-family:inherit;',
+        'display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; border:none; border-bottom:1px solid #F4F6F9; background:#fff; cursor:pointer; padding:12px 16px; font-family:inherit;',
       dotStyle:
-        'width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:5px; background:' +
+        'width:8px; height:8px; border-radius:50%; flex-shrink:0; margin-top:4px; background:' +
         (rej ? '#DC2626' : statusBadge({ status: e.approvalStatus }).fg) +
         ';',
       onClick: () => openDoc(e, { notifOpen: false }),

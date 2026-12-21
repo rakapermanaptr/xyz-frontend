@@ -1,4 +1,5 @@
 import { css } from '../../lib/css';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface TrialBalanceVals {
   reportPeriodLabel: string;
@@ -46,12 +47,12 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Trial Balance</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Trial Balance</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Neraca lajur · Periode {v.reportPeriodLabel} · {v.branchLabel}
           </p>
         </div>
@@ -62,8 +63,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -78,8 +79,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
               background: '#fff',
               color: '#3B5BF6',
               border: '1px solid #C7D2FE',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -95,7 +96,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
           style={{
             background: '#FEF2F2',
             border: '1px solid #FECACA',
-            borderRadius: 9,
+            borderRadius: 8,
             padding: '10px 16px',
             marginBottom: 16,
             fontSize: 13,
@@ -111,10 +112,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 9,
+            gap: 8,
             background: '#DCFCE7',
             border: '1px solid #86EFAC',
-            borderRadius: 9,
+            borderRadius: 8,
             padding: '10px 16px',
             marginBottom: 16,
           }}
@@ -130,10 +131,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 11,
-              fontWeight: 700,
+              fontWeight: 600,
             }}
           >
-            ✓
+            <Icon name="check" size={14} stroke={2} />
           </span>
           <span style={{ fontSize: 13, color: '#15803D', fontWeight: 500 }}>
             Neraca seimbang — total debit dan kredit balance. Laba bersih periode{' '}
@@ -150,11 +151,9 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   rowSpan={2}
                   style={{
                     textAlign: 'left',
-                    padding: '9px 16px',
+                    padding: '8px 16px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.3,
                     color: '#64748B',
                     borderRight: '1px solid #EEF2F6',
                   }}
@@ -165,11 +164,9 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   rowSpan={2}
                   style={{
                     textAlign: 'left',
-                    padding: '9px 12px',
+                    padding: '8px 12px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.3,
                     color: '#64748B',
                     borderRight: '1px solid #EEF2F6',
                   }}
@@ -181,10 +178,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   style={{
                     textAlign: 'center',
                     padding: '8px 12px',
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.3,
+                    fontSize: 11,
+                    fontWeight: 600,
                     color: '#64748B',
                     borderRight: '1px solid #EEF2F6',
                     borderBottom: '1px solid #EEF2F6',
@@ -197,10 +192,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   style={{
                     textAlign: 'center',
                     padding: '8px 12px',
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.3,
+                    fontSize: 11,
+                    fontWeight: 600,
                     color: '#64748B',
                     borderRight: '1px solid #EEF2F6',
                     borderBottom: '1px solid #EEF2F6',
@@ -213,10 +206,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   style={{
                     textAlign: 'center',
                     padding: '8px 12px',
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.3,
+                    fontSize: 11,
+                    fontWeight: 600,
                     color: '#64748B',
                     borderRight: '1px solid #EEF2F6',
                     borderBottom: '1px solid #EEF2F6',
@@ -229,10 +220,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   style={{
                     textAlign: 'center',
                     padding: '8px 12px',
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.3,
+                    fontSize: 11,
+                    fontWeight: 600,
                     color: '#1D4ED8',
                     background: '#EEF2FF',
                     borderRight: '1px solid #E2E8F0',
@@ -246,10 +235,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   style={{
                     textAlign: 'center',
                     padding: '8px 12px',
-                    fontSize: 10.5,
-                    fontWeight: 700,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.3,
+                    fontSize: 11,
+                    fontWeight: 600,
                     color: '#B45309',
                     background: '#FFF7ED',
                     borderBottom: '1px solid #FED7AA',
@@ -262,8 +249,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#94A3B8',
                   }}
@@ -273,8 +260,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#94A3B8',
                     borderRight: '1px solid #EEF2F6',
@@ -285,8 +272,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#94A3B8',
                   }}
@@ -296,8 +283,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#94A3B8',
                     borderRight: '1px solid #EEF2F6',
@@ -308,8 +295,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#94A3B8',
                   }}
@@ -319,8 +306,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#94A3B8',
                     borderRight: '1px solid #EEF2F6',
@@ -331,8 +318,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#6366F1',
                     background: '#EEF2FF',
@@ -343,8 +330,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#6366F1',
                     background: '#EEF2FF',
@@ -356,8 +343,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 12px',
-                    fontSize: 10.5,
+                    padding: '8px 12px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#D97706',
                     background: '#FFF7ED',
@@ -368,8 +355,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <th
                   style={{
                     textAlign: 'right',
-                    padding: '7px 16px',
-                    fontSize: 10.5,
+                    padding: '8px 16px',
+                    fontSize: 11,
                     fontWeight: 600,
                     color: '#D97706',
                     background: '#FFF7ED',
@@ -384,7 +371,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <tr key={i} style={css(r.rowStyle)}>
                   <td
                     style={{
-                      padding: '9px 16px',
+                      padding: '8px 16px',
                       fontFamily: "'JetBrains Mono',monospace",
                       fontSize: 12,
                       color: '#3B5BF6',
@@ -396,8 +383,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
-                      fontSize: 12.5,
+                      padding: '8px 12px',
+                      fontSize: 13,
                       fontWeight: 500,
                       borderRight: '1px solid #F1F5F9',
                     }}
@@ -406,10 +393,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#475569',
                     }}
                   >
@@ -417,10 +404,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#475569',
                       borderRight: '1px solid #F1F5F9',
                     }}
@@ -429,10 +416,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#475569',
                     }}
                   >
@@ -440,10 +427,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#475569',
                       borderRight: '1px solid #F1F5F9',
                     }}
@@ -452,10 +439,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#1E293B',
                       fontWeight: 500,
                     }}
@@ -464,10 +451,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#1E293B',
                       fontWeight: 500,
                       borderRight: '1px solid #F1F5F9',
@@ -477,10 +464,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#1E293B',
                       background: '#F8F9FF',
                     }}
@@ -489,10 +476,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#1E293B',
                       background: '#F8F9FF',
                       borderRight: '1px solid #EEF2F6',
@@ -502,10 +489,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#1E293B',
                       background: '#FFFBF5',
                     }}
@@ -514,10 +501,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   </td>
                   <td
                     style={{
-                      padding: '9px 16px',
+                      padding: '8px 16px',
                       textAlign: 'right',
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#1E293B',
                       background: '#FFFBF5',
                     }}
@@ -532,9 +519,9 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 <td
                   colSpan={2}
                   style={{
-                    padding: '11px 16px',
+                    padding: '12px 16px',
                     fontSize: 12,
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color: '#475569',
                     borderRight: '1px solid #E2E8F0',
                   }}
@@ -543,10 +530,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                   }}
                 >
@@ -554,10 +541,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     borderRight: '1px solid #E2E8F0',
                   }}
@@ -566,10 +553,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                   }}
                 >
@@ -577,10 +564,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     borderRight: '1px solid #E2E8F0',
                   }}
@@ -589,10 +576,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                   }}
                 >
@@ -600,10 +587,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     borderRight: '1px solid #E2E8F0',
                   }}
@@ -612,10 +599,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     background: '#E8ECFF',
                   }}
@@ -624,10 +611,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     background: '#E8ECFF',
                     borderRight: '1px solid #E2E8F0',
@@ -637,10 +624,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     background: '#FFF1E0',
                   }}
@@ -649,10 +636,10 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 16px',
+                    padding: '12px 16px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     background: '#FFF1E0',
                   }}
@@ -680,7 +667,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '10px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     background: '#F8F9FF',
                     color: '#94A3B8',
                   }}
@@ -692,7 +679,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '10px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     color: '#16A34A',
                     background: '#F8F9FF',
@@ -706,7 +693,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '10px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     color: '#16A34A',
                     background: '#FFFBF5',
@@ -719,7 +706,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '10px 16px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     background: '#FFFBF5',
                     color: '#94A3B8',
                   }}
@@ -732,8 +719,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                   colSpan={2}
                   style={{
                     padding: '12px 16px',
-                    fontSize: 12.5,
-                    fontWeight: 700,
+                    fontSize: 13,
+                    fontWeight: 600,
                     borderRight: '1px solid #26354A',
                   }}
                 >
@@ -744,7 +731,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                   }}
                 >
@@ -755,7 +742,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     borderRight: '1px solid #26354A',
                   }}
@@ -767,7 +754,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                   }}
                 >
@@ -778,7 +765,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     borderRight: '1px solid #26354A',
                   }}
@@ -790,7 +777,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                   }}
                 >
@@ -801,7 +788,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
+                    fontSize: 12,
                     fontWeight: 600,
                     borderRight: '1px solid #26354A',
                   }}
@@ -813,8 +800,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
-                    fontWeight: 700,
+                    fontSize: 12,
+                    fontWeight: 600,
                     color: '#93C5FD',
                   }}
                 >
@@ -825,8 +812,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
-                    fontWeight: 700,
+                    fontSize: 12,
+                    fontWeight: 600,
                     color: '#93C5FD',
                     borderRight: '1px solid #26354A',
                   }}
@@ -838,8 +825,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
-                    fontWeight: 700,
+                    fontSize: 12,
+                    fontWeight: 600,
                     color: '#FCD34D',
                   }}
                 >
@@ -850,8 +837,8 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
                     padding: '12px 16px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 11.5,
-                    fontWeight: 700,
+                    fontSize: 12,
+                    fontWeight: 600,
                     color: '#FCD34D',
                   }}
                 >

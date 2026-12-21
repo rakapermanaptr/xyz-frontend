@@ -90,7 +90,7 @@ export function InvoiceListPage({ v }: ViewProps) {
     canSettle: (inv.status === 'issued' || inv.status === 'partial') && can('invoice_ap', 'edit'),
     rowStyle: sx.row(i),
     badgeStyle: sx.badge(statusBadge(inv)),
-    dueStyle: 'font-size:12.5px; white-space:nowrap; color:' + (inv.isOverdue ? '#DC2626' : '#64748B') + '; font-weight:' + (inv.isOverdue ? '600' : '400') + ';',
+    dueStyle: 'font-size:13px; white-space:nowrap; color:' + (inv.isOverdue ? '#DC2626' : '#64748B') + '; font-weight:' + (inv.isOverdue ? '600' : '400') + ';',
     onDetail: () => logic.navigate('ar_detail', { arSelected: inv.code }),
     onSettle: () => logic.setState({ settleFor: inv.code }),
     onPrint: () => logic.setState({ invPrint: inv.code }),
@@ -303,7 +303,7 @@ function InvDetail({ v, inv, onBack, onReload }: ViewProps & { inv: Invoice; onB
                 },
               })
             }
-            style={{ background: '#fff', color: '#DC2626', border: '1px solid #FCA5A5', borderRadius: 7, padding: '10px 16px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+            style={{ background: '#fff', color: '#DC2626', border: '1px solid #FCA5A5', borderRadius: 8, padding: '10px 16px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
           >
             Batalkan
           </button>
@@ -463,7 +463,7 @@ export function InvoicePrintOverlay({ v }: ViewProps) {
           paidFull: settled,
           terbilang: p.terbilang,
           stampStyle:
-            'display:inline-block; font-size:13px; font-weight:700; letter-spacing:1px; padding:6px 16px; border:2px solid ' +
+            'display:inline-block; font-size:13px; font-weight:600; padding:6px 16px; border:2px solid ' +
             stamp + '; color:' + stamp + '; border-radius:6px; transform:rotate(-7deg);',
           stampText: p.status === 'cancelled' ? 'BATAL' : settled ? 'LUNAS' : 'BELUM LUNAS',
           lines: p.lines.map((l, i) => ({

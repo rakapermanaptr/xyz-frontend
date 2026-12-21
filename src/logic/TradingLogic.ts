@@ -1,5 +1,5 @@
 import { Store } from './store';
-import { avatarColor, initials, type AuthModule } from '../modules/auth';
+import { initials, type AuthModule } from '../modules/auth';
 import { userMessage } from '../shared/application';
 import { canOpenPage, canPickBranch, ROLE_LABELS, type BranchFilter, type Role } from '../shared/domain';
 import type { FieldEvent, ModalSpec, Toast, ToastTone } from './types';
@@ -111,7 +111,7 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
     ],
   },
   {
-    label: 'MASTER DATA',
+    label: 'Master data',
     items: [
       { label: 'Customer', page: 'customer' },
       { label: 'Supplier', page: 'supplier' },
@@ -120,15 +120,15 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
     ],
   },
   {
-    label: 'PEMBELIAN',
+    label: 'Pembelian',
     items: [
       { label: 'Purchase Order', page: 'po' },
-      { label: 'Good Received Note', page: 'grn' },
+      { label: 'Goods Receipt Note', page: 'grn' },
       { label: 'Account Payable', page: 'ap' },
     ],
   },
   {
-    label: 'INVENTORI',
+    label: 'Inventori',
     items: [
       { label: 'Mutasi Stok', page: 'mutasi' },
       { label: 'Scrap', page: 'scrap' },
@@ -136,7 +136,7 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
     ],
   },
   {
-    label: 'PENJUALAN',
+    label: 'Penjualan',
     items: [
       { label: 'Sales Order', page: 'so' },
       { label: 'Delivery Order', page: 'do' },
@@ -144,7 +144,7 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
     ],
   },
   {
-    label: 'AKUNTANSI',
+    label: 'Akuntansi',
     items: [
       { label: 'Jurnal Entry', page: 'jurnal' },
       { label: 'Trial Balance', page: 'trial' },
@@ -152,10 +152,10 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
       { label: 'Balance Sheet', page: 'balance' },
     ],
   },
-  { label: 'NOTA KREDIT', items: [{ label: 'Nota Kredit', page: 'cn' }] },
-  { label: 'ASET TETAP', items: [{ label: 'Aset Tetap', page: 'aset' }] },
+  { label: 'Nota kredit', items: [{ label: 'Nota Kredit', page: 'cn' }] },
+  { label: 'Aset tetap', items: [{ label: 'Aset Tetap', page: 'aset' }] },
   {
-    label: 'PENGATURAN',
+    label: 'Pengaturan',
     items: [
       { label: 'Users', page: 'users' },
       { label: 'Role & Akses', page: 'roles' },
@@ -198,9 +198,9 @@ const CRUMBS: Record<string, readonly [string, string]> = {
   po: ['Pembelian', 'Purchase Order'],
   po_new: ['Pembelian', 'Buat Purchase Order'],
   po_detail: ['Pembelian', 'Detail Purchase Order'],
-  grn: ['Pembelian', 'Good Received Note'],
+  grn: ['Pembelian', 'Goods Receipt Note'],
   grn_new: ['Pembelian', 'Buat GRN'],
-  grn_detail: ['Pembelian', 'Detail Good Received Note'],
+  grn_detail: ['Pembelian', 'Detail Goods Receipt Note'],
   ap: ['Pembelian', 'Account Payable'],
   ap_new: ['Pembelian', 'Buat Account Payable'],
   ap_detail: ['Pembelian', 'Detail Account Payable'],
@@ -269,12 +269,12 @@ const TOAST_LOOK: Record<ToastTone, { bg: string; icon: string; ic: string }> = 
 };
 
 const LOGIN_INPUT =
-  'width:100%; box-sizing:border-box; font-family:inherit; font-size:13.5px; padding:11px 13px; border:1px solid #E2E8F0; border-radius:9px; background:#fff; color:#1E293B;';
+  'width:100%; box-sizing:border-box; font-family:inherit; font-size:14px; padding:12px 12px; border:1px solid #E2E8F0; border-radius:8px; background:#fff; color:#1E293B;';
 
 function navStyle(active: boolean) {
   const base =
-    'display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; border:none; font-family:inherit; font-size:13.5px; font-weight:500; padding:8px 12px; border-radius:8px; cursor:pointer; transition:background .12s;';
-  return base + (active ? 'background:rgba(59,91,246,.18); color:#fff; box-shadow:inset 3px 0 0 #3B5BF6;' : 'background:transparent; color:#94A3B8;');
+    'display:flex; align-items:center; justify-content:space-between; width:100%; text-align:left; border:none; font-family:inherit; font-size:14px; font-weight:500; padding:8px 12px; border-radius:8px; cursor:pointer; transition:background-color .14s cubic-bezier(.22,1,.36,1), color .14s cubic-bezier(.22,1,.36,1);';
+  return base + (active ? 'background:rgba(255,255,255,.08); color:#fff; box-shadow:inset 0 1px 0 rgba(255,255,255,.06);' : 'background:transparent; color:#94A3B8;');
 }
 
 /** Navigation presenter: page routing, the shell (sidebar, header, login, modal, toast) and UI state. */
@@ -337,7 +337,7 @@ export class TradingLogic extends Store<State> {
       const user = this.user();
       // A new session starts clean: no filters, selections or report period from the previous user.
       this.setState({ ...initialState, loginEmail: this.state.loginEmail, loginRemember: this.state.loginRemember });
-      if (user) this.toastMsg('Selamat datang, ' + user.name.split(' ')[0] + ' · ' + user.roleLabel, 'success');
+      if (user) this.toastMsg('Masuk sebagai ' + user.name + ' · ' + user.roleLabel, 'success');
     } catch (e) {
       this.setState({ loginBusy: false, loginErr: userMessage(e) });
     }
@@ -368,7 +368,7 @@ export class TradingLogic extends Store<State> {
           hasBadge: false,
           badge: 0 as number | undefined,
           badgeStyle:
-            "min-width:18px; height:18px; padding:0 5px; box-sizing:border-box; border-radius:9px; background:#DC2626; color:#fff; font-size:10.5px; font-weight:700; font-family:'JetBrains Mono',monospace; display:flex; align-items:center; justify-content:center;",
+            "min-width:18px; height:18px; padding:0 4px; box-sizing:border-box; border-radius:8px; background:#DC2626; color:#fff; font-size:11px; font-weight:600; font-family:'JetBrains Mono',monospace; display:flex; align-items:center; justify-content:center;",
           style: navStyle(it.page === activeMenu),
           onClick: () => this.goto(it.page),
         })),
@@ -383,7 +383,7 @@ export class TradingLogic extends Store<State> {
         (branch === b ? '#F1F5F9' : 'transparent') +
         '; color:#1E293B; font-family:inherit; font-size:13px; font-weight:' +
         (branch === b ? '600' : '500') +
-        '; padding:8px 11px; border-radius:7px; cursor:pointer;',
+        '; padding:8px 12px; border-radius:8px; cursor:pointer;',
       onClick: () => {
         this.auth.session.setBranch(b);
         this.setState({ branchOpen: false });
@@ -392,7 +392,7 @@ export class TradingLogic extends Store<State> {
     const branchPills = (pickBranch ? BRANCHES : []).map((b) => ({
       label: b === 'ALL' ? 'Semua' : b,
       style:
-        'border:none; font-family:inherit; font-size:12.5px; font-weight:600; padding:6px 13px; border-radius:7px; cursor:pointer; background:' +
+        'border:none; font-family:inherit; font-size:13px; font-weight:600; padding:6px 12px; border-radius:8px; cursor:pointer; background:' +
         (branch === b ? '#3B5BF6' : 'transparent') +
         '; color:' +
         (branch === b ? '#fff' : '#64748B') +
@@ -401,8 +401,8 @@ export class TradingLogic extends Store<State> {
     }));
 
     const persona = me
-      ? { name: me.name, role: me.roleLabel + ' · ' + me.branchName, init: initials(me.name), color: avatarColor(me.role) }
-      : { name: '', role: '', init: '', color: '#94A3B8' };
+      ? { name: me.name, role: me.roleLabel + ' · ' + me.branchName, init: initials(me.name) }
+      : { name: '', role: '', init: '' };
 
     const modal = this.state.modal;
     let modalView = null;
@@ -412,12 +412,12 @@ export class TradingLogic extends Store<State> {
       modalView = {
         ...modal,
         iconStyle:
-          'width:30px; height:30px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:700; background:' +
+          'width:30px; height:30px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:600; background:' +
           accBg +
           '; color:' +
           acc +
           ';',
-        confirmStyle: 'padding:9px 18px; border-radius:8px; border:none; background:' + acc + '; color:#fff; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;',
+        confirmStyle: 'padding:8px 20px; border-radius:8px; border:none; background:' + acc + '; color:#fff; font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;',
         lines: modal.lines.map((l) => ({ text: l.text, dotStyle: 'width:6px; height:6px; border-radius:50%; flex-shrink:0; background:' + acc + ';' })),
       };
     }
@@ -429,9 +429,9 @@ export class TradingLogic extends Store<State> {
         msg: toast.msg,
         icon: tm.icon,
         style:
-          'display:flex; align-items:center; gap:11px; background:' + tm.bg + '; color:#fff; padding:11px 18px; border-radius:11px; box-shadow:0 14px 34px rgba(15,28,46,.32);',
+          'display:flex; align-items:center; gap:12px; background:' + tm.bg + '; color:#fff; padding:12px 20px; border-radius:12px; box-shadow:0 8px 24px rgba(15,28,46,.16);',
         iconStyle:
-          'width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; background:rgba(255,255,255,.12); color:' +
+          'width:20px; height:20px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:600; background:rgba(255,255,255,.12); color:' +
           tm.ic +
           ';',
       };
@@ -455,9 +455,7 @@ export class TradingLogic extends Store<State> {
       currUserInit: persona.init,
       currUserEmail: me?.email ?? '',
       currUserAvatar:
-        'width:36px; height:36px; border-radius:50%; background:' +
-        persona.color +
-        '; color:#fff; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px; flex-shrink:0;',
+        'width:36px; height:36px; border-radius:50%; background:#E2E8F0; color:#334155; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px; flex-shrink:0;',
       roleMenuOpen: this.state.roleMenuOpen,
       toggleRoleMenu: this.toggleRoleMenu,
       // Inbox-driven values start empty; the approval shell fills them from the API inbox.
@@ -557,7 +555,7 @@ export class TradingLogic extends Store<State> {
       loginRemember: this.state.loginRemember,
       toggleLoginRemember: () => this.setState({ loginRemember: !this.state.loginRemember }),
       loginRememberBox:
-        'width:16px; height:16px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:10px; font-weight:700; color:#fff; border:1.5px solid ' +
+        'width:16px; height:16px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#fff; border:1.5px solid ' +
         (this.state.loginRemember ? '#3B5BF6' : '#CBD5E1') +
         '; background:' +
         (this.state.loginRemember ? '#3B5BF6' : '#fff') +
@@ -571,11 +569,9 @@ export class TradingLogic extends Store<State> {
           role: ROLE_LABELS[a.role],
           init: initials(a.name),
           avatar:
-            'width:28px; height:28px; border-radius:7px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:700; color:#fff; background:' +
-            avatarColor(a.role) +
-            ';',
+            'width:28px; height:28px; border-radius:8px; flex-shrink:0; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; color:#334155; background:#F1F5F9;',
           style:
-            'display:flex; align-items:center; gap:9px; padding:9px 10px; border-radius:9px; cursor:pointer; font-family:inherit; text-align:left; background:#fff; border:1.5px solid ' +
+            'display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; cursor:pointer; font-family:inherit; text-align:left; background:#fff; border:1.5px solid ' +
             (picked ? '#3B5BF6' : '#E2E8F0') +
             '; box-shadow:' +
             (picked ? '0 0 0 3px rgba(59,91,246,.12)' : 'none') +

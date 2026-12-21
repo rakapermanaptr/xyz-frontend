@@ -17,7 +17,7 @@ const ITEM_FIELDS = { category: 'cat', reorderPoint: 'reorder', sellPrice: 'pric
 
 function marginStyle(pct: string, target: string): string {
   return (
-    "font-family:'JetBrains Mono',monospace; font-size:13.5px; font-weight:700; color:" +
+    "font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:600; color:" +
     (meetsMarginTarget(pct, target) ? '#16A34A' : '#D97706') +
     ';'
   );

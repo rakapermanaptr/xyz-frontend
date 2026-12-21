@@ -197,7 +197,7 @@ export function DeliveryOrderNewPage({ v }: ViewProps) {
               over,
               rowStyle: 'border-top:1px solid #F1F5F9; background:' + (over ? '#FEF6F6' : '#fff') + ';',
               shipStyle: inp(over),
-              warn: over ? save.errors[`lines[${i}].qty`] ?? '⚠ Maks ' + formatQty(l.qtyRemaining) + ' ' + l.uom + ' sesuai sisa SO' : '',
+              warn: over ? save.errors[`lines[${i}].qty`] ?? 'Maks ' + formatQty(l.qtyRemaining) + ' ' + l.uom + ' sesuai sisa SO' : '',
               onShip: (e: FieldEvent) => setEdits((prev) => ({ ...prev, [soCode]: { ...prev[soCode], [i]: e.target.value } })),
             };
           }),
@@ -229,10 +229,10 @@ export function DeliveryOrderDetailPage({ v }: ViewProps) {
   return <DoDetail key={detail.data.version} v={v} d={detail.data} onBack={back} onReload={() => void detail.refetch()} />;
 }
 
-const BTN: CSSProperties = { border: 'none', borderRadius: 7, padding: '10px 18px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' };
+const BTN: CSSProperties = { border: 'none', borderRadius: 8, padding: '10px 20px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' };
 const BTN_PRIMARY: CSSProperties = { ...BTN, background: '#3B5BF6', color: '#fff' };
 const BTN_DANGER: CSSProperties = { ...BTN, background: '#fff', color: '#DC2626', border: '1px solid #FCA5A5', padding: '10px 16px' };
-const INPUT: CSSProperties = { width: '100%', boxSizing: 'border-box', fontFamily: 'inherit', fontSize: 13, padding: '9px 12px', border: '1px solid #E2E8F0', borderRadius: 7, color: '#1E293B' };
+const INPUT: CSSProperties = { width: '100%', boxSizing: 'border-box', fontFamily: 'inherit', fontSize: 13, padding: '8px 12px', border: '1px solid #E2E8F0', borderRadius: 8, color: '#1E293B' };
 const LABEL: CSSProperties = { display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 };
 
 function DoDetail({ v, d, onBack, onReload }: ViewProps & { d: DeliveryOrder; onBack: () => void; onReload: () => void }) {
@@ -300,12 +300,12 @@ function DoDetail({ v, d, onBack, onReload }: ViewProps & { d: DeliveryOrder; on
 
   const panel =
     perms.dispatch && editable ? (
-      <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '18px 22px', marginBottom: 16 }}>
+      <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '20px 24px', marginBottom: 16 }}>
         <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Data Pengiriman</div>
-        <div style={{ fontSize: 12.5, color: '#94A3B8', marginBottom: 14 }}>
+        <div style={{ fontSize: 13, color: '#94A3B8', marginBottom: 16 }}>
           Driver dan plat nomor wajib diisi sebelum DO diterbitkan. Saat diterbitkan, stok keluar dari gudang dan HPP dicatat.
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 14, alignItems: 'end' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, alignItems: 'end' }}>
           <div>
             <label style={LABEL}>
               Driver <span style={{ color: '#DC2626' }}>*</span>
@@ -417,7 +417,7 @@ function DoDetail({ v, d, onBack, onReload }: ViewProps & { d: DeliveryOrder; on
         qtySo: formatQty(l.qtySo),
         qtyKirim: formatQty(l.qty),
         selisih: (diff.gt(0) ? '−' : diff.lt(0) ? '+' : '') + formatQty(diff.abs().toString()),
-        selStyle: "font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; color:" + (diff.gt(0) ? '#D97706' : diff.lt(0) ? '#DC2626' : '#16A34A') + ';',
+        selStyle: "font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; color:" + (diff.gt(0) ? '#D97706' : diff.lt(0) ? '#DC2626' : '#16A34A') + ';',
         rowStyle: 'border-top:1px solid #F1F5F9;',
       };
     }),

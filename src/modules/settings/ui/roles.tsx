@@ -15,7 +15,7 @@ import { settingsKeys } from './keys';
 import { useAllUsers } from './queries';
 
 const cellStyle = (level: AccessLevel) =>
-  'display:inline-block; min-width:46px; text-align:center; font-size:11px; font-weight:600; padding:3px 8px; border-radius:5px; background:' +
+  'display:inline-block; min-width:46px; text-align:center; font-size:11px; font-weight:600; padding:4px 8px; border-radius:6px; background:' +
   LEVEL_STYLE[level].bg +
   '; color:' +
   LEVEL_STYLE[level].fg +
@@ -69,7 +69,7 @@ export function RoleAccessPage() {
             count: formatDecimal(counts[r.key] ?? 0) + ' user',
             initial: r.name[0],
             badgeStyle:
-              'width:40px; height:40px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:15px; background:' +
+              'width:40px; height:40px; border-radius:10px; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:15px; background:' +
               ROLE_COLOR[r.key] +
               ';',
             onManage: () => logic.navigate('users', { userRole: r.key, userQuery: '' }),

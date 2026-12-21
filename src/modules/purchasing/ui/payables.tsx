@@ -90,7 +90,7 @@ export function PayableListPage({ v }: ViewProps) {
       canSettle: payable && can('invoice_ap', 'edit'),
       rowStyle: sx.row(i),
       badgeStyle: sx.badge(statusBadge(ap)),
-      dueStyle: 'font-size:12.5px; white-space:nowrap; color:' + (ap.isOverdue ? '#DC2626' : '#64748B') + '; font-weight:' + (ap.isOverdue ? '600' : '400') + ';',
+      dueStyle: 'font-size:13px; white-space:nowrap; color:' + (ap.isOverdue ? '#DC2626' : '#64748B') + '; font-weight:' + (ap.isOverdue ? '600' : '400') + ';',
       onDetail: () => logic.navigate('ap_detail', { apSelected: ap.code }),
       onSettle: () => logic.setState({ settleApFor: ap.code }),
     };
@@ -323,7 +323,7 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
                 },
               })
             }
-            style={{ background: '#fff', color: '#DC2626', border: '1px solid #FCA5A5', borderRadius: 7, padding: '10px 16px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+            style={{ background: '#fff', color: '#DC2626', border: '1px solid #FCA5A5', borderRadius: 8, padding: '10px 16px', fontFamily: 'inherit', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
           >
             Hapus
           </button>

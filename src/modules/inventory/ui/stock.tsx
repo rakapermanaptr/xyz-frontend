@@ -57,7 +57,7 @@ const TITLE_CASE: Record<string, string> = { 'AUTO FILM': 'Auto Film', 'WINDOW F
 function typeStyle(type: string): string {
   const c = movementColors(type);
   return (
-    'display:inline-flex; align-items:center; gap:5px; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:5px; background:' +
+    'display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:600; padding:4px 10px; border-radius:6px; background:' +
     c.bg +
     '; color:' +
     c.fg +
@@ -77,10 +77,10 @@ function itemHeader(row: Pick<StockRow, 'code' | 'name' | 'category' | 'uom' | '
     abbr: CAT_ABBR[row.category] ?? 'IT',
     statusLabel: b.label,
     avatarStyle:
-      "width:54px; height:54px; border-radius:13px; flex-shrink:0; background:" +
+      "width:54px; height:54px; border-radius:12px; flex-shrink:0; background:" +
       b.fg +
-      "; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:16px; font-family:'JetBrains Mono',monospace;",
-    catStyle: 'display:inline-block; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:20px; background:#EEF2FF; color:#3B5BF6;',
+      "; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:16px; font-family:'JetBrains Mono',monospace;",
+    catStyle: 'display:inline-block; font-size:12px; font-weight:600; padding:4px 10px; border-radius:20px; background:#EEF2FF; color:#3B5BF6;',
     statusStyle: sx.badge(b),
   };
 }
@@ -145,7 +145,7 @@ export function InventoryListPage({ v }: ViewProps) {
       marginPct: pct.replace('.', ',') + '%',
       marginTarget: formatDecimal(tgt, 2) + '%',
       marginStyle:
-        "display:inline-block; font-family:'JetBrains Mono',monospace; font-size:12.5px; font-weight:600; padding:2px 9px; border-radius:5px; background:" +
+        "display:inline-block; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; padding:2px 8px; border-radius:6px; background:" +
         (ok ? '#DCFCE7' : '#FEF3C7') +
         '; color:' +
         (ok ? '#15803D' : '#B45309') +
@@ -353,12 +353,12 @@ function MovementPanel({ itemCode, uom, avgCost, stock }: { itemCode: string; uo
   };
 
   const e = post.errors;
-  const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 14, alignItems: 'start' } as const;
+  const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 16, alignItems: 'start' } as const;
   return (
     <div style={CARD}>
       <ErrorBanner error={post.banner} onClose={post.clearBanner} />
       <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 4 }}>Catat Mutasi Manual</div>
-      <div style={{ fontSize: 12.5, color: '#94A3B8', marginBottom: 14 }}>
+      <div style={{ fontSize: 13, color: '#94A3B8', marginBottom: 16 }}>
         Stok tidak boleh minus. Tersedia di gudang ini: {formatQty(available)} {uom} · HPP rata-rata {formatRupiah(avgCost)}
       </div>
       <div style={grid}>
@@ -434,7 +434,7 @@ function MovementPanel({ itemCode, uom, avgCost, stock }: { itemCode: string; uo
           <FieldError msg={e.note} />
         </div>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 14 }}>
+      <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
         <button disabled={post.busy || sources.length === 0} onClick={confirm} style={{ ...BTN_PRIMARY, opacity: post.busy ? 0.6 : 1 }}>
           Catat Mutasi
         </button>

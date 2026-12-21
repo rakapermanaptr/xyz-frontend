@@ -40,7 +40,7 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -59,9 +59,8 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
             <h1
               style={{
                 margin: 0,
-                fontSize: 23,
-                fontWeight: 700,
-                letterSpacing: -0.3,
+                fontSize: 24,
+                fontWeight: 600,
                 fontFamily: "'JetBrains Mono',monospace",
                 whiteSpace: 'nowrap',
               }}
@@ -70,7 +69,7 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
             </h1>
             <span style={css(jeD.badgeStyle)}>{jeD.statusLabel}</span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>{jeD.desc}</p>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>{jeD.desc}</p>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button
@@ -79,8 +78,8 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -96,8 +95,8 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                 background: '#16A34A',
                 color: '#fff',
                 border: 'none',
-                borderRadius: 7,
-                padding: '10px 18px',
+                borderRadius: 8,
+                padding: '10px 20px',
                 fontFamily: 'inherit',
                 fontSize: 13,
                 fontWeight: 600,
@@ -114,135 +113,119 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
           background: '#fff',
           border: '1px solid #E2E8F0',
           borderRadius: 12,
-          padding: '20px 22px',
+          padding: '20px 24px',
           marginBottom: 16,
           display: 'grid',
           gridTemplateColumns: 'repeat(4,1fr)',
-          gap: '18px 24px',
+          gap: '20px 24px',
         }}
       >
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Tanggal
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{jeD.date}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{jeD.date}</div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Sumber / Ref
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500, fontFamily: "'JetBrains Mono',monospace" }}>
+          <div style={{ fontSize: 14, fontWeight: 500, fontFamily: "'JetBrains Mono',monospace" }}>
             {jeD.src}
           </div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Tipe Jurnal
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{jeD.type}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{jeD.type}</div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Branch
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{jeD.branch}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{jeD.branch}</div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Dibuat Oleh
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{jeD.by}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{jeD.by}</div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Total Debit
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 600, fontFamily: "'JetBrains Mono',monospace" }}>
+          <div style={{ fontSize: 14, fontWeight: 600, fontFamily: "'JetBrains Mono',monospace" }}>
             {jeD.drFmt}
           </div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Total Kredit
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 600, fontFamily: "'JetBrains Mono',monospace" }}>
+          <div style={{ fontSize: 14, fontWeight: 600, fontFamily: "'JetBrains Mono',monospace" }}>
             {jeD.crFmt}
           </div>
         </div>
         <div>
           <div
             style={{
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
-              textTransform: 'uppercase',
-              letterSpacing: 0.4,
-              marginBottom: 5,
+              marginBottom: 4,
             }}
           >
             Status
           </div>
-          <div style={{ fontSize: 13.5, fontWeight: 500 }}>{jeD.statusLabel}</div>
+          <div style={{ fontSize: 14, fontWeight: 500 }}>{jeD.statusLabel}</div>
         </div>
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div
-          style={{ padding: '14px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
+          style={{ padding: '16px 20px', borderBottom: '1px solid #EEF2F6', fontSize: 14, fontWeight: 600 }}
         >
           Baris Jurnal
         </div>
@@ -255,8 +238,6 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -268,8 +249,6 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -281,8 +260,6 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -294,8 +271,6 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -308,22 +283,22 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
               <tr key={i} style={css(l.rowStyle)}>
                 <td
                   style={{
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: '#3B5BF6',
                     fontWeight: 500,
                   }}
                 >
                   {l.code}
                 </td>
-                <td style={{ padding: '11px 12px', fontSize: 13, fontWeight: 500 }}>{l.name}</td>
+                <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{l.name}</td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: 500,
                   }}
                 >
@@ -331,10 +306,10 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: '#64748B',
                   }}
                 >
@@ -345,7 +320,7 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
           </tbody>
           <tfoot>
             <tr style={{ background: '#0F1C2E', color: '#fff' }}>
-              <td colSpan={2} style={{ padding: '12px 20px', fontSize: 12.5, fontWeight: 700 }}>
+              <td colSpan={2} style={{ padding: '12px 20px', fontSize: 13, fontWeight: 600 }}>
                 TOTAL
               </td>
               <td
@@ -354,7 +329,7 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                   textAlign: 'right',
                   fontFamily: "'JetBrains Mono',monospace",
                   fontSize: 13,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: '#93C5FD',
                 }}
               >
@@ -366,7 +341,7 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
                   textAlign: 'right',
                   fontFamily: "'JetBrains Mono',monospace",
                   fontSize: 13,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: '#93C5FD',
                 }}
               >

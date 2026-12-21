@@ -140,7 +140,7 @@ export function UserListPage() {
                 'width:38px; height:38px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; font-size:13px; background:' +
                 (u.isActive ? ROLE_COLOR[u.role] : '#CBD5E1') +
                 ';',
-              roleStyle: 'display:inline-block; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:5px; background:#EEF2FF; color:#4338CA;',
+              roleStyle: 'display:inline-block; font-size:12px; font-weight:600; padding:4px 10px; border-radius:6px; background:#EEF2FF; color:#4338CA;',
               statusLabel: u.isActive ? 'Aktif' : 'Nonaktif',
               statusStyle: 'display:inline-flex; align-items:center; gap:6px; font-size:12px; font-weight:500; color:' + (u.isActive ? '#15803D' : '#94A3B8') + ';',
               dotStyle: 'width:7px; height:7px; border-radius:50%; background:' + (u.isActive ? '#16A34A' : '#CBD5E1') + ';',
@@ -201,21 +201,20 @@ function UserFormView({ user, onBack, onReload }: { user: User | null; onBack: (
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
           <h1
             style={{
               margin: 0,
-              fontSize: 23,
-              fontWeight: 700,
-              letterSpacing: -0.3,
+              fontSize: 24,
+              fontWeight: 600,
             }}
           >
             {user ? 'Edit User' : 'Tambah User'}
           </h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             {user
               ? user.email + ' · login terakhir ' + (user.lastLoginAt ? formatInstant(user.lastLoginAt) : 'belum pernah')
               : 'Akun baru langsung bisa login dengan kata sandi awal'}
@@ -277,7 +276,7 @@ function UserFormView({ user, onBack, onReload }: { user: User | null; onBack: (
         <label>
           <span style={LABEL}>{user ? 'Kata Sandi Baru' : 'Kata Sandi Awal'}</span>
           <input type="password" value={form.password} onChange={set('password')} style={invalid(INPUT, !!err.password)} autoComplete="new-password" />
-          <div style={{ marginTop: 5, fontSize: 11.5, color: '#94A3B8' }}>
+          <div style={{ marginTop: 4, fontSize: 12, color: '#94A3B8' }}>
             {user ? 'Kosongkan bila tidak diganti. ' : ''}Minimal {PASSWORD_MIN} karakter.
           </div>
           <FieldError msg={err.password} />

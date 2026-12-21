@@ -69,9 +69,9 @@ function PeriodBar({ period, onPeriod, extra }: { period: PeriodText; onPeriod: 
   return (
     <>
       <ErrorBanner error={toggle.banner ?? periods.error} onClose={toggle.clearBanner} />
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: '#fff', border: '1px solid #E2E8F0', borderRadius: 10, padding: '10px 14px', marginBottom: 16 }}>
-        <span style={{ fontSize: 12.5, fontWeight: 600, color: '#475569' }}>Periode</span>
-        <select value={period} onChange={(e) => onPeriod(e.target.value)} style={{ ...INPUT, width: 170, padding: '7px 10px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap', background: '#fff', border: '1px solid #E2E8F0', borderRadius: 10, padding: '10px 16px', marginBottom: 16 }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: '#475569' }}>Periode</span>
+        <select value={period} onChange={(e) => onPeriod(e.target.value)} style={{ ...INPUT, width: 170, padding: '8px 10px' }}>
           {(options.includes(period) ? options : [period, ...options]).map((p) => (
             <option key={p} value={p}>
               {periodLabel(p)}
@@ -81,10 +81,10 @@ function PeriodBar({ period, onPeriod, extra }: { period: PeriodText; onPeriod: 
         {extra}
         <span
           style={{
-            fontSize: 11.5,
+            fontSize: 12,
             fontWeight: 600,
-            padding: '3px 10px',
-            borderRadius: 5,
+            padding: '4px 10px',
+            borderRadius: 6,
             background: closed ? '#E2E8F0' : fp ? '#DCFCE7' : '#F1F5F9',
             color: closed ? '#475569' : fp ? '#15803D' : '#94A3B8',
           }}
@@ -93,19 +93,19 @@ function PeriodBar({ period, onPeriod, extra }: { period: PeriodText; onPeriod: 
         </span>
         <div style={{ flex: 1 }} />
         {manage && fp && !confirm && (
-          <button style={{ ...BTN_SECONDARY, padding: '7px 13px' }} onClick={() => setConfirm(true)}>
+          <button style={{ ...BTN_SECONDARY, padding: '8px 12px' }} onClick={() => setConfirm(true)}>
             {closed ? 'Buka Kembali Periode' : 'Tutup Periode'}
           </button>
         )}
         {manage && fp && confirm && (
           <>
-            <span style={{ fontSize: 12.5, color: '#B45309' }}>
+            <span style={{ fontSize: 13, color: '#B45309' }}>
               {closed ? 'Buka kembali ' + periodLabel(period) + '? Jurnal ke periode ini akan diizinkan lagi.' : 'Tutup ' + periodLabel(period) + '? Semua posting ke periode ini akan ditolak.'}
             </span>
-            <button style={{ ...BTN_SECONDARY, padding: '7px 13px' }} onClick={() => setConfirm(false)}>
+            <button style={{ ...BTN_SECONDARY, padding: '8px 12px' }} onClick={() => setConfirm(false)}>
               Batal
             </button>
-            <button disabled={toggle.busy} style={{ ...BTN_PRIMARY, padding: '7px 13px', opacity: toggle.busy ? 0.6 : 1 }} onClick={() => void toggle.run()}>
+            <button disabled={toggle.busy} style={{ ...BTN_PRIMARY, padding: '8px 12px', opacity: toggle.busy ? 0.6 : 1 }} onClick={() => void toggle.run()}>
               Ya, {closed ? 'Buka' : 'Tutup'}
             </button>
           </>
@@ -196,7 +196,7 @@ function plRow(label: string, a: PlAmount, revenue: string, opts: { indent?: boo
     prev: show(a.comparison),
     pct: pct == null ? '—' : pct.replace('.', ',') + '%',
     delta: change == null ? '—' : (change.gte(0) ? '+' : '−') + change.abs().toFixed(1).replace('.', ',') + '%',
-    deltaStyle: "font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:600; color:" + (change == null ? '#94A3B8' : good ? '#16A34A' : '#DC2626') + ';',
+    deltaStyle: "font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:600; color:" + (change == null ? '#94A3B8' : good ? '#16A34A' : '#DC2626') + ';',
     indent: !!opts.indent,
     labelStyle:
       'font-size:' + (opts.indent ? '12.5px' : '13px') + '; font-weight:' + (opts.indent ? '400' : '600') + '; color:' + (opts.indent ? '#475569' : '#1E293B') + '; padding-left:' + (opts.indent ? '24px' : '16px') + ';',
@@ -211,7 +211,7 @@ function plGroups(pl: ProfitLossReport) {
     rows,
     total,
     totalRowStyle: 'border-top:' + (emph ? '2px solid #E2E8F0' : '1px solid #E2E8F0') + '; background:' + (emph ? '#EEF2FF' : '#F8FAFC') + ';',
-    totalLabelStyle: 'padding:11px 16px; font-size:13px; font-weight:700; color:' + (emph ? '#1D4ED8' : '#1E293B') + ';',
+    totalLabelStyle: 'padding:12px 16px; font-size:13px; font-weight:600; color:' + (emph ? '#1D4ED8' : '#1E293B') + ';',
   });
   const section = (key: string) => pl.sections.find((s) => s.key === key);
   const sec = (key: string, expense: boolean) => {
@@ -251,7 +251,7 @@ export function ProfitLossPage({ v }: ViewProps) {
       period={period}
       onPeriod={setPeriod}
       extra={
-        <select value={compare} onChange={(e) => logic.setState({ pnlCompare: e.target.value as 'mom' | 'yoy' })} style={{ ...INPUT, width: 220, padding: '7px 10px' }}>
+        <select value={compare} onChange={(e) => logic.setState({ pnlCompare: e.target.value as 'mom' | 'yoy' })} style={{ ...INPUT, width: 220, padding: '8px 10px' }}>
           <option value="mom">Bandingkan bulan sebelumnya</option>
           <option value="yoy">Bandingkan bulan sama tahun lalu</option>
         </select>

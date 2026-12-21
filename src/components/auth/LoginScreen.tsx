@@ -1,5 +1,6 @@
 import { css } from '../../lib/css';
 import type { FieldEvent } from '../../logic/types';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface LoginScreenVals {
   loginOpen: boolean;
@@ -41,7 +42,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
         display: 'flex',
         background: '#fff',
         fontFamily: "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
-        animation: 'xyzfade .2s ease',
+        animation: 'xyzfade .2s cubic-bezier(.22,1,.36,1)',
       }}
     >
       {/* brand panel */}
@@ -50,12 +51,10 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
           width: '44%',
           minWidth: 380,
           background: '#0F1C2E',
-          backgroundImage:
-            'radial-gradient(circle at 22% 18%, rgba(59,91,246,.28), transparent 46%), radial-gradient(circle at 82% 88%, rgba(8,145,178,.20), transparent 50%)',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          padding: '44px 46px',
+          padding: '40px 48px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -69,27 +68,25 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
               alignItems: 'center',
               justifyContent: 'center',
               color: '#fff',
-              fontWeight: 700,
+              fontWeight: 600,
               fontSize: 14,
-              letterSpacing: 0.5,
             }}
           >
             XYZ
           </div>
           <div style={{ lineHeight: '1.2' }}>
             <div style={{ color: '#fff', fontWeight: 600, fontSize: 15 }}>PT. XYZ</div>
-            <div style={{ color: '#94A3B8', fontSize: 11.5, letterSpacing: 0.3 }}>Trading System</div>
+            <div style={{ color: '#94A3B8', fontSize: 12 }}>Trading System</div>
           </div>
         </div>
         <div>
           <h1
             style={{
-              margin: '0 0 14px',
+              margin: '0 0 16px',
               color: '#fff',
               fontSize: 34,
               lineHeight: '1.18',
-              fontWeight: 700,
-              letterSpacing: -0.8,
+              fontWeight: 600,
               textWrap: 'pretty',
             }}
           >
@@ -97,13 +94,13 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
             <br />
             pembelian, penjualan
             <br />
-            dan akuntansi.
+            dan akuntansi
           </h1>
           <p
             style={{
-              margin: '0 0 30px',
+              margin: '0 0 32px',
               color: '#94A3B8',
-              fontSize: 14.5,
+              fontSize: 14,
               lineHeight: '1.65',
               maxWidth: 400,
               textWrap: 'pretty',
@@ -116,13 +113,13 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
               <span
                 key={i}
                 style={{
-                  fontSize: 11.5,
+                  fontSize: 12,
                   fontWeight: 500,
                   color: '#CBD5E1',
                   background: 'rgba(255,255,255,.07)',
                   border: '1px solid rgba(255,255,255,.1)',
-                  borderRadius: 20,
-                  padding: '6px 13px',
+                  borderRadius: 6,
+                  padding: '6px 12px',
                 }}
               >
                 {c}
@@ -130,7 +127,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
             ))}
           </div>
         </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 20, color: '#64748B', fontSize: 11.5 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20, color: '#64748B', fontSize: 12 }}>
           <span>© 2026 PT. XYZ</span>
           <span style={{ fontFamily: "'JetBrains Mono',monospace" }}>v1.4.0</span>
         </div>
@@ -153,14 +150,13 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
             style={{
               margin: '0 0 6px',
               fontSize: 24,
-              fontWeight: 700,
-              letterSpacing: -0.4,
+              fontWeight: 600,
               color: '#1E293B',
             }}
           >
             Masuk ke akun Anda
           </h2>
-          <p style={{ margin: '0 0 26px', fontSize: 13.5, color: '#64748B' }}>
+          <p style={{ margin: '0 0 28px', fontSize: 14, color: '#64748B' }}>
             Gunakan email kantor yang terdaftar di sistem.
           </p>
           <label
@@ -208,7 +204,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
                 background: 'none',
                 cursor: 'pointer',
                 fontFamily: 'inherit',
-                fontSize: 11.5,
+                fontSize: 12,
                 fontWeight: 600,
                 color: '#64748B',
               }}
@@ -226,13 +222,13 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
                 background: '#FEE2E2',
                 border: '1px solid #FECACA',
                 color: '#B91C1C',
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 500,
                 borderRadius: 8,
-                padding: '9px 12px',
+                padding: '8px 12px',
               }}
             >
-              <span style={{ fontWeight: 700 }}>!</span>
+              <span style={{ fontWeight: 600 }}>!</span>
               {v.loginErr}
             </div>
           ) : null}
@@ -241,7 +237,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              margin: '15px 0 20px',
+              margin: '16px 0 20px',
             }}
           >
             <button
@@ -255,11 +251,11 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
                 padding: 0,
                 cursor: 'pointer',
                 fontFamily: 'inherit',
-                fontSize: 12.5,
+                fontSize: 13,
                 color: '#475569',
               }}
             >
-              <span style={css(v.loginRememberBox)}>{v.loginRememberMark}</span>
+              <span style={css(v.loginRememberBox)}>{v.loginRememberMark && <Icon name="check" size={12} stroke={2.5} />}</span>
               Ingat saya
             </button>
             <button
@@ -270,7 +266,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
                 padding: 0,
                 cursor: 'pointer',
                 fontFamily: 'inherit',
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 600,
                 color: '#3B5BF6',
               }}
@@ -286,22 +282,21 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
               width: '100%',
               padding: 12,
               border: 'none',
-              borderRadius: 9,
+              borderRadius: 8,
               background: '#3B5BF6',
               color: '#fff',
               fontFamily: 'inherit',
               fontSize: 14,
               fontWeight: 600,
               cursor: v.loginBusy ? 'wait' : 'pointer',
-              boxShadow: '0 6px 16px rgba(59,91,246,.28)',
             }}
           >
             {v.loginBusy ? 'Memproses…' : 'Masuk'}
           </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '26px 0 14px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '28px 0 16px' }}>
             <span style={{ flex: 1, height: 1, background: '#E2E8F0' }} />
-            <span style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: 1, color: '#94A3B8' }}>
-              AKUN DEMO
+            <span style={{ fontSize: 12, fontWeight: 500, color: '#94A3B8' }}>
+              Akun demo
             </span>
             <span style={{ flex: 1, height: 1, background: '#E2E8F0' }} />
           </div>
@@ -323,7 +318,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
                   >
                     {a.name}
                   </span>
-                  <span style={{ display: 'block', fontSize: 10.5, color: '#94A3B8' }}>{a.role}</span>
+                  <span style={{ display: 'block', fontSize: 11, color: '#94A3B8' }}>{a.role}</span>
                 </span>
               </button>
             ))}
@@ -331,7 +326,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
           <p
             style={{
               margin: '20px 0 0',
-              fontSize: 11.5,
+              fontSize: 12,
               color: '#94A3B8',
               lineHeight: '1.6',
               textAlign: 'center',

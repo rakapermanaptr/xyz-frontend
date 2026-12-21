@@ -2,7 +2,7 @@
 export function FieldError({ msg }: { msg?: string }) {
   if (!msg) return null;
   return (
-    <div role="alert" style={{ marginTop: 5, fontSize: 11.5, color: '#DC2626' }}>
+    <div role="alert" style={{ marginTop: 4, fontSize: 12, color: '#DC2626' }}>
       {msg}
     </div>
   );

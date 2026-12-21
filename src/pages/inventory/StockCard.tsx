@@ -51,7 +51,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke listing inventory
@@ -60,7 +60,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
         <div style={css(miHeader.avatarStyle)}>{miHeader.abbr}</div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
-            <h1 style={{ margin: 0, fontSize: 22, fontWeight: 700, letterSpacing: -0.3 }}>{miHeader.name}</h1>
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{miHeader.name}</h1>
             <span style={css(miHeader.catStyle)}>{miHeader.cat}</span>
             <span style={css(miHeader.statusStyle)}>{miHeader.statusLabel}</span>
           </div>
@@ -76,7 +76,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
           </p>
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 18 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
         {v.miStats.map((s, i) => (
           <div
             key={i}
@@ -84,24 +84,23 @@ export function StockCard({ v }: { v: StockCardVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '16px 18px',
+              padding: '16px 20px',
             }}
           >
-            <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
+            <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
             <div
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: 18,
                 fontWeight: 600,
-                letterSpacing: -0.5,
-                marginTop: 9,
+                marginTop: 8,
                 color: '#1E293B',
                 whiteSpace: 'nowrap',
               }}
             >
               {s.value}
             </div>
-            <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
+            <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 6 }}>{s.note}</div>
           </div>
         ))}
       </div>
@@ -112,7 +111,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
         >
           <div
             style={{
-              padding: '14px 20px',
+              padding: '16px 20px',
               borderBottom: '1px solid #EEF2F6',
               display: 'flex',
               alignItems: 'center',
@@ -133,8 +132,6 @@ export function StockCard({ v }: { v: StockCardVals }) {
                         padding: '10px 20px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                         width: 108,
                       }}
@@ -147,8 +144,6 @@ export function StockCard({ v }: { v: StockCardVals }) {
                         padding: '10px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -160,8 +155,6 @@ export function StockCard({ v }: { v: StockCardVals }) {
                         padding: '10px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -173,8 +166,6 @@ export function StockCard({ v }: { v: StockCardVals }) {
                         padding: '10px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                       }}
                     >
@@ -186,8 +177,6 @@ export function StockCard({ v }: { v: StockCardVals }) {
                         padding: '10px 12px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                         width: 84,
                       }}
@@ -200,8 +189,6 @@ export function StockCard({ v }: { v: StockCardVals }) {
                         padding: '10px 20px',
                         fontSize: 11,
                         fontWeight: 600,
-                        textTransform: 'uppercase',
-                        letterSpacing: 0.4,
                         color: '#64748B',
                         width: 84,
                       }}
@@ -215,8 +202,8 @@ export function StockCard({ v }: { v: StockCardVals }) {
                     <tr key={i} style={css(r.rowStyle)}>
                       <td
                         style={{
-                          padding: '11px 20px',
-                          fontSize: 12.5,
+                          padding: '12px 20px',
+                          fontSize: 13,
                           color: '#64748B',
                           whiteSpace: 'nowrap',
                         }}
@@ -225,9 +212,9 @@ export function StockCard({ v }: { v: StockCardVals }) {
                       </td>
                       <td
                         style={{
-                          padding: '11px 12px',
+                          padding: '12px 12px',
                           fontFamily: "'JetBrains Mono',monospace",
-                          fontSize: 12.5,
+                          fontSize: 13,
                           color: '#3B5BF6',
                           fontWeight: 500,
                           whiteSpace: 'nowrap',
@@ -235,19 +222,19 @@ export function StockCard({ v }: { v: StockCardVals }) {
                       >
                         {r.ref}
                       </td>
-                      <td style={{ padding: '11px 12px' }}>
+                      <td style={{ padding: '12px 12px' }}>
                         <span style={css(r.typeStyle)}>{r.typeLabel}</span>
                       </td>
-                      <td style={{ padding: '11px 12px', fontSize: 12.5, color: '#475569' }}>{r.loc}</td>
-                      <td style={{ padding: '11px 12px', textAlign: 'right' }}>
+                      <td style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.loc}</td>
+                      <td style={{ padding: '12px 12px', textAlign: 'right' }}>
                         <span style={css(r.qtyStyle)}>{r.qty}</span>
                       </td>
                       <td
                         style={{
-                          padding: '11px 20px',
+                          padding: '12px 20px',
                           textAlign: 'right',
                           fontFamily: "'JetBrains Mono',monospace",
-                          fontSize: 12.5,
+                          fontSize: 13,
                           fontWeight: 500,
                           color: '#1E293B',
                         }}
@@ -263,7 +250,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
           {v.miNoMoves ? (
             <div style={{ padding: 44, textAlign: 'center', color: '#94A3B8' }}>
               <div style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Belum ada mutasi</div>
-              <div style={{ fontSize: 13, marginTop: 5 }}>
+              <div style={{ fontSize: 13, marginTop: 4 }}>
                 Belum ada pergerakan stok tercatat untuk item ini.
               </div>
             </div>

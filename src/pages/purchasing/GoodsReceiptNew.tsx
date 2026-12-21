@@ -47,7 +47,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -58,20 +58,20 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>
-              Buat Good Received Note
+            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>
+              Buat Goods Receipt Note
             </h1>
             <span
               style={{
-                fontSize: 11.5,
+                fontSize: 12,
                 fontWeight: 600,
-                padding: '3px 10px',
-                borderRadius: 5,
+                padding: '4px 10px',
+                borderRadius: 6,
                 background: '#EEF2FF',
                 color: '#3B5BF6',
               }}
@@ -79,7 +79,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               Role: Data Entry
             </span>
           </div>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Penerimaan barang atas PO disetujui ·{' '}
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>{v.grnNewCode}</span>
           </p>
@@ -91,8 +91,8 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -107,8 +107,8 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
-              padding: '10px 18px',
+              borderRadius: 8,
+              padding: '10px 20px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -126,8 +126,8 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           gap: 10,
           background: '#ECFEFF',
           border: '1px solid #A5F3FC',
-          borderRadius: 9,
-          padding: '11px 16px',
+          borderRadius: 8,
+          padding: '12px 16px',
           marginBottom: 16,
         }}
       >
@@ -142,7 +142,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
             alignItems: 'center',
             justifyContent: 'center',
             fontSize: 11,
-            fontWeight: 700,
+            fontWeight: 600,
             flexShrink: 0,
           }}
         >
@@ -158,7 +158,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           background: '#fff',
           border: '1px solid #E2E8F0',
           borderRadius: 12,
-          padding: '20px 22px',
+          padding: '20px 24px',
           marginBottom: 16,
         }}
       >
@@ -177,9 +177,9 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                 boxSizing: 'border-box',
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#fff',
                 color: '#1E293B',
                 cursor: 'pointer',
@@ -202,9 +202,9 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               style={{
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #EEF2F6',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#F8FAFC',
                 color: '#64748B',
               }}
@@ -229,7 +229,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                 fontSize: 13,
                 padding: '8px 12px',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#fff',
                 color: '#1E293B',
               }}
@@ -245,9 +245,9 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               style={{
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #EEF2F6',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#F8FAFC',
                 color: '#64748B',
               }}
@@ -256,7 +256,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
             </div>
           </div>
         </div>
-        <div style={{ marginTop: 14 }}>
+        <div style={{ marginTop: 16 }}>
           <label
             style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
           >
@@ -273,9 +273,9 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               resize: 'vertical',
               fontFamily: 'inherit',
               fontSize: 13,
-              padding: '9px 12px',
+              padding: '8px 12px',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
+              borderRadius: 8,
               background: '#fff',
               color: '#1E293B',
             }}
@@ -285,7 +285,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div
           style={{
-            padding: '14px 20px',
+            padding: '16px 20px',
             borderBottom: '1px solid #EEF2F6',
             display: 'flex',
             alignItems: 'center',
@@ -306,8 +306,6 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                 }}
               >
@@ -319,8 +317,6 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: 110,
                 }}
@@ -333,8 +329,6 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: 160,
                 }}
@@ -347,8 +341,6 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: 120,
                 }}
@@ -361,8 +353,6 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: 110,
                 }}
@@ -374,15 +364,15 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           <tbody>
             {v.grnNewRows.map((r, i) => (
               <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                <td style={{ padding: '11px 20px' }}>
+                <td style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
-                  <div style={{ fontSize: 11.5, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
+                  <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {r.code}
                   </div>
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 13,
@@ -391,13 +381,13 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                 >
                   {r.qtyPo}
                 </td>
-                <td style={{ padding: '9px 12px', textAlign: 'right' }}>
+                <td style={{ padding: '8px 12px', textAlign: 'right' }}>
                   <input type="number" value={r.rec} onChange={r.onRec} style={css(r.recStyle)} />
                 </td>
-                <td style={{ padding: '11px 12px', textAlign: 'right' }}>
+                <td style={{ padding: '12px 12px', textAlign: 'right' }}>
                   <span style={css(r.selStyle)}>{r.selisih}</span>
                 </td>
-                <td style={{ padding: '11px 20px', textAlign: 'center' }}>
+                <td style={{ padding: '12px 20px', textAlign: 'center' }}>
                   <span style={css(r.statusStyle)}>{r.statusText}</span>
                 </td>
               </tr>
@@ -405,7 +395,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           </tbody>
           <tfoot>
             <tr style={{ background: '#F8FAFC', borderTop: '2px solid #E2E8F0' }}>
-              <td style={{ padding: '12px 20px', fontSize: 12.5, fontWeight: 700, color: '#475569' }}>
+              <td style={{ padding: '12px 20px', fontSize: 13, fontWeight: 600, color: '#475569' }}>
                 TOTAL
               </td>
               <td
@@ -440,7 +430,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
             <div style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>
               Belum ada PO disetujui yang bisa diterima
             </div>
-            <div style={{ fontSize: 13, marginTop: 5 }}>
+            <div style={{ fontSize: 13, marginTop: 4 }}>
               GRN hanya dapat dibuat dari PO berstatus Disetujui.
             </div>
           </div>

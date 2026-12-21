@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../../lib/css';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface DashboardVals {
   subtitle: string;
@@ -12,7 +13,6 @@ export interface DashboardVals {
     value: string;
     delta: string;
     deltaNote: string;
-    dotStyle: string;
     deltaStyle: string;
   }[];
   showPerlu: boolean;
@@ -43,7 +43,6 @@ export interface DashboardVals {
     qty: string;
     min: string;
     status: string;
-    iconStyle: string;
     badgeStyle: string;
   }[];
   reorderEmpty: boolean;
@@ -68,14 +67,13 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           <h1
             style={{
               margin: 0,
-              fontSize: 23,
-              fontWeight: 700,
-              letterSpacing: -0.3,
+              fontSize: 24,
+              fontWeight: 600,
             }}
           >
             Dashboard
           </h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>{v.subtitle}</p>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>{v.subtitle}</p>
         </div>
         <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
           <select
@@ -84,12 +82,12 @@ export function Dashboard({ v }: { v: DashboardVals }) {
             onChange={v.onPeriod}
             style={{
               fontFamily: 'inherit',
-              fontSize: 12.5,
+              fontSize: 13,
               fontWeight: 600,
               color: '#334155',
               padding: '8px 10px',
               border: '1px solid #E2E8F0',
-              borderRadius: 9,
+              borderRadius: 8,
               background: '#fff',
             }}
           >
@@ -106,7 +104,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 gap: 6,
                 background: '#fff',
                 border: '1px solid #E2E8F0',
-                borderRadius: 9,
+                borderRadius: 8,
                 padding: 4,
               }}
             >
@@ -125,7 +123,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           display: 'grid',
           gridTemplateColumns: 'repeat(4,1fr)',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         {v.cards.map((c, i) => (
@@ -135,26 +133,16 @@ export function Dashboard({ v }: { v: DashboardVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '17px 18px',
+              padding: '16px 20px',
             }}
           >
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-              }}
-            >
-              <span style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>{c.label}</span>
-              <span style={css(c.dotStyle)} />
-            </div>
+            <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>{c.label}</div>
             <div
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
-                fontSize: 19,
-                fontWeight: 600,
-                letterSpacing: -0.6,
-                marginTop: 11,
+                fontSize: 20,
+                fontWeight: 500,
+                marginTop: 12,
                 color: '#1E293B',
                 whiteSpace: 'nowrap',
               }}
@@ -164,13 +152,15 @@ export function Dashboard({ v }: { v: DashboardVals }) {
             <div
               style={{
                 display: 'flex',
-                alignItems: 'center',
-                gap: 6,
+                flexWrap: 'wrap',
+                alignItems: 'baseline',
+                columnGap: 6,
+                rowGap: 2,
                 marginTop: 8,
               }}
             >
-              <span style={css(c.deltaStyle)}>{c.delta}</span>
-              <span style={{ fontSize: 11.5, color: '#94A3B8' }}>{c.deltaNote}</span>
+              {c.delta && <span style={css(c.deltaStyle)}>{c.delta}</span>}
+              <span style={{ fontSize: 12, color: '#94A3B8' }}>{c.deltaNote}</span>
             </div>
           </div>
         ))}
@@ -182,8 +172,8 @@ export function Dashboard({ v }: { v: DashboardVals }) {
             background: '#fff',
             border: '1px solid #E2E8F0',
             borderRadius: 12,
-            padding: '18px 20px',
-            marginBottom: 18,
+            padding: '20px 20px',
+            marginBottom: 20,
           }}
         >
           <div
@@ -192,15 +182,15 @@ export function Dashboard({ v }: { v: DashboardVals }) {
               alignItems: 'center',
               justifyContent: 'space-between',
               gap: 12,
-              marginBottom: 14,
+              marginBottom: 16,
             }}
           >
-            <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
               <span
                 style={{
                   width: 34,
                   height: 34,
-                  borderRadius: 9,
+                  borderRadius: 8,
                   background: '#EEF2FF',
                   color: '#3B5BF6',
                   display: 'flex',
@@ -209,10 +199,10 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                   fontSize: 16,
                 }}
               >
-                🔔
+                <Icon name="bell" size={18} />
               </span>
               <div>
-                <div style={{ fontSize: 14.5, fontWeight: 600 }}>Perlu Tindakan Anda</div>
+                <div style={{ fontSize: 14, fontWeight: 600 }}>Perlu Tindakan Anda</div>
                 <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 1 }}>
                   {v.perluCount} dokumen menunggu tindakan {v.perluRoleLabel}
                 </div>
@@ -224,10 +214,10 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 background: '#3B5BF6',
                 color: '#fff',
                 border: 'none',
-                borderRadius: 7,
-                padding: '9px 15px',
+                borderRadius: 8,
+                padding: '8px 16px',
                 fontFamily: 'inherit',
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer',
               }}
@@ -254,8 +244,8 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                     textAlign: 'left',
                     background: '#F8FAFC',
                     border: '1px solid #EEF2F6',
-                    borderRadius: 9,
-                    padding: '10px 14px',
+                    borderRadius: 8,
+                    padding: '10px 16px',
                     cursor: 'pointer',
                     fontFamily: 'inherit',
                   }}
@@ -263,7 +253,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                   <span
                     style={{
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#3B5BF6',
                       fontWeight: 600,
                       flexShrink: 0,
@@ -273,7 +263,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                   </span>
                   <span
                     style={{
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#475569',
                       flex: 1,
                       minWidth: 0,
@@ -296,7 +286,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           display: 'grid',
           gridTemplateColumns: '1.55fr 1fr',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         {/* chart */}
@@ -305,7 +295,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
             background: '#fff',
             border: '1px solid #E2E8F0',
             borderRadius: 12,
-            padding: '18px 20px',
+            padding: '20px 20px',
           }}
         >
           <div
@@ -317,7 +307,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
             }}
           >
             <div>
-              <div style={{ fontSize: 14.5, fontWeight: 600 }}>Revenue vs COGS</div>
+              <div style={{ fontSize: 14, fontWeight: 600 }}>Revenue vs COGS</div>
               <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>
                 6 bulan terakhir (dalam juta IDR)
               </div>
@@ -426,7 +416,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
             background: '#fff',
             border: '1px solid #E2E8F0',
             borderRadius: 12,
-            padding: '18px 20px',
+            padding: '20px 20px',
             display: 'flex',
             flexDirection: 'column',
           }}
@@ -436,19 +426,15 @@ export function Dashboard({ v }: { v: DashboardVals }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              marginBottom: 13,
+              marginBottom: 12,
             }}
           >
-            <div style={{ fontSize: 14.5, fontWeight: 600 }}>Reorder Alert</div>
+            <div style={{ fontSize: 14, fontWeight: 600 }}>Reorder Alert</div>
             <span
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
-                fontSize: 11,
-                fontWeight: 600,
-                color: '#D97706',
-                background: '#FEF3C7',
-                padding: '3px 8px',
-                borderRadius: 20,
+                fontSize: 12,
+                color: '#94A3B8',
               }}
             >
               {v.reorderCount} item
@@ -461,8 +447,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           )}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
             {v.reorderAlerts.map((r, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
-                <span style={css(r.iconStyle)} />
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div
                     style={{
@@ -477,7 +462,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                   </div>
                   <div
                     style={{
-                      fontSize: 11.5,
+                      fontSize: 12,
                       color: '#94A3B8',
                       fontFamily: "'JetBrains Mono',monospace",
                     }}
@@ -494,12 +479,12 @@ export function Dashboard({ v }: { v: DashboardVals }) {
               onClick={v.gotoInventory}
               style={{
                 marginTop: 'auto',
-                paddingTop: 14,
+                paddingTop: 16,
                 background: 'none',
                 border: 'none',
                 color: '#3B5BF6',
                 fontFamily: 'inherit',
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer',
                 textAlign: 'left',
@@ -521,9 +506,9 @@ export function Dashboard({ v }: { v: DashboardVals }) {
       >
         <div
           style={{
-            padding: '15px 20px 13px',
+            padding: '16px 20px 12px',
             borderBottom: '1px solid #EEF2F6',
-            fontSize: 14.5,
+            fontSize: 14,
             fontWeight: 600,
           }}
         >
@@ -536,15 +521,13 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 background: '#F8FAFC',
                 color: '#64748B',
                 fontSize: 11,
-                textTransform: 'uppercase',
-                letterSpacing: 0.4,
               }}
             >
               <th
                 style={{
                   textAlign: 'left',
                   fontWeight: 600,
-                  padding: '9px 20px',
+                  padding: '8px 20px',
                 }}
               >
                 Kode
@@ -553,7 +536,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 style={{
                   textAlign: 'left',
                   fontWeight: 600,
-                  padding: '9px 12px',
+                  padding: '8px 12px',
                 }}
               >
                 Nama Item
@@ -562,7 +545,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 style={{
                   textAlign: 'right',
                   fontWeight: 600,
-                  padding: '9px 20px',
+                  padding: '8px 20px',
                 }}
               >
                 Qty Keluar
@@ -574,9 +557,9 @@ export function Dashboard({ v }: { v: DashboardVals }) {
               <tr key={i} style={css(t.rowStyle)}>
                 <td
                   style={{
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
+                    fontSize: 13,
                     color: '#3B5BF6',
                     fontWeight: 500,
                   }}
@@ -585,7 +568,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 12px',
+                    padding: '12px 12px',
                     fontSize: 13,
                     fontWeight: 500,
                   }}
@@ -594,10 +577,10 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 </td>
                 <td
                   style={{
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     textAlign: 'right',
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
+                    fontSize: 13,
                     fontWeight: 500,
                   }}
                 >
@@ -608,7 +591,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           </tbody>
         </table>
         {v.topEmpty && (
-          <div style={{ padding: '22px 20px', fontSize: 13, color: '#94A3B8' }}>
+          <div style={{ padding: '24px 20px', fontSize: 13, color: '#94A3B8' }}>
             Belum ada barang keluar pada periode ini.
           </div>
         )}

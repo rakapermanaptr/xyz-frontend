@@ -191,7 +191,7 @@ export function CustomerDetailPage({ v }: ViewProps) {
     invCountFmt: formatDecimal(inv.length),
     toggleLabel: cu.isActive ? 'Nonaktifkan Customer' : 'Aktifkan Customer',
     toggleStyle:
-      'margin-left:auto; align-self:center; white-space:nowrap; font-family:inherit; font-size:13px; font-weight:600; padding:9px 16px; border-radius:8px; cursor:pointer; background:#fff; border:1px solid ' +
+      'margin-left:auto; align-self:center; white-space:nowrap; font-family:inherit; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; cursor:pointer; background:#fff; border:1px solid ' +
       (cu.isActive ? '#FCA5A5' : '#A7F3D0') +
       '; color:' +
       (cu.isActive ? '#DC2626' : '#15803D') +
@@ -210,7 +210,7 @@ export function CustomerDetailPage({ v }: ViewProps) {
         rowStyle: 'border-top:1px solid #F1F5F9; background:' + (open ? '#F8FAFC' : '#fff') + ';',
         expanded: open,
         caretStyle:
-          'display:inline-block; font-size:9px; color:#94A3B8; transition:transform .15s ease; transform:rotate(' + (open ? '90deg' : '0deg') + ');',
+          'display:inline-block; font-size:11px; color:#94A3B8; transition:transform .15s ease; transform:rotate(' + (open ? '90deg' : '0deg') + ');',
         onToggle: () => logic.setState({ custInvOpen: open ? null : d.code }),
         items: open
           ? (lines.data ?? []).map((l) => ({

@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../../lib/css';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface BalanceSheetVals {
   reportPeriodLabel: string;
@@ -32,14 +33,14 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>
             Neraca / Balance Sheet
           </h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Posisi keuangan per {v.reportPeriodLabel} · {v.branchLabel}
           </p>
         </div>
@@ -50,8 +51,8 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
               background: '#fff',
               color: '#475569',
               border: '1px solid #E2E8F0',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -66,8 +67,8 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
               background: '#fff',
               color: '#3B5BF6',
               border: '1px solid #C7D2FE',
-              borderRadius: 7,
-              padding: '10px 15px',
+              borderRadius: 8,
+              padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -83,10 +84,10 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
           style={{
             display: 'flex',
             alignItems: 'center',
-            gap: 9,
+            gap: 8,
             background: '#DCFCE7',
             border: '1px solid #86EFAC',
-            borderRadius: 9,
+            borderRadius: 8,
             padding: '10px 16px',
             marginBottom: 16,
           }}
@@ -102,10 +103,10 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
               alignItems: 'center',
               justifyContent: 'center',
               fontSize: 11,
-              fontWeight: 700,
+              fontWeight: 600,
             }}
           >
-            ✓
+            <Icon name="check" size={14} stroke={2} />
           </span>
           <span style={{ fontSize: 13, color: '#15803D', fontWeight: 500 }}>
             Neraca seimbang — Total Aset = Total Kewajiban + Ekuitas (<strong>{v.bsTotalAset}</strong>
@@ -113,7 +114,7 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
           </span>
         </div>
       )}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 18 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
         {v.bsCards.map((c, i) => (
           <div
             key={i}
@@ -121,27 +122,26 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '17px 18px',
+              padding: '16px 20px',
               position: 'relative',
               overflow: 'hidden',
             }}
           >
             <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, background: c.c }} />
-            <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>{c.label}</div>
+            <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>{c.label}</div>
             <div
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: 18,
                 fontWeight: 600,
-                letterSpacing: -0.5,
-                marginTop: 9,
+                marginTop: 8,
                 color: '#1E293B',
                 whiteSpace: 'nowrap',
               }}
             >
               {c.value}
             </div>
-            <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 6 }}>{c.sub}</div>
+            <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 6 }}>{c.sub}</div>
           </div>
         ))}
       </div>
@@ -152,13 +152,12 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
         >
           <div
             style={{
-              padding: '13px 18px',
+              padding: '12px 20px',
               background: '#F8FAFC',
               borderBottom: '1px solid #EEF2F6',
-              fontSize: 13.5,
-              fontWeight: 700,
+              fontSize: 14,
+              fontWeight: 600,
               color: '#0F1C2E',
-              letterSpacing: 0.2,
             }}
           >
             AKTIVA / ASET
@@ -167,11 +166,9 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
             <Fragment key={i}>
               <div
                 style={{
-                  padding: '11px 18px 5px',
+                  padding: '12px 20px 4px',
                   fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.6,
+                  fontWeight: 600,
                   color: '#94A3B8',
                 }}
               >
@@ -185,14 +182,14 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '9px 18px',
+                    padding: '8px 20px',
                   }}
                 >
-                  <span style={{ fontSize: 12.5, color: '#475569' }}>{r.label}</span>
+                  <span style={{ fontSize: 13, color: '#475569' }}>{r.label}</span>
                   <span
                     style={{
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#1E293B',
                       fontWeight: 500,
                     }}
@@ -206,19 +203,19 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '9px 18px',
+                  padding: '8px 20px',
                   background: '#F8FAFC',
                   borderTop: '1px solid #E2E8F0',
                 }}
               >
-                <span style={{ fontSize: 12.5, fontWeight: 700, color: '#1E293B' }}>
+                <span style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>
                   Subtotal {sec.group}
                 </span>
                 <span
                   style={{
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
-                    fontWeight: 700,
+                    fontSize: 13,
+                    fontWeight: 600,
                     color: '#1E293B',
                   }}
                 >
@@ -232,17 +229,17 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '13px 18px',
+              padding: '12px 20px',
               background: '#0F1C2E',
               color: '#fff',
             }}
           >
-            <span style={{ fontSize: 13, fontWeight: 700 }}>TOTAL ASET</span>
+            <span style={{ fontSize: 13, fontWeight: 600 }}>TOTAL ASET</span>
             <span
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: '#93C5FD',
               }}
             >
@@ -256,13 +253,12 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
         >
           <div
             style={{
-              padding: '13px 18px',
+              padding: '12px 20px',
               background: '#F8FAFC',
               borderBottom: '1px solid #EEF2F6',
-              fontSize: 13.5,
-              fontWeight: 700,
+              fontSize: 14,
+              fontWeight: 600,
               color: '#0F1C2E',
-              letterSpacing: 0.2,
             }}
           >
             PASIVA / KEWAJIBAN &amp; EKUITAS
@@ -271,11 +267,9 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
             <Fragment key={i}>
               <div
                 style={{
-                  padding: '11px 18px 5px',
+                  padding: '12px 20px 4px',
                   fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.6,
+                  fontWeight: 600,
                   color: '#94A3B8',
                 }}
               >
@@ -289,14 +283,14 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'space-between',
-                    padding: '9px 18px',
+                    padding: '8px 20px',
                   }}
                 >
-                  <span style={{ fontSize: 12.5, color: '#475569' }}>{r.label}</span>
+                  <span style={{ fontSize: 13, color: '#475569' }}>{r.label}</span>
                   <span
                     style={{
                       fontFamily: "'JetBrains Mono',monospace",
-                      fontSize: 12.5,
+                      fontSize: 13,
                       color: '#1E293B',
                       fontWeight: 500,
                     }}
@@ -310,19 +304,19 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
-                  padding: '9px 18px',
+                  padding: '8px 20px',
                   background: '#F8FAFC',
                   borderTop: '1px solid #E2E8F0',
                 }}
               >
-                <span style={{ fontSize: 12.5, fontWeight: 700, color: '#1E293B' }}>
+                <span style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>
                   Subtotal {sec.group}
                 </span>
                 <span
                   style={{
                     fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 12.5,
-                    fontWeight: 700,
+                    fontSize: 13,
+                    fontWeight: 600,
                     color: '#1E293B',
                   }}
                 >
@@ -336,17 +330,17 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
-              padding: '13px 18px',
+              padding: '12px 20px',
               background: '#0F1C2E',
               color: '#fff',
             }}
           >
-            <span style={{ fontSize: 13, fontWeight: 700 }}>TOTAL PASIVA</span>
+            <span style={{ fontSize: 13, fontWeight: 600 }}>TOTAL PASIVA</span>
             <span
               style={{
                 fontFamily: "'JetBrains Mono',monospace",
                 fontSize: 14,
-                fontWeight: 700,
+                fontWeight: 600,
                 color: '#93C5FD',
               }}
             >

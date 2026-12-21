@@ -59,7 +59,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
           fontWeight: 600,
           cursor: 'pointer',
           padding: 0,
-          marginBottom: 14,
+          marginBottom: 16,
         }}
       >
         ← Kembali ke daftar
@@ -70,12 +70,12 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 23, fontWeight: 700, letterSpacing: -0.3 }}>Buat Sales Order</h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Buat Sales Order</h1>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Draft baru ·{' '}
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>nomor otomatis</span>
           </p>
@@ -87,7 +87,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
               background: '#fff',
               color: '#3B5BF6',
               border: '1px solid #C7D2FE',
-              borderRadius: 7,
+              borderRadius: 8,
               padding: '10px 16px',
               fontFamily: 'inherit',
               fontSize: 13,
@@ -103,8 +103,8 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
               background: '#3B5BF6',
               color: '#fff',
               border: 'none',
-              borderRadius: 7,
-              padding: '10px 18px',
+              borderRadius: 8,
+              padding: '10px 20px',
               fontFamily: 'inherit',
               fontSize: 13,
               fontWeight: 600,
@@ -120,7 +120,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
           background: '#fff',
           border: '1px solid #E2E8F0',
           borderRadius: 12,
-          padding: '20px 22px',
+          padding: '20px 24px',
           marginBottom: 16,
         }}
       >
@@ -138,9 +138,9 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                 width: '100%',
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#fff',
                 color: '#1E293B',
                 cursor: 'pointer',
@@ -170,7 +170,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                 fontSize: 13,
                 padding: '8px 12px',
                 border: '1px solid #E2E8F0',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#fff',
                 color: '#1E293B',
               }}
@@ -186,9 +186,9 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
               style={{
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #EEF2F6',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#F8FAFC',
                 color: '#64748B',
               }}
@@ -206,9 +206,9 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
               style={{
                 fontFamily: 'inherit',
                 fontSize: 13,
-                padding: '9px 12px',
+                padding: '8px 12px',
                 border: '1px solid #EEF2F6',
-                borderRadius: 7,
+                borderRadius: 8,
                 background: '#F8FAFC',
                 color: '#64748B',
               }}
@@ -228,8 +228,6 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                   padding: '10px 20px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: '34%',
                 }}
@@ -242,8 +240,6 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: '14%',
                 }}
@@ -256,8 +252,6 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: '18%',
                 }}
@@ -270,8 +264,6 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: '12%',
                 }}
@@ -284,8 +276,6 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                   padding: '10px 12px',
                   fontSize: 11,
                   fontWeight: 600,
-                  textTransform: 'uppercase',
-                  letterSpacing: 0.4,
                   color: '#64748B',
                   width: '18%',
                 }}
@@ -299,7 +289,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
             {v.soRows.map((r, i) => (
               <Fragment key={i}>
                 <tr style={css(r.rowStyle)}>
-                  <td style={{ padding: '9px 20px' }}>
+                  <td style={{ padding: '8px 20px' }}>
                     <select
                       value={r.itemCode}
                       onChange={r.onItem}
@@ -325,18 +315,18 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                     </select>
                     <div style={{ ...css(r.stockStyle), marginTop: 4 }}>{r.stockText}</div>
                   </td>
-                  <td style={{ padding: '9px 12px', verticalAlign: 'top' }}>
+                  <td style={{ padding: '8px 12px', verticalAlign: 'top' }}>
                     <input type="number" value={r.qty} onChange={r.onQty} style={css(r.qtyStyle)} />
                   </td>
-                  <td style={{ padding: '9px 12px', verticalAlign: 'top' }}>
+                  <td style={{ padding: '8px 12px', verticalAlign: 'top' }}>
                     <input type="number" value={r.price} onChange={r.onPrice} style={css(r.priceStyle)} />
                   </td>
-                  <td style={{ padding: '9px 12px', verticalAlign: 'top' }}>
+                  <td style={{ padding: '8px 12px', verticalAlign: 'top' }}>
                     <input type="number" value={r.disc} onChange={r.onDisc} style={css(r.discStyle)} />
                   </td>
                   <td
                     style={{
-                      padding: '9px 12px',
+                      padding: '8px 12px',
                       textAlign: 'right',
                       verticalAlign: 'top',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -346,7 +336,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                   >
                     {r.subtotal}
                   </td>
-                  <td style={{ padding: '9px 12px', textAlign: 'center', verticalAlign: 'top' }}>
+                  <td style={{ padding: '8px 12px', textAlign: 'center', verticalAlign: 'top' }}>
                     <button
                       onClick={r.onRemove}
                       style={{
@@ -366,7 +356,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                 </tr>
                 {r.over ? (
                   <tr style={{ background: '#FEF6F6' }}>
-                    <td colSpan={6} style={{ padding: '0 20px 9px' }}>
+                    <td colSpan={6} style={{ padding: '0 20px 8px' }}>
                       <span style={{ fontSize: 12, color: '#DC2626', fontWeight: 500 }}>{r.warn}</span>
                     </td>
                   </tr>
@@ -382,10 +372,10 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
               background: '#EEF2FF',
               color: '#3B5BF6',
               border: '1px dashed #C7D2FE',
-              borderRadius: 7,
-              padding: '8px 14px',
+              borderRadius: 8,
+              padding: '8px 16px',
               fontFamily: 'inherit',
-              fontSize: 12.5,
+              fontSize: 13,
               fontWeight: 600,
               cursor: 'pointer',
             }}
@@ -402,7 +392,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
             borderTop: '1px solid #EEF2F6',
           }}
         >
-          <div style={{ width: 280, display: 'flex', flexDirection: 'column', gap: 9 }}>
+          <div style={{ width: 280, display: 'flex', flexDirection: 'column', gap: 8 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}>
               <span>Subtotal</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>{v.soSubFmt}</span>
@@ -416,15 +406,15 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                paddingTop: 9,
+                paddingTop: 8,
                 borderTop: '1px solid #E2E8F0',
               }}
             >
-              <span style={{ fontSize: 13.5, fontWeight: 700 }}>Total Akhir</span>
+              <span style={{ fontSize: 14, fontWeight: 600 }}>Total Akhir</span>
               <span
                 style={{
                   fontFamily: "'JetBrains Mono',monospace",
-                  fontSize: 17,
+                  fontSize: 16,
                   fontWeight: 600,
                   color: '#3B5BF6',
                 }}

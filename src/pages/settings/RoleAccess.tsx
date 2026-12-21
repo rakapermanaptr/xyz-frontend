@@ -37,10 +37,10 @@ export interface RoleAccessVals {
 
 const SELECT_STYLE = {
   fontFamily: 'inherit',
-  fontSize: 11.5,
+  fontSize: 12,
   fontWeight: 600,
-  padding: '3px 6px',
-  borderRadius: 5,
+  padding: '4px 6px',
+  borderRadius: 6,
   border: '1px solid #CBD5E1',
   background: '#fff',
   color: '#1E293B',
@@ -55,21 +55,20 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
           <h1
             style={{
               margin: 0,
-              fontSize: 23,
-              fontWeight: 700,
-              letterSpacing: -0.3,
+              fontSize: 24,
+              fontWeight: 600,
             }}
           >
             Role &amp; Hak Akses
           </h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
             Profil peran &amp; matriks hak akses per modul
           </p>
         </div>
@@ -84,8 +83,8 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                     background: '#fff',
                     color: '#475569',
                     border: '1px solid #E2E8F0',
-                    borderRadius: 7,
-                    padding: '10px 15px',
+                    borderRadius: 8,
+                    padding: '10px 16px',
                     fontFamily: 'inherit',
                     fontSize: 13,
                     fontWeight: 600,
@@ -101,7 +100,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                     background: '#3B5BF6',
                     color: '#fff',
                     border: 'none',
-                    borderRadius: 7,
+                    borderRadius: 8,
                     padding: '10px 16px',
                     fontFamily: 'inherit',
                     fontSize: 13,
@@ -120,7 +119,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                   background: '#3B5BF6',
                   color: '#fff',
                   border: 'none',
-                  borderRadius: 7,
+                  borderRadius: 8,
                   padding: '10px 16px',
                   fontFamily: 'inherit',
                   fontSize: 13,
@@ -138,8 +137,8 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(4,1fr)',
-          gap: 14,
-          marginBottom: 18,
+          gap: 16,
+          marginBottom: 20,
         }}
       >
         {v.roleCards.map((r, i) => (
@@ -156,13 +155,13 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 11,
-                marginBottom: 11,
+                gap: 12,
+                marginBottom: 12,
               }}
             >
               <div style={css(r.badgeStyle)}>{r.initial}</div>
               <div style={{ lineHeight: '1.25' }}>
-                <div style={{ fontSize: 13, fontWeight: 700, color: '#1E293B' }}>
+                <div style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>
                   {r.name}{' '}
                   <span style={{ fontSize: 11, fontWeight: 500, color: '#94A3B8' }}>· {r.position}</span>
                 </div>
@@ -197,10 +196,10 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                 background: '#F1F5F9',
                 color: '#475569',
                 border: 'none',
-                borderRadius: 7,
+                borderRadius: 8,
                 padding: 8,
                 fontFamily: 'inherit',
-                fontSize: 12.5,
+                fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer',
               }}
@@ -220,7 +219,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
       >
         <div
           style={{
-            padding: '14px 20px',
+            padding: '16px 20px',
             borderBottom: '1px solid #EEF2F6',
             display: 'flex',
             alignItems: 'center',
@@ -231,14 +230,14 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
         >
           <div>
             <span style={{ fontSize: 14, fontWeight: 600 }}>Matriks Hak Akses</span>
-            <div style={{ fontSize: 11.5, color: '#94A3B8', marginTop: 2 }}>{v.note}</div>
+            <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>{v.note}</div>
           </div>
           <div
             style={{
               display: 'flex',
               alignItems: 'center',
-              gap: 14,
-              fontSize: 11.5,
+              gap: 16,
+              fontSize: 12,
               color: '#64748B',
               flexWrap: 'wrap',
             }}
@@ -248,7 +247,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                 style={{
                   width: 12,
                   height: 12,
-                  borderRadius: 3,
+                  borderRadius: 4,
                   background: '#DCFCE7',
                   border: '1px solid #86EFAC',
                 }}
@@ -260,7 +259,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                 style={{
                   width: 12,
                   height: 12,
-                  borderRadius: 3,
+                  borderRadius: 4,
                   background: '#DBEAFE',
                   border: '1px solid #93C5FD',
                 }}
@@ -272,7 +271,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                 style={{
                   width: 12,
                   height: 12,
-                  borderRadius: 3,
+                  borderRadius: 4,
                   background: '#F1F5F9',
                   border: '1px solid #E2E8F0',
                 }}
@@ -284,7 +283,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                 style={{
                   width: 12,
                   height: 12,
-                  borderRadius: 3,
+                  borderRadius: 4,
                   background: '#fff',
                   border: '1px solid #E2E8F0',
                 }}
@@ -300,11 +299,9 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                 <th
                   style={{
                     textAlign: 'left',
-                    padding: '11px 20px',
+                    padding: '12px 20px',
                     fontSize: 11,
                     fontWeight: 600,
-                    textTransform: 'uppercase',
-                    letterSpacing: 0.4,
                     color: '#64748B',
                   }}
                 >
@@ -315,11 +312,9 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                     key={i}
                     style={{
                       textAlign: 'center',
-                      padding: '11px 12px',
+                      padding: '12px 12px',
                       fontSize: 11,
                       fontWeight: 600,
-                      textTransform: 'uppercase',
-                      letterSpacing: 0.4,
                       color: '#64748B',
                     }}
                   >
@@ -333,7 +328,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                 <tr key={i} style={css(r.rowStyle)}>
                   <td
                     style={{
-                      padding: '11px 20px',
+                      padding: '12px 20px',
                       fontSize: 13,
                       fontWeight: 500,
                       color: '#1E293B',
@@ -342,7 +337,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
                     {r.mod}
                   </td>
                   {r.cells.map((c, j) => (
-                    <td key={j} style={{ padding: '9px 12px', textAlign: 'center' }} title={c.title}>
+                    <td key={j} style={{ padding: '8px 12px', textAlign: 'center' }} title={c.title}>
                       {c.select ? (
                         <select
                           value={c.select.value}

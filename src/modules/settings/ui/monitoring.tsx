@@ -19,15 +19,13 @@ const TH = {
   padding: '10px 12px',
   fontSize: 11,
   fontWeight: 600,
-  textTransform: 'uppercase',
-  letterSpacing: 0.4,
   color: '#64748B',
 } as const;
 const NUM = {
-  padding: '9px 12px',
+  padding: '8px 12px',
   textAlign: 'right',
   fontFamily: MONO,
-  fontSize: 12.5,
+  fontSize: 13,
 } as const;
 
 /** API metrics (Admin): request volume, latency and errors per route since the API started. */
@@ -76,21 +74,20 @@ export function MonitoringPage() {
           alignItems: 'flex-end',
           justifyContent: 'space-between',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div>
           <h1
             style={{
               margin: 0,
-              fontSize: 23,
-              fontWeight: 700,
-              letterSpacing: -0.3,
+              fontSize: 24,
+              fontWeight: 600,
             }}
           >
             Monitoring API
           </h1>
-          <p style={{ margin: '5px 0 0', fontSize: 13.5, color: '#94A3B8' }}>Metrik in-memory per endpoint · diperbarui otomatis tiap 30 detik · reset saat API di-restart</p>
+          <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>Metrik in-memory per endpoint · diperbarui otomatis tiap 30 detik · reset saat API di-restart</p>
         </div>
         <button onClick={() => void metrics.refetch()} disabled={metrics.isFetching} style={{ ...BTN_SECONDARY, opacity: metrics.isFetching ? 0.6 : 1 }}>
           {metrics.isFetching ? 'Memuat…' : '↻ Muat ulang'}
@@ -102,7 +99,7 @@ export function MonitoringPage() {
           display: 'grid',
           gridTemplateColumns: 'repeat(4,1fr)',
           gap: 16,
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         {stats.map((s) => (
@@ -112,17 +109,17 @@ export function MonitoringPage() {
               background: '#fff',
               border: '1px solid #E2E8F0',
               borderRadius: 12,
-              padding: '16px 18px',
+              padding: '16px 20px',
               minWidth: 0,
             }}
           >
-            <div style={{ fontSize: 12.5, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
+            <div style={{ fontSize: 13, color: '#64748B', fontWeight: 500 }}>{s.label}</div>
             <div
               style={{
                 fontFamily: MONO,
                 fontSize: 18,
                 fontWeight: 600,
-                marginTop: 9,
+                marginTop: 8,
                 color: '#1E293B',
               }}
             >
@@ -130,7 +127,7 @@ export function MonitoringPage() {
             </div>
             <div
               style={{
-                fontSize: 11.5,
+                fontSize: 12,
                 color: '#94A3B8',
                 marginTop: 6,
                 whiteSpace: 'nowrap',
@@ -150,12 +147,12 @@ export function MonitoringPage() {
           border: '1px solid #E2E8F0',
           borderRadius: 12,
           overflow: 'hidden',
-          marginBottom: 18,
+          marginBottom: 20,
         }}
       >
         <div
           style={{
-            padding: '14px 20px',
+            padding: '16px 20px',
             borderBottom: '1px solid #EEF2F6',
             display: 'flex',
             alignItems: 'center',
@@ -170,7 +167,7 @@ export function MonitoringPage() {
               gap: 4,
               background: '#F8FAFC',
               borderRadius: 8,
-              padding: 3,
+              padding: 4,
             }}
           >
             {(
@@ -206,7 +203,7 @@ export function MonitoringPage() {
                   <tr key={r.route} style={css(sx.row(i))}>
                     <td
                       style={{
-                        padding: '9px 12px 9px 20px',
+                        padding: '8px 12px 8px 20px',
                         fontFamily: MONO,
                         fontSize: 12,
                         color: '#334155',
@@ -226,7 +223,7 @@ export function MonitoringPage() {
                     <td style={NUM}>{formatMs(r.avgMs)}</td>
                     <td style={{ ...NUM, fontWeight: 600 }}>{formatMs(r.p95Ms)}</td>
                     <td style={NUM}>{formatMs(r.maxMs)}</td>
-                    <td style={{ padding: '9px 20px 9px 12px' }}>
+                    <td style={{ padding: '8px 20px 8px 12px' }}>
                       <span style={css(sx.badge(h))}>{h.label}</span>
                     </td>
                   </tr>
