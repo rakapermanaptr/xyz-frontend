@@ -1,3 +1,5 @@
+import { useFitScale } from '../../shared/ui/breakpoints';
+
 export interface DeliveryOrderPrintVals {
   doPrintDoc: {
     code: string;
@@ -16,6 +18,7 @@ export interface DeliveryOrderPrintVals {
 }
 
 export function DeliveryOrderPrint({ v }: { v: DeliveryOrderPrintVals }) {
+  const scale = useFitScale(794);
   if (!v.doPrintDoc) return null;
   return (
     <div
@@ -32,6 +35,7 @@ export function DeliveryOrderPrint({ v }: { v: DeliveryOrderPrintVals }) {
     >
       <div
         id="do-print-toolbar"
+        className="print-toolbar"
         style={{
           position: 'sticky',
           top: 0,
@@ -83,7 +87,7 @@ export function DeliveryOrderPrint({ v }: { v: DeliveryOrderPrintVals }) {
         id="do-print-doc"
         style={{
           width: 794,
-          maxWidth: '94vw',
+          zoom: scale,
           minHeight: 1080,
           margin: '0 auto',
           background: '#fff',

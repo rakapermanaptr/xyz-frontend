@@ -31,6 +31,7 @@ export function SettleArModal({ v }: { v: SettleArModalVals }) {
   if (!v.settle) return null;
   return (
     <div
+      className="modal-backdrop"
       style={{
         position: 'fixed',
         inset: 0,
@@ -44,6 +45,7 @@ export function SettleArModal({ v }: { v: SettleArModalVals }) {
       }}
     >
       <div
+        className="modal-panel"
         style={{
           background: '#fff',
           borderRadius: 14,
@@ -130,7 +132,7 @@ export function SettleArModal({ v }: { v: SettleArModalVals }) {
               </div>
             </div>
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+          <div className="modal-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
               <label
                 style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
@@ -264,7 +266,7 @@ export function SettleArModal({ v }: { v: SettleArModalVals }) {
             </div>
           )}
         </div>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '16px 24px 20px' }}>
+        <div className="modal-actions" style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '16px 24px 20px' }}>
           <button
             onClick={v.closeSettle}
             style={{

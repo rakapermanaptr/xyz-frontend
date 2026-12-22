@@ -30,3 +30,20 @@ export function useMediaQuery(query: string): boolean {
 export function useBelow(bp: Breakpoint): boolean {
   return useMediaQuery(`(max-width: ${BP[bp] - 0.02}px)`);
 }
+
+function subscribeResize(cb: () => void) {
+  window.addEventListener('resize', cb);
+  return () => window.removeEventListener('resize', cb);
+}
+
+/**
+ * Scale factor (≤ 1) that fits a fixed-width element (e.g. an A4 preview, 794px) into the viewport
+ * with `gutter` px to spare. Used as CSS `zoom`; print CSS resets it so the printout is unchanged.
+ */
+export function useFitScale(width: number, gutter = 24): number {
+  return useSyncExternalStore(
+    subscribeResize,
+    () => Math.min(1, Math.max(0.3, (window.innerWidth - gutter) / width)),
+    () => 1,
+  );
+}

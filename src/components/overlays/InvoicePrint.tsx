@@ -1,4 +1,5 @@
 import { css } from '../../lib/css';
+import { useFitScale } from '../../shared/ui/breakpoints';
 
 export interface InvoicePrintVals {
   invPrintDoc: {
@@ -35,6 +36,7 @@ export interface InvoicePrintVals {
 }
 
 export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
+  const scale = useFitScale(794);
   if (!v.invPrintDoc) return null;
   return (
     <div
@@ -51,6 +53,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
     >
       <div
         id="do-print-toolbar"
+        className="print-toolbar"
         style={{
           position: 'sticky',
           top: 0,
@@ -102,7 +105,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
         id="do-print-doc"
         style={{
           width: 794,
-          maxWidth: '94vw',
+          zoom: scale,
           minHeight: 1080,
           margin: '0 auto',
           background: '#fff',

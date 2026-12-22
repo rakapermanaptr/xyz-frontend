@@ -9,6 +9,7 @@ export function Toast({ v }: { v: ToastVals }) {
   if (!v.toast) return null;
   return (
     <div
+      className="app-toast"
       style={{
         position: 'fixed',
         bottom: 26,

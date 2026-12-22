@@ -47,6 +47,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
     >
       {/* brand panel */}
       <div
+        className="login-brand"
         style={{
           width: '44%',
           minWidth: 380,
@@ -134,6 +135,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
       </div>
       {/* form panel */}
       <div
+        className="login-form"
         style={{
           flex: 1,
           minWidth: 0,
@@ -146,6 +148,28 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
         }}
       >
         <div style={{ width: '100%', maxWidth: 392 }}>
+          <div className="show-below-md" style={{ alignItems: 'center', gap: 10, marginBottom: 28 }}>
+            <div
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 9,
+                background: '#3B5BF6',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: '#fff',
+                fontWeight: 600,
+                fontSize: 13,
+              }}
+            >
+              XYZ
+            </div>
+            <div style={{ lineHeight: '1.2' }}>
+              <div style={{ color: '#1E293B', fontWeight: 600, fontSize: 15 }}>PT. XYZ</div>
+              <div style={{ color: '#64748B', fontSize: 12 }}>Trading System</div>
+            </div>
+          </div>
           <h2
             style={{
               margin: '0 0 6px',
@@ -300,7 +324,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
             </span>
             <span style={{ flex: 1, height: 1, background: '#E2E8F0' }} />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+          <div className="login-accounts" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             {v.loginAccounts.map((a, i) => (
               <button key={i} onClick={a.onClick} style={css(a.style)}>
                 <span style={css(a.avatar)}>{a.init}</span>{' '}

@@ -316,6 +316,80 @@
   }
 }
 
+/* ── Overlays (fase 5) ───────────────────────────────────────────── */
+.show-below-md {
+  display: none !important;
+}
+@media (max-width: 767.98px) {
+  .show-below-md {
+    display: flex !important;
+  }
+  .login-brand {
+    display: none !important;
+  }
+  .login-form {
+    align-items: flex-start !important;
+    padding: 28px 20px !important;
+  }
+}
+@media (max-width: 419.98px) {
+  .login-accounts {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Modal → bottom sheet di HP. */
+@media (max-width: 639.98px) {
+  .modal-backdrop {
+    align-items: flex-end !important;
+  }
+  .modal-panel {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 92dvh;
+    overflow-y: auto !important;
+    border-radius: 16px 16px 0 0 !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    animation: xyzsheet 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .modal-actions > * {
+    flex: 1;
+  }
+  .app-toast {
+    left: 12px !important;
+    right: 12px !important;
+    transform: none !important;
+    display: flex;
+    justify-content: center;
+  }
+  body:has(.form-actions) .app-toast {
+    bottom: 92px !important;
+  }
+  #do-print-overlay {
+    padding: 12px 0 !important;
+  }
+  .print-toolbar {
+    padding: 0 12px !important;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+@media (max-width: 479.98px) {
+  .modal-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+@keyframes xyzsheet {
+  from {
+    transform: translateY(24px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-sidebar {
     transition: none;

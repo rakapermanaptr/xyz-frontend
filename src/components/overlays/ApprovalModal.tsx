@@ -27,6 +27,7 @@ export function ApprovalModal({ v }: { v: ApprovalModalVals }) {
   if (!v.modal) return null;
   return (
     <div
+      className="modal-backdrop"
       style={{
         position: 'fixed',
         inset: 0,
@@ -40,6 +41,7 @@ export function ApprovalModal({ v }: { v: ApprovalModalVals }) {
       }}
     >
       <div
+        className="modal-panel"
         style={{
           background: '#fff',
           borderRadius: 14,
@@ -105,7 +107,7 @@ export function ApprovalModal({ v }: { v: ApprovalModalVals }) {
             </div>
           ) : null}
         </div>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '16px 24px 20px' }}>
+        <div className="modal-actions" style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', padding: '16px 24px 20px' }}>
           <button
             onClick={v.closeModal}
             style={{

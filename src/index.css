@@ -80,6 +80,7 @@ button {
     top: 0;
     width: 100% !important;
     max-width: none !important;
+    zoom: 1 !important;
     box-shadow: none !important;
     margin: 0 !important;
   }
