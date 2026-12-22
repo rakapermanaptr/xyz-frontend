@@ -152,14 +152,14 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
           marginBottom: 16,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div className="stepper" style={{ display: 'flex', alignItems: 'center' }}>
           {arD.steps.map((st, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', ...css(st.wrapStyle) }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
                 <span style={css(st.labelStyle)}>{st.label}</span>
               </div>
-              {st.hasConnector && <div style={css(st.connectorStyle)} />}
+              {st.hasConnector && <div className="stepper-line" style={css(st.connectorStyle)} />}
             </div>
           ))}
         </div>
@@ -200,7 +200,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
           >
             Rincian Tagihan
           </div>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -263,7 +263,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
             <tbody>
               {arD.lines.map((l, i) => (
                 <tr key={i} style={css(l.rowStyle)}>
-                  <td style={{ padding: '12px 20px' }}>
+                  <td data-label="Item" style={{ padding: '12px 20px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                     <div
                       style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}
@@ -271,7 +271,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
                       {l.code}
                     </div>
                   </td>
-                  <td
+                  <td data-label="Qty"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -281,7 +281,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
                   >
                     {l.qty}
                   </td>
-                  <td
+                  <td data-label="Harga"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -292,7 +292,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
                   >
                     {l.price}
                   </td>
-                  <td
+                  <td data-label="Disc"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -303,7 +303,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
                   >
                     {l.disc}
                   </td>
-                  <td
+                  <td data-label="Subtotal"
                     style={{
                       padding: '12px 20px',
                       textAlign: 'right',

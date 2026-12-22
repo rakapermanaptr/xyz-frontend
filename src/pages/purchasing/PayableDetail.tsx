@@ -124,14 +124,14 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
           marginBottom: 16,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div className="stepper" style={{ display: 'flex', alignItems: 'center' }}>
           {apD.steps.map((s, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', ...css(s.wrapStyle) }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={css(s.circleStyle)}><Glyph ch={s.icon} /></span>
                 <span style={css(s.labelStyle)}>{s.label}</span>
               </div>
-              {s.hasConnector && <span style={css(s.connectorStyle)} />}
+              {s.hasConnector && <span className="stepper-line" style={css(s.connectorStyle)} />}
             </div>
           ))}
         </div>
@@ -145,7 +145,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
           >
             Item Tagihan
           </div>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -197,13 +197,13 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
             <tbody>
               {apD.lines.map((l, i) => (
                 <tr key={i} style={css(l.rowStyle)}>
-                  <td style={{ padding: '12px 20px' }}>
+                  <td data-label="Item" style={{ padding: '12px 20px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                     <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                       {l.code}
                     </div>
                   </td>
-                  <td
+                  <td data-label="Qty"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -214,7 +214,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   >
                     {l.qty}
                   </td>
-                  <td
+                  <td data-label="Harga"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -225,7 +225,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   >
                     {l.cost}
                   </td>
-                  <td
+                  <td data-label="Subtotal"
                     style={{
                       padding: '12px 20px',
                       textAlign: 'right',
@@ -252,7 +252,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
               >
                 Riwayat Pembayaran
               </div>
-              <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr style={{ background: '#F8FAFC' }}>
                     <th
@@ -304,9 +304,9 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                 <tbody>
                   {apD.payRows.map((p, i) => (
                     <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                      <td style={{ padding: '10px 20px', fontSize: 13 }}>{p.date}</td>
-                      <td style={{ padding: '10px 12px', fontSize: 13 }}>{p.method}</td>
-                      <td
+                      <td data-label="Tanggal" style={{ padding: '10px 20px', fontSize: 13 }}>{p.date}</td>
+                      <td data-label="Metode" style={{ padding: '10px 12px', fontSize: 13 }}>{p.method}</td>
+                      <td data-label="Referensi"
                         style={{
                           padding: '10px 12px',
                           fontSize: 13,
@@ -316,7 +316,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                       >
                         {p.ref}
                       </td>
-                      <td
+                      <td data-label="Jumlah"
                         style={{
                           padding: '10px 20px',
                           textAlign: 'right',

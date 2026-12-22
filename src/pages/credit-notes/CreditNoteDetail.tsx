@@ -225,7 +225,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
           >
             {v.cnDetail.journalTitle}
           </div>
-          <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -266,8 +266,8 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
             <tbody>
               {v.cnDetail.journal.map((j, i) => (
                 <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                  <td style={{ padding: '12px 20px', fontSize: 13, fontWeight: 500 }}>{j.acc}</td>
-                  <td
+                  <td data-label="Akun" style={{ padding: '12px 20px', fontSize: 13, fontWeight: 500 }}>{j.acc}</td>
+                  <td data-label="Debit"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -277,7 +277,7 @@ export function CreditNoteDetail({ v }: { v: CreditNoteDetailVals }) {
                   >
                     {j.dr}
                   </td>
-                  <td
+                  <td data-label="Kredit"
                     style={{
                       padding: '12px 20px',
                       textAlign: 'right',

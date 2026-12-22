@@ -134,7 +134,7 @@ export function StockOpnameList({ v }: { v: StockOpnameListVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1000 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1000 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -230,7 +230,7 @@ export function StockOpnameList({ v }: { v: StockOpnameListVals }) {
             <tbody>
               {v.opnListRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="No Opname"
                     style={{
                       padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -242,13 +242,13 @@ export function StockOpnameList({ v }: { v: StockOpnameListVals }) {
                   >
                     {r.code}
                   </td>
-                  <td
+                  <td data-label="Tanggal"
                     style={{ padding: '12px 12px', fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}
                   >
                     {r.date}
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.wh}</td>
-                  <td
+                  <td data-label="Gudang" style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.wh}</td>
+                  <td data-label="Item"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -258,7 +258,7 @@ export function StockOpnameList({ v }: { v: StockOpnameListVals }) {
                   >
                     {r.counted}
                   </td>
-                  <td
+                  <td data-label="Selisih"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -269,13 +269,13 @@ export function StockOpnameList({ v }: { v: StockOpnameListVals }) {
                   >
                     {r.varCnt}
                   </td>
-                  <td style={{ padding: '12px 12px', textAlign: 'right' }}>
+                  <td data-label="Nilai Selisih" style={{ padding: '12px 12px', textAlign: 'right' }}>
                     <span style={css(r.varStyle)}>{r.varFmt}</span>
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.badgeStyle)}>{r.statusLabel}</span>
                   </td>
-                  <td style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td data-label="Aksi" style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onDetail}
                       style={{

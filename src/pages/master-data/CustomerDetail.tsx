@@ -61,7 +61,7 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
       >
         ← Kembali ke daftar
       </button>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div
           style={{
             width: 54,

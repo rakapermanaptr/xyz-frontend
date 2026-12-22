@@ -138,7 +138,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1080 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1080 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -267,7 +267,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
             <tbody>
               {v.asetRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="Kode"
                     style={{
                       padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -278,19 +278,19 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   >
                     {r.code}
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Nama Aset" style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
+                  <td data-label="Kategori" style={{ padding: '12px 12px' }}>
                     <span style={css(r.catStyle)}>
                       <span style={css(r.dotStyle)} />
                       {r.cat}
                     </span>
                   </td>
-                  <td
+                  <td data-label="Perolehan"
                     style={{ padding: '12px 12px', fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}
                   >
                     {r.acq}
                   </td>
-                  <td
+                  <td data-label="Harga Perolehan"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -300,7 +300,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   >
                     {r.cost}
                   </td>
-                  <td
+                  <td data-label="Umur"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'center',
@@ -311,7 +311,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   >
                     {r.life}
                   </td>
-                  <td
+                  <td data-label="Penyusutan / Th"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -322,7 +322,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   >
                     {r.annual}
                   </td>
-                  <td
+                  <td data-label="Akm. Penyusutan"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -333,7 +333,7 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   >
                     {r.accum}
                   </td>
-                  <td
+                  <td data-label="Nilai Buku"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -344,10 +344,10 @@ export function FixedAssetList({ v }: { v: FixedAssetListVals }) {
                   >
                     {r.book}
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.statusStyle)}>{r.status}</span>
                   </td>
-                  <td style={{ padding: '12px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td data-label="Aksi" style={{ padding: '12px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onDetail}
                       style={{

@@ -133,7 +133,7 @@ export function DeliveryOrderList({ v }: { v: DeliveryOrderListVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 960 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 960 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -229,7 +229,7 @@ export function DeliveryOrderList({ v }: { v: DeliveryOrderListVals }) {
             <tbody>
               {v.doListRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="No DO"
                     style={{
                       padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -240,12 +240,12 @@ export function DeliveryOrderList({ v }: { v: DeliveryOrderListVals }) {
                   >
                     {r.code}
                   </td>
-                  <td
+                  <td data-label="Tanggal"
                     style={{ padding: '12px 12px', fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}
                   >
                     {r.date}
                   </td>
-                  <td
+                  <td data-label="Ref. SO"
                     style={{
                       padding: '12px 12px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -255,9 +255,9 @@ export function DeliveryOrderList({ v }: { v: DeliveryOrderListVals }) {
                   >
                     {r.so}
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.cust}</td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.branch}</td>
-                  <td
+                  <td data-label="Customer" style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.cust}</td>
+                  <td data-label="Branch" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.branch}</td>
+                  <td data-label="Items"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -268,10 +268,10 @@ export function DeliveryOrderList({ v }: { v: DeliveryOrderListVals }) {
                   >
                     {r.items}
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.badgeStyle)}>{r.statusLabel}</span>
                   </td>
-                  <td style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td data-label="Aksi" style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onDetail}
                       style={{

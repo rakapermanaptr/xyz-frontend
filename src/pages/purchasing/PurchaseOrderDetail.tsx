@@ -375,14 +375,14 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
           marginBottom: 16,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div className="stepper" style={{ display: 'flex', alignItems: 'center' }}>
           {poD.steps.map((st, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', ...css(st.wrapStyle) }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
                 <span style={css(st.labelStyle)}>{st.label}</span>
               </div>
-              {st.hasConnector && <div style={css(st.connectorStyle)} />}
+              {st.hasConnector && <div className="stepper-line" style={css(st.connectorStyle)} />}
             </div>
           ))}
         </div>
@@ -473,7 +473,7 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
             >
               Item Pembelian
             </div>
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: '#F8FAFC' }}>
                   <th
@@ -525,7 +525,7 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
               <tbody>
                 {poD.lines.map((l, i) => (
                   <tr key={i} style={css(l.rowStyle)}>
-                    <td style={{ padding: '12px 20px' }}>
+                    <td data-label="Item" style={{ padding: '12px 20px' }}>
                       <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                       <div
                         style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}
@@ -533,7 +533,7 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
                         {l.code}
                       </div>
                     </td>
-                    <td
+                    <td data-label="Qty"
                       style={{
                         padding: '8px 12px',
                         textAlign: 'right',
@@ -546,7 +546,7 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
                         <input type="number" value={l.qtyVal} onChange={l.onQty} style={css(l.inpStyle)} />
                       )}
                     </td>
-                    <td
+                    <td data-label="Harga Satuan"
                       style={{
                         padding: '8px 12px',
                         textAlign: 'right',
@@ -565,7 +565,7 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
                         />
                       )}
                     </td>
-                    <td
+                    <td data-label="Subtotal"
                       style={{
                         padding: '12px 20px',
                         textAlign: 'right',

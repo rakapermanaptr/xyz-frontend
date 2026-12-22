@@ -163,14 +163,14 @@ export function DeliveryOrderDetail({ v }: { v: DeliveryOrderDetailVals }) {
           marginBottom: 16,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center' }}>
+        <div className="stepper" style={{ display: 'flex', alignItems: 'center' }}>
           {doD.steps.map((st, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', ...css(st.wrapStyle) }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
                 <span style={css(st.labelStyle)}>{st.label}</span>
               </div>
-              {st.hasConnector && <div style={css(st.connectorStyle)} />}
+              {st.hasConnector && <div className="stepper-line" style={css(st.connectorStyle)} />}
             </div>
           ))}
         </div>
@@ -208,7 +208,7 @@ export function DeliveryOrderDetail({ v }: { v: DeliveryOrderDetailVals }) {
         >
           Item Pengiriman
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -271,14 +271,14 @@ export function DeliveryOrderDetail({ v }: { v: DeliveryOrderDetailVals }) {
           <tbody>
             {doD.lines.map((l, i) => (
               <tr key={i} style={css(l.rowStyle)}>
-                <td style={{ padding: '12px 20px' }}>
+                <td data-label="Item" style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                   <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {l.code}
                   </div>
                 </td>
-                <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{l.uom}</td>
-                <td
+                <td data-label="UOM" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{l.uom}</td>
+                <td data-label="Qty SO"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -289,7 +289,7 @@ export function DeliveryOrderDetail({ v }: { v: DeliveryOrderDetailVals }) {
                 >
                   {l.qtySo}
                 </td>
-                <td
+                <td data-label="Qty Kirim"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -300,7 +300,7 @@ export function DeliveryOrderDetail({ v }: { v: DeliveryOrderDetailVals }) {
                 >
                   {l.qtyKirim}
                 </td>
-                <td style={{ padding: '12px 20px', textAlign: 'right' }}>
+                <td data-label="Selisih" style={{ padding: '12px 20px', textAlign: 'right' }}>
                   <span style={css(l.selStyle)}>{l.selisih}</span>
                 </td>
               </tr>

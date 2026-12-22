@@ -50,7 +50,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
       >
         ← Kembali ke daftar
       </button>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div
           style={{
             width: 54,
@@ -173,7 +173,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
             <span style={{ fontSize: 12, color: '#94A3B8' }}>{supD.billCountFmt} tagihan</span>
           </div>
           {supD.hasBill && (
-            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+            <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
               <thead>
                 <tr style={{ background: '#F8FAFC' }}>
                   <th
@@ -236,7 +236,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
               <tbody>
                 {supD.billRows.map((b, i) => (
                   <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                    <td
+                    <td data-label="No AP"
                       style={{
                         padding: '12px 20px',
                         fontFamily: "'JetBrains Mono',monospace",
@@ -247,7 +247,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                     >
                       {b.code}
                     </td>
-                    <td
+                    <td data-label="Ref. GRN"
                       style={{
                         padding: '12px 12px',
                         fontFamily: "'JetBrains Mono',monospace",
@@ -257,7 +257,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                     >
                       {b.grn}
                     </td>
-                    <td
+                    <td data-label="Total"
                       style={{
                         padding: '12px 12px',
                         textAlign: 'right',
@@ -267,7 +267,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                     >
                       {b.total}
                     </td>
-                    <td
+                    <td data-label="Sisa"
                       style={{
                         padding: '12px 12px',
                         textAlign: 'right',
@@ -278,7 +278,7 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
                     >
                       {b.sisa}
                     </td>
-                    <td style={{ padding: '12px 20px' }}>
+                    <td data-label="Status" style={{ padding: '12px 20px' }}>
                       <span style={css(b.badgeStyle)}>{b.statusLabel}</span>
                     </td>
                   </tr>

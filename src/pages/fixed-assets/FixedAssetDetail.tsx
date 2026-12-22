@@ -267,7 +267,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
             </div>
             <div style={{ overflowX: 'auto', maxHeight: 420, overflowY: 'auto' }}>
               {v.isSchedTahun && (
-                <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 600 }}>
+                <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 600 }}>
                   <thead>
                     <tr style={{ background: '#F8FAFC', position: 'sticky', top: 0 }}>
                       <th
@@ -330,7 +330,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                   <tbody>
                     {v.adSchedule.map((r, i) => (
                       <tr key={i} style={css(r.rowStyle)}>
-                        <td style={{ padding: '10px 20px', fontSize: 13 }}>
+                        <td data-label="Tahun" style={{ padding: '10px 20px', fontSize: 13 }}>
                           <span style={{ fontWeight: 600 }}>{r.year}</span>{' '}
                           <span
                             style={{
@@ -342,7 +342,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                             {r.tag}
                           </span>
                         </td>
-                        <td
+                        <td data-label="Nilai Buku Awal"
                           style={{
                             padding: '10px 12px',
                             textAlign: 'right',
@@ -353,7 +353,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         >
                           {r.open}
                         </td>
-                        <td
+                        <td data-label="Beban Penyusutan"
                           style={{
                             padding: '10px 12px',
                             textAlign: 'right',
@@ -364,7 +364,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         >
                           {r.dep}
                         </td>
-                        <td
+                        <td data-label="Akm. Penyusutan"
                           style={{
                             padding: '10px 12px',
                             textAlign: 'right',
@@ -375,7 +375,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         >
                           {r.accum}
                         </td>
-                        <td
+                        <td data-label="Nilai Buku Akhir"
                           style={{
                             padding: '10px 20px',
                             textAlign: 'right',
@@ -392,7 +392,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                 </table>
               )}
               {v.isSchedBulan && (
-                <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 600 }}>
+                <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 600 }}>
                   <thead>
                     <tr style={{ background: '#F8FAFC', position: 'sticky', top: 0 }}>
                       <th
@@ -455,7 +455,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                   <tbody>
                     {v.adScheduleMonthly.map((r, i) => (
                       <tr key={i} style={css(r.rowStyle)}>
-                        <td style={{ padding: '8px 20px', fontSize: 12 }}>
+                        <td data-label="Bulan" style={{ padding: '8px 20px', fontSize: 12 }}>
                           <span style={{ fontWeight: 600 }}>{r.label}</span>{' '}
                           {r.isCurrent && (
                             <span
@@ -470,7 +470,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                             </span>
                           )}
                         </td>
-                        <td
+                        <td data-label="Nilai Buku Awal"
                           style={{
                             padding: '8px 12px',
                             textAlign: 'right',
@@ -481,7 +481,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         >
                           {r.open}
                         </td>
-                        <td
+                        <td data-label="Beban Penyusutan"
                           style={{
                             padding: '8px 12px',
                             textAlign: 'right',
@@ -492,7 +492,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         >
                           {r.dep}
                         </td>
-                        <td
+                        <td data-label="Akm. Penyusutan"
                           style={{
                             padding: '8px 12px',
                             textAlign: 'right',
@@ -503,7 +503,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
                         >
                           {r.accum}
                         </td>
-                        <td
+                        <td data-label="Nilai Buku Akhir"
                           style={{
                             padding: '8px 20px',
                             textAlign: 'right',

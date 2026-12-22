@@ -422,12 +422,12 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
       </div>
       {approvable && <RejectionNotice rejection={j.approvalStatus === 'rejected' ? lastRejection(events) : null} />}
       {approvable && !j.reversalOf && (
-        <div style={{ ...CARD, display: 'flex', alignItems: 'center' }}>
+        <div className="stepper" style={{ ...CARD, display: 'flex', alignItems: 'center' }}>
           {steps.map((st, i) => (
             <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
               <span style={css(st.labelStyle)}>{st.label}</span>
-              {st.hasConnector && <span style={css(st.connectorStyle)} />}
+              {st.hasConnector && <span className="stepper-line" style={css(st.connectorStyle)} />}
             </div>
           ))}
         </div>

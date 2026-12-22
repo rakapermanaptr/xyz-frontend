@@ -129,7 +129,7 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1040 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1040 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -230,12 +230,12 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
             <tbody>
               {v.mutRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="Tanggal"
                     style={{ padding: '12px 20px', fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}
                   >
                     {r.date}
                   </td>
-                  <td
+                  <td data-label="Referensi"
                     style={{
                       padding: '12px 12px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -247,20 +247,20 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                   >
                     {r.ref}
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Barang" style={{ padding: '12px 12px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                     <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                       {r.code}
                     </div>
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Tipe" style={{ padding: '12px 12px' }}>
                     <span style={css(r.typeStyle)}>{r.typeLabel}</span>
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.loc}</td>
-                  <td style={{ padding: '12px 12px', textAlign: 'right' }}>
+                  <td data-label="Lokasi" style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.loc}</td>
+                  <td data-label="Qty" style={{ padding: '12px 12px', textAlign: 'right' }}>
                     <span style={css(r.qtyStyle)}>{r.qty}</span>
                   </td>
-                  <td
+                  <td data-label="Saldo"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -272,7 +272,7 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
                   >
                     {r.saldo}
                   </td>
-                  <td style={{ padding: '12px 20px', fontSize: 12, color: '#64748B', whiteSpace: 'nowrap' }}>
+                  <td data-label="Oleh" style={{ padding: '12px 20px', fontSize: 12, color: '#64748B', whiteSpace: 'nowrap' }}>
                     {r.by}
                   </td>
                 </tr>

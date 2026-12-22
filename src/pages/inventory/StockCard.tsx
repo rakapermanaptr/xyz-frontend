@@ -56,7 +56,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
       >
         ← Kembali ke listing inventory
       </button>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div style={css(miHeader.avatarStyle)}>{miHeader.abbr}</div>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
@@ -123,7 +123,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
           </div>
           {v.miHasMoves ? (
             <div style={{ overflowX: 'auto' }}>
-              <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 680 }}>
+              <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 680 }}>
                 <thead>
                   <tr style={{ background: '#F8FAFC' }}>
                     <th
@@ -200,7 +200,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
                 <tbody>
                   {v.miMoves.map((r, i) => (
                     <tr key={i} style={css(r.rowStyle)}>
-                      <td
+                      <td data-label="Tanggal"
                         style={{
                           padding: '12px 20px',
                           fontSize: 13,
@@ -210,7 +210,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
                       >
                         {r.date}
                       </td>
-                      <td
+                      <td data-label="Referensi"
                         style={{
                           padding: '12px 12px',
                           fontFamily: "'JetBrains Mono',monospace",
@@ -222,14 +222,14 @@ export function StockCard({ v }: { v: StockCardVals }) {
                       >
                         {r.ref}
                       </td>
-                      <td style={{ padding: '12px 12px' }}>
+                      <td data-label="Tipe" style={{ padding: '12px 12px' }}>
                         <span style={css(r.typeStyle)}>{r.typeLabel}</span>
                       </td>
-                      <td style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.loc}</td>
-                      <td style={{ padding: '12px 12px', textAlign: 'right' }}>
+                      <td data-label="Lokasi" style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.loc}</td>
+                      <td data-label="Qty" style={{ padding: '12px 12px', textAlign: 'right' }}>
                         <span style={css(r.qtyStyle)}>{r.qty}</span>
                       </td>
-                      <td
+                      <td data-label="Saldo"
                         style={{
                           padding: '12px 20px',
                           textAlign: 'right',

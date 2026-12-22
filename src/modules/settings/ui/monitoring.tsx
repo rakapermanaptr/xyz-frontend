@@ -185,7 +185,7 @@ export function MonitoringPage() {
           </div>
         </div>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 820 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 820 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th style={{ ...TH, paddingLeft: 20 }}>Route</th>
@@ -202,7 +202,7 @@ export function MonitoringPage() {
                 const h = HEALTH[routeHealth(r)];
                 return (
                   <tr key={r.route} style={css(sx.row(i))}>
-                    <td
+                    <td data-label="Route"
                       style={{
                         padding: '8px 12px 8px 20px',
                         fontFamily: MONO,
@@ -212,8 +212,8 @@ export function MonitoringPage() {
                     >
                       {r.route}
                     </td>
-                    <td style={NUM}>{formatDecimal(r.count)}</td>
-                    <td
+                    <td data-label="Request" style={NUM}>{formatDecimal(r.count)}</td>
+                    <td data-label="Gagal"
                       style={{
                         ...NUM,
                         color: r.errorRate > 0 ? '#DC2626' : '#94A3B8',
@@ -221,10 +221,10 @@ export function MonitoringPage() {
                     >
                       {formatPct(r.errorRate)}
                     </td>
-                    <td style={NUM}>{formatMs(r.avgMs)}</td>
-                    <td style={{ ...NUM, fontWeight: 600 }}>{formatMs(r.p95Ms)}</td>
-                    <td style={NUM}>{formatMs(r.maxMs)}</td>
-                    <td style={{ padding: '8px 20px 8px 12px' }}>
+                    <td data-label="Rata-rata" style={NUM}>{formatMs(r.avgMs)}</td>
+                    <td data-label="p95" style={{ ...NUM, fontWeight: 600 }}>{formatMs(r.p95Ms)}</td>
+                    <td data-label="Maks" style={NUM}>{formatMs(r.maxMs)}</td>
+                    <td data-label="Status" style={{ padding: '8px 20px 8px 12px' }}>
                       <span style={css(sx.badge(h))}>{h.label}</span>
                     </td>
                   </tr>

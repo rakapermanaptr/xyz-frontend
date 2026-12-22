@@ -134,7 +134,7 @@ export function CustomerList({ v }: { v: CustomerListVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1040 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1040 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -241,7 +241,7 @@ export function CustomerList({ v }: { v: CustomerListVals }) {
             <tbody>
               {v.custRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="Kode"
                     style={{
                       padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -253,14 +253,14 @@ export function CustomerList({ v }: { v: CustomerListVals }) {
                   >
                     {r.code}
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Nama Customer" style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
+                  <td data-label="Tipe" style={{ padding: '12px 12px' }}>
                     <span style={css(r.typeStyle)}>{r.type}</span>
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.pic}</td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.city}</td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.term}</td>
-                  <td
+                  <td data-label="Contact Person" style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.pic}</td>
+                  <td data-label="Kota" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.city}</td>
+                  <td data-label="Termin" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.term}</td>
+                  <td data-label="Limit Kredit"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -271,13 +271,13 @@ export function CustomerList({ v }: { v: CustomerListVals }) {
                   >
                     {r.limit}
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.statusStyle)}>
                       <span style={css(r.dotStyle)} />
                       {r.statusLabel}
                     </span>
                   </td>
-                  <td style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td data-label="Aksi" style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onDetail}
                       style={{

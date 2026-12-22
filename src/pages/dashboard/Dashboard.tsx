@@ -515,7 +515,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
         >
           Top 5 Item Paling Banyak Keluar
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr
               style={{
@@ -556,7 +556,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           <tbody>
             {v.topItems.map((t, i) => (
               <tr key={i} style={css(t.rowStyle)}>
-                <td
+                <td data-label="Kode"
                   style={{
                     padding: '12px 20px',
                     fontFamily: "'JetBrains Mono',monospace",
@@ -567,7 +567,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 >
                   {t.code}
                 </td>
-                <td
+                <td data-label="Nama Item"
                   style={{
                     padding: '12px 12px',
                     fontSize: 13,
@@ -576,7 +576,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
                 >
                   {t.name}
                 </td>
-                <td
+                <td data-label="Qty Keluar"
                   style={{
                     padding: '12px 20px',
                     textAlign: 'right',

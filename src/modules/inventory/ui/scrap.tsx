@@ -335,12 +335,12 @@ function ScrapDetail({ s, approval, onBack, onReload }: { s: Scrap; approval: Re
         </div>
       </div>
       <RejectionNotice rejection={s.approvalStatus === 'rejected' ? lastRejection(events) : null} />
-      <div style={{ ...CARD, display: 'flex', alignItems: 'center' }}>
+      <div className="stepper" style={{ ...CARD, display: 'flex', alignItems: 'center' }}>
         {steps.map((st, i) => (
           <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 8 }}>
             <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
             <span style={css(st.labelStyle)}>{st.label}</span>
-            {st.hasConnector && <span style={css(st.connectorStyle)} />}
+            {st.hasConnector && <span className="stepper-line" style={css(st.connectorStyle)} />}
           </div>
         ))}
       </div>

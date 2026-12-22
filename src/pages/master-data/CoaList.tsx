@@ -130,7 +130,7 @@ export function CoaList({ v }: { v: CoaListVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -184,7 +184,7 @@ export function CoaList({ v }: { v: CoaListVals }) {
             <tbody>
               {v.coaRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="Kode Akun"
                     style={{
                       padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -195,14 +195,14 @@ export function CoaList({ v }: { v: CoaListVals }) {
                   >
                     {r.code}
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Nama Akun" style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
+                  <td data-label="Tipe Akun" style={{ padding: '12px 12px' }}>
                     <span style={css(r.typeStyle)}>
                       <span style={css(r.dotStyle)} />
                       {r.type}
                     </span>
                   </td>
-                  <td style={{ padding: '12px 20px' }}>
+                  <td data-label="Saldo Normal" style={{ padding: '12px 20px' }}>
                     <span style={css(r.normalStyle)}>{r.normal}</span>
                   </td>
                 </tr>

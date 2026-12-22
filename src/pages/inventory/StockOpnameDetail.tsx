@@ -106,7 +106,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
       </div>
       {opnD.notice}
       {opnD.steps.length > 0 && (
-        <div
+        <div className="stepper"
           style={{
             background: '#fff',
             border: '1px solid #E2E8F0',
@@ -121,7 +121,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
             <div key={i} style={{ ...css(st.wrapStyle), display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={css(st.circleStyle)}><Glyph ch={st.icon} /></span>
               <span style={css(st.labelStyle)}>{st.label}</span>
-              {st.hasConnector && <span style={css(st.connectorStyle)} />}
+              {st.hasConnector && <span className="stepper-line" style={css(st.connectorStyle)} />}
             </div>
           ))}
         </div>
@@ -177,7 +177,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
         >
           Hasil Hitung Fisik
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -240,13 +240,13 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
           <tbody>
             {opnD.rows.map((r, i) => (
               <tr key={i} style={css(r.rowStyle)}>
-                <td style={{ padding: '12px 20px' }}>
+                <td data-label="Item" style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                   <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {r.code} · {r.uom}
                   </div>
                 </td>
-                <td
+                <td data-label="Stok Sistem"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -257,7 +257,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                 >
                   {r.sysQty}
                 </td>
-                <td
+                <td data-label="Hitung Fisik"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -278,10 +278,10 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
                     r.phys
                   )}
                 </td>
-                <td style={{ padding: '12px 12px' }}>
+                <td data-label="Selisih" style={{ padding: '12px 12px' }}>
                   <div style={css(r.selStyle)}>{r.selFmt}</div>
                 </td>
-                <td
+                <td data-label="Nilai Selisih"
                   style={{
                     padding: '12px 20px',
                     textAlign: 'right',

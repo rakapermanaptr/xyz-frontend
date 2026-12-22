@@ -138,7 +138,7 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1000 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 1000 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -240,7 +240,7 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
             <tbody>
               {v.scrapRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="No Scrap"
                     style={{
                       padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -252,18 +252,18 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
                   >
                     {r.code}
                   </td>
-                  <td
+                  <td data-label="Tanggal"
                     style={{ padding: '12px 12px', fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}
                   >
                     {r.date}
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Barang" style={{ padding: '12px 12px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                     <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                       {r.itemCode} · {r.loc}
                     </div>
                   </td>
-                  <td
+                  <td data-label="Qty"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -274,8 +274,8 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
                   >
                     {r.qty}
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.reason}</td>
-                  <td
+                  <td data-label="Alasan" style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.reason}</td>
+                  <td data-label="Nilai"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -287,10 +287,10 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
                   >
                     {r.value}
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.badgeStyle)}>{r.statusLabel}</span>
                   </td>
-                  <td style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td data-label="Aksi" style={{ padding: '8px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onDetail}
                       style={{

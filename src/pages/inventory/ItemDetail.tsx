@@ -235,7 +235,7 @@ export function ItemDetail({ v }: { v: ItemDetailVals }) {
             </div>
             {v.diHasMoves ? (
               <div style={{ overflowX: 'auto' }}>
-                <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 560 }}>
+                <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 560 }}>
                   <thead>
                     <tr style={{ background: '#F8FAFC' }}>
                       <th
@@ -301,7 +301,7 @@ export function ItemDetail({ v }: { v: ItemDetailVals }) {
                   <tbody>
                     {v.diMoves.map((r, i) => (
                       <tr key={i} style={css(r.rowStyle)}>
-                        <td
+                        <td data-label="Tanggal"
                           style={{
                             padding: '12px 20px',
                             fontSize: 13,
@@ -311,7 +311,7 @@ export function ItemDetail({ v }: { v: ItemDetailVals }) {
                         >
                           {r.date}
                         </td>
-                        <td
+                        <td data-label="Referensi"
                           style={{
                             padding: '12px 12px',
                             fontFamily: "'JetBrains Mono',monospace",
@@ -323,13 +323,13 @@ export function ItemDetail({ v }: { v: ItemDetailVals }) {
                         >
                           {r.ref}
                         </td>
-                        <td style={{ padding: '12px 12px' }}>
+                        <td data-label="Tipe" style={{ padding: '12px 12px' }}>
                           <span style={css(r.typeStyle)}>{r.typeLabel}</span>
                         </td>
-                        <td style={{ padding: '12px 12px', textAlign: 'right' }}>
+                        <td data-label="Qty" style={{ padding: '12px 12px', textAlign: 'right' }}>
                           <span style={css(r.qtyStyle)}>{r.qty}</span>
                         </td>
-                        <td
+                        <td data-label="Saldo"
                           style={{
                             padding: '12px 20px',
                             textAlign: 'right',

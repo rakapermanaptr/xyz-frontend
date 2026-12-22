@@ -121,7 +121,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 980 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 980 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -250,7 +250,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
             <tbody>
               {v.invRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td
+                  <td data-label="Kode"
                     style={{
                       padding: '12px 20px',
                       fontFamily: "'JetBrains Mono',monospace",
@@ -261,10 +261,10 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                   >
                     {r.code}
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.cat}</td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.uom}</td>
-                  <td
+                  <td data-label="Nama Item" style={{ padding: '12px 12px', fontSize: 13, fontWeight: 500 }}>{r.name}</td>
+                  <td data-label="Kategori" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.cat}</td>
+                  <td data-label="UOM" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.uom}</td>
+                  <td data-label="Qty"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -274,7 +274,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                   >
                     {r.qty}
                   </td>
-                  <td
+                  <td data-label="Avg Cost"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -285,7 +285,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                   >
                     {r.cost}
                   </td>
-                  <td
+                  <td data-label="Total Value"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -296,7 +296,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                   >
                     {r.value}
                   </td>
-                  <td style={{ padding: '12px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td data-label="Margin" style={{ padding: '12px 12px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <span style={css(r.marginStyle)}>{r.marginPct}</span>
                     <div
                       style={{
@@ -309,7 +309,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                       target {r.marginTarget}
                     </div>
                   </td>
-                  <td
+                  <td data-label="Reorder Pt"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -320,10 +320,10 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                   >
                     {r.reorder}
                   </td>
-                  <td style={{ padding: '12px 12px' }}>
+                  <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.badgeStyle)}>{r.status}</span>
                   </td>
-                  <td style={{ padding: '12px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
+                  <td data-label="Aksi" style={{ padding: '12px 20px', textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       onClick={r.onMutasi}
                       style={{

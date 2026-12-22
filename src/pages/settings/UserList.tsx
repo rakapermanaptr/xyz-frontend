@@ -174,7 +174,7 @@ export function UserList({ v }: { v: UserListVals }) {
         }}
       >
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 900 }}>
+          <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 900 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -250,7 +250,7 @@ export function UserList({ v }: { v: UserListVals }) {
             <tbody>
               {v.userRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td style={{ padding: '10px 20px' }}>
+                  <td data-label="User" style={{ padding: '10px 20px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
                       <div style={css(r.avatarStyle)}>{r.initials}</div>
                       <div style={{ lineHeight: '1.3' }}>
@@ -279,10 +279,10 @@ export function UserList({ v }: { v: UserListVals }) {
                       </div>
                     </div>
                   </td>
-                  <td style={{ padding: '10px 12px' }}>
+                  <td data-label="Role" style={{ padding: '10px 12px' }}>
                     <span style={css(r.roleStyle)}>{r.role}</span>
                   </td>
-                  <td
+                  <td data-label="Branch"
                     style={{
                       padding: '10px 12px',
                       fontSize: 13,
@@ -291,7 +291,7 @@ export function UserList({ v }: { v: UserListVals }) {
                   >
                     {r.branch}
                   </td>
-                  <td
+                  <td data-label="Login Terakhir"
                     style={{
                       padding: '10px 12px',
                       fontSize: 13,
@@ -301,13 +301,13 @@ export function UserList({ v }: { v: UserListVals }) {
                   >
                     {r.last}
                   </td>
-                  <td style={{ padding: '10px 12px' }}>
+                  <td data-label="Status" style={{ padding: '10px 12px' }}>
                     <span style={css(r.statusStyle)}>
                       <span style={css(r.dotStyle)} />
                       {r.statusLabel}
                     </span>
                   </td>
-                  <td
+                  <td data-label="Aksi"
                     style={{
                       padding: '8px 20px',
                       textAlign: 'right',
