@@ -50,6 +50,7 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -116,7 +117,7 @@ export function JournalDetail({ v }: { v: JournalDetailVals }) {
           padding: '20px 24px',
           marginBottom: 16,
           display: 'grid',
-          gridTemplateColumns: 'repeat(4,1fr)',
+          gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))',
           gap: '20px 24px',
         }}
       >

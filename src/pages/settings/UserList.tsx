@@ -43,6 +43,7 @@ export function UserList({ v }: { v: UserListVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -87,7 +88,7 @@ export function UserList({ v }: { v: UserListVals }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(4,1fr)',
+          gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))',
           gap: 16,
           marginBottom: 20,
         }}
@@ -136,6 +137,8 @@ export function UserList({ v }: { v: UserListVals }) {
             border: '1px solid #E2E8F0',
             borderRadius: 8,
             padding: 4,
+            maxWidth: '100%',
+            overflowX: 'auto',
             flexWrap: 'wrap',
           }}
         >

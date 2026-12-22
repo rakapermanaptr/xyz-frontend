@@ -66,6 +66,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -139,7 +140,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
           marginBottom: 16,
         }}
       >
-        <div style={{ display: 'grid', gridTemplateColumns: '1.6fr 1fr 1fr', gap: 16, alignItems: 'end' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, 1.6fr 1fr 1fr)', gap: 16, alignItems: 'end' }}>
           <div>
             <label
               style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}

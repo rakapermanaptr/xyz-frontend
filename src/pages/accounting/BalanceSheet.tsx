@@ -32,6 +32,7 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -114,7 +115,7 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
           </span>
         </div>
       )}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))', gap: 16, marginBottom: 20 }}>
         {v.bsCards.map((c, i) => (
           <div
             key={i}
@@ -145,7 +146,7 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
           </div>
         ))}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, 1fr 1fr)', gap: 16, alignItems: 'start' }}>
         {/* ASET */}
         <div
           style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}

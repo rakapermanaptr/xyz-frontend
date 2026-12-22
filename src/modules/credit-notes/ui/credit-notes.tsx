@@ -320,7 +320,7 @@ function CreditNoteFormView({ v, cn, onReload }: ViewProps & { cn: CreditNote | 
           gotoCnList: () => (cn ? logic.navigate('cn_detail', { cnSelected: cn.code, cnEditCode: '' }) : logic.navigate('cn')),
         }}
       />
-      <div style={{ ...CARD, marginTop: 16, display: 'grid', gridTemplateColumns: '200px 1fr', gap: 16, alignItems: 'start' }}>
+      <div style={{ ...CARD, marginTop: 16, display: 'grid', gridTemplateColumns: 'var(--stack-sm, 200px 1fr)', gap: 16, alignItems: 'start' }}>
         <div>
           <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}>Tanggal Nota Kredit</label>
           <input type="date" value={form.date} onChange={(e) => set({ date: e.target.value })} style={invalid(INPUT, !!save.errors.date)} />

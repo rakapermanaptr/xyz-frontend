@@ -54,6 +54,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -136,7 +137,7 @@ export function RoleAccess({ v }: { v: RoleAccessVals }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(4,1fr)',
+          gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))',
           gap: 16,
           marginBottom: 20,
         }}

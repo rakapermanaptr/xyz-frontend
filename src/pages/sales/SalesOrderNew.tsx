@@ -69,6 +69,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -124,7 +125,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
           marginBottom: 16,
         }}
       >
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1fr', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-4, 2fr 1fr 1fr 1fr)', gap: 16 }}>
           <div>
             <label
               style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}

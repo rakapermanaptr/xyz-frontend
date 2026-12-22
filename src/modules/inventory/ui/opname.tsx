@@ -329,7 +329,7 @@ function OpnameDetail({
           </div>
         )}
         {perms.editHeader && (
-          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr auto', gap: 16, alignItems: 'end' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, 180px 1fr auto)', gap: 16, alignItems: 'end' }}>
             <div>
               <label style={LABEL}>Tanggal Opname</label>
               <input type="date" value={header.date} onChange={(e) => setHeader((h) => ({ ...h, date: e.target.value }))} style={invalid(INPUT, !!saveHeader.errors.date)} />

@@ -28,9 +28,10 @@ export interface HeaderVals {
   doLogout: () => void;
 }
 
-export function Header({ v }: { v: HeaderVals }) {
+export function Header({ v, navOpen, onToggleNav }: { v: HeaderVals; navOpen: boolean; onToggleNav: () => void }) {
   return (
     <header
+      className="app-header"
       style={{
         flexShrink: 0,
         height: 60,
@@ -39,15 +40,51 @@ export function Header({ v }: { v: HeaderVals }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 24px 0 28px',
       }}
     >
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#94A3B8' }}>
-        <span>{v.crumbRoot}</span>
-        <span style={{ color: '#CBD5E1' }}>/</span>
-        <span style={{ color: '#1E293B', fontWeight: 600 }}>{v.crumbLeaf}</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, minWidth: 0 }}>
+        <button
+          className="app-nav-toggle"
+          onClick={onToggleNav}
+          aria-label="Buka menu"
+          aria-expanded={navOpen}
+          aria-controls="app-sidebar"
+          style={{
+            width: 38,
+            height: 38,
+            flexShrink: 0,
+            alignItems: 'center',
+            justifyContent: 'center',
+            border: '1px solid #E2E8F0',
+            borderRadius: 8,
+            background: '#F8FAFC',
+            color: '#475569',
+            cursor: 'pointer',
+            marginRight: 4,
+          }}
+        >
+          <Icon name="menu" size={18} />
+        </button>
+        <div
+          className="hide-below-sm"
+          style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#94A3B8', minWidth: 0 }}
+        >
+          <span style={{ whiteSpace: 'nowrap' }}>{v.crumbRoot}</span>
+          <span style={{ color: '#CBD5E1' }}>/</span>
+          <span
+            style={{
+              color: '#1E293B',
+              fontWeight: 600,
+              whiteSpace: 'nowrap',
+              overflow: 'hidden',
+              textOverflow: 'ellipsis',
+            }}
+          >
+            {v.crumbLeaf}
+          </span>
+        </div>
       </div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
         <div style={{ position: 'relative' }}>
           <button
             onClick={v.toggleBranch}
@@ -67,12 +104,15 @@ export function Header({ v }: { v: HeaderVals }) {
             }}
           >
             <span style={{ width: 7, height: 7, borderRadius: '50%', background: '#16A34A' }} />
-            <span style={{ color: '#94A3B8', fontWeight: 400 }}>Branch:</span>
+            <span className="hide-below-md" style={{ color: '#94A3B8', fontWeight: 400 }}>
+              Branch:
+            </span>
             {v.branchLabel}
             {v.canPickBranch && <Icon name="chevronDown" size={14} style={{ color: '#94A3B8' }} />}
           </button>
           {v.branchOpen && (
             <div
+              className="app-popover"
               style={{
                 position: 'absolute',
                 right: 0,
@@ -144,6 +184,7 @@ export function Header({ v }: { v: HeaderVals }) {
           </button>
           {v.notifOpen && (
             <div
+              className="app-popover"
               style={{
                 position: 'absolute',
                 right: 0,
@@ -214,7 +255,7 @@ export function Header({ v }: { v: HeaderVals }) {
             </div>
           )}
         </div>
-        <div style={{ width: 1, height: 26, background: '#E2E8F0' }} />
+        <div className="hide-below-md" style={{ width: 1, height: 26, background: '#E2E8F0' }} />
         <div style={{ position: 'relative' }}>
           <button
             onClick={v.toggleRoleMenu}
@@ -229,7 +270,7 @@ export function Header({ v }: { v: HeaderVals }) {
               padding: 2,
             }}
           >
-            <div style={{ textAlign: 'right', lineHeight: '1.25' }}>
+            <div className="hide-below-md" style={{ textAlign: 'right', lineHeight: '1.25' }}>
               <div style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>{v.currUserName}</div>
               <div style={{ fontSize: 11, color: '#94A3B8' }}>{v.currUserSub}</div>
             </div>
@@ -238,6 +279,7 @@ export function Header({ v }: { v: HeaderVals }) {
           </button>
           {v.roleMenuOpen && (
             <div
+              className="app-popover"
               style={{
                 position: 'absolute',
                 right: 0,

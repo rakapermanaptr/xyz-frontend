@@ -47,6 +47,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -95,7 +96,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
           </button>
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-md, 2fr 1fr)', gap: 16, alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div
             style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}
@@ -114,7 +115,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
               style={{
                 padding: '20px 24px',
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr',
+                gridTemplateColumns: 'var(--stack-sm, 1fr 1fr)',
                 gap: '16px 20px',
               }}
             >
@@ -285,7 +286,7 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
               style={{
                 padding: '20px 24px',
                 display: 'grid',
-                gridTemplateColumns: '1fr 1fr 1fr',
+                gridTemplateColumns: 'var(--stack-sm, 1fr 1fr 1fr)',
                 gap: '16px 20px',
               }}
             >

@@ -59,6 +59,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -75,7 +76,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
           </h1>
           <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>{v.subtitle}</p>
         </div>
-        <div style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
           <select
             aria-label="Periode"
             value={v.period}
@@ -121,7 +122,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(4,1fr)',
+          gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))',
           gap: 16,
           marginBottom: 20,
         }}
@@ -284,7 +285,7 @@ export function Dashboard({ v }: { v: DashboardVals }) {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: '1.55fr 1fr',
+          gridTemplateColumns: 'var(--stack-md, 1.55fr 1fr)',
           gap: 16,
           marginBottom: 20,
         }}

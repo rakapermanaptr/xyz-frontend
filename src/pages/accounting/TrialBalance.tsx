@@ -46,6 +46,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}

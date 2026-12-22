@@ -78,6 +78,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -126,7 +127,7 @@ export function StockOpnameDetail({ v }: { v: StockOpnameDetailVals }) {
         </div>
       )}
       {opnD.panel}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 16 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))', gap: 16, marginBottom: 16 }}>
         <div
           style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, padding: '16px 20px' }}
         >

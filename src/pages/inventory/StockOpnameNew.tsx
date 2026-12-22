@@ -57,6 +57,7 @@ export function StockOpnameNew({ v }: { v: StockOpnameNewVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -113,7 +114,7 @@ export function StockOpnameNew({ v }: { v: StockOpnameNewVals }) {
           marginBottom: 16,
         }}
       >
-        <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-md, 1fr 2fr)', gap: 16 }}>
           <div>
             <label
               style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}

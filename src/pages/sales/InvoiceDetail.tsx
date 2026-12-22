@@ -78,6 +78,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -171,7 +172,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
           padding: '20px 24px',
           marginBottom: 16,
           display: 'grid',
-          gridTemplateColumns: 'repeat(4,1fr)',
+          gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))',
           gap: '20px 24px',
         }}
       >
@@ -190,7 +191,7 @@ export function InvoiceDetail({ v }: { v: InvoiceDetailVals }) {
           </div>
         ))}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.55fr 1fr', gap: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-md, 1.55fr 1fr)', gap: 16, alignItems: 'start' }}>
         <div
           style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}
         >

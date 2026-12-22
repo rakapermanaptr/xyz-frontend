@@ -35,6 +35,7 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -70,7 +71,7 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
           </button>
         )}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))', gap: 16, marginBottom: 20 }}>
         {v.scrapStats.map((s, i) => (
           <div
             key={i}
@@ -107,6 +108,8 @@ export function ScrapList({ v }: { v: ScrapListVals }) {
             border: '1px solid #E2E8F0',
             borderRadius: 8,
             padding: 4,
+            maxWidth: '100%',
+            overflowX: 'auto',
             flexWrap: 'wrap',
           }}
         >

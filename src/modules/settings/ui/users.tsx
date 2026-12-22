@@ -200,6 +200,7 @@ function UserFormView({ user, onBack, onReload }: { user: User | null; onBack: (
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -234,7 +235,7 @@ function UserFormView({ user, onBack, onReload }: { user: User | null; onBack: (
         style={{
           ...CARD,
           display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
+          gridTemplateColumns: 'var(--stack-sm, 1fr 1fr)',
           gap: '16px 20px',
           maxWidth: 820,
         }}

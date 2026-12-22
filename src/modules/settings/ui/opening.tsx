@@ -89,6 +89,8 @@ export function OpeningBalancePage() {
             border: '1px solid #E2E8F0',
             borderRadius: 8,
             padding: 4,
+            maxWidth: '100%',
+            overflowX: 'auto',
           }}
         >
           <button style={tab(kind === 'stock')} onClick={() => setKind('stock')}>
@@ -409,7 +411,7 @@ function GlOpening() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: '200px 200px 1fr',
+            gridTemplateColumns: 'var(--stack-sm, 200px 200px 1fr)',
             gap: 16,
             marginBottom: 16,
           }}

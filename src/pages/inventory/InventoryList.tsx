@@ -39,6 +39,7 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}

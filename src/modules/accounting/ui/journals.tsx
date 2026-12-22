@@ -158,7 +158,7 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
   return (
     <>
       <div style={CARD}>
-        <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr 2fr', gap: 16, alignItems: 'start' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, 180px 1fr 2fr)', gap: 16, alignItems: 'start' }}>
           <div>
             <label style={LABEL}>
               Tanggal <span style={{ color: '#DC2626' }}>*</span>
@@ -438,7 +438,7 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
           <div style={{ fontSize: 13, color: '#92400E', marginBottom: 16 }}>
             Semua baris dibalik (debit ↔ kredit) dan langsung diposting. Tanggal harus berada di periode yang masih terbuka.
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: '180px 1fr auto', gap: 16, alignItems: 'end' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, 180px 1fr auto)', gap: 16, alignItems: 'end' }}>
             <div>
               <label style={LABEL}>Tanggal</label>
               <input type="date" value={reverse.date} onChange={(e) => setReverse({ ...reverse, date: e.target.value })} style={invalid(INPUT, !!reverseCmd.errors.date)} />

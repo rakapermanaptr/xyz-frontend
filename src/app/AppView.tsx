@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Sidebar } from '../components/layout/Sidebar';
 import { Header } from '../components/layout/Header';
 import { ApprovalModal } from '../components/overlays/ApprovalModal';
@@ -72,12 +73,18 @@ import type { ViewProps } from './types';
 export function AppView({ v: base }: ViewProps) {
   // Badge, notifications and the dashboard's top-3 come from the API inbox.
   const v = { ...base, ...useApprovalShell(base) };
+  // Below lg the sidebar is an off-canvas drawer (src/responsive.css).
+  const [navOpen, setNavOpen] = useState(false);
+  useEffect(() => {
+    if (!navOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setNavOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [navOpen]);
   return (
     <div
+      className="app-shell"
       style={{
-        display: 'flex',
-        height: '100vh',
-        overflow: 'hidden',
         fontFamily: "Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
         background: '#F1F5F9',
         color: '#1E293B',
@@ -85,13 +92,14 @@ export function AppView({ v: base }: ViewProps) {
       }}
     >
       {/* SIDEBAR */}
-      <Sidebar v={v} />
+      <Sidebar v={v} open={navOpen} onClose={() => setNavOpen(false)} />
+      {navOpen && <div className="app-backdrop" onClick={() => setNavOpen(false)} aria-hidden="true" />}
       {/* MAIN COLUMN */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0, height: '100vh' }}>
+      <div className="app-column">
         {/* TOPBAR */}
-        <Header v={v} />
+        <Header v={v} navOpen={navOpen} onToggleNav={() => setNavOpen((o) => !o)} />
         {/* CONTENT */}
-        <main style={{ flex: 1, overflowY: 'auto', padding: '28px 32px 60px' }}>
+        <main className="app-main">
           {/* DASHBOARD */}
           {v.isForbidden && <StatePage kind="forbidden" onBack={v.gotoDashboard} />}
           {v.isDashboard && <DashboardPage v={v} />}

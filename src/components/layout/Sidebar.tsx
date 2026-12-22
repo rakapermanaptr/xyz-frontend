@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../../lib/css';
+import { Icon } from '../../shared/ui/Icon';
 
 export interface SidebarVals {
   navGroups: {
@@ -15,14 +16,12 @@ export interface SidebarVals {
   }[];
 }
 
-export function Sidebar({ v }: { v: SidebarVals }) {
+export function Sidebar({ v, open, onClose }: { v: SidebarVals; open: boolean; onClose: () => void }) {
   return (
     <aside
+      id="app-sidebar"
+      className={'app-sidebar' + (open ? ' is-open' : '')}
       style={{
-        width: 240,
-        flexShrink: 0,
-        height: '100vh',
-        overflowY: 'auto',
         background: '#0F1C2E',
         display: 'flex',
         flexDirection: 'column',
@@ -61,6 +60,25 @@ export function Sidebar({ v }: { v: SidebarVals }) {
           <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>PT. XYZ</div>
           <div style={{ color: '#94A3B8', fontSize: 11 }}>Trading System</div>
         </div>
+        <button
+          className="app-sidebar-close"
+          onClick={onClose}
+          aria-label="Tutup menu"
+          style={{
+            marginLeft: 'auto',
+            width: 36,
+            height: 36,
+            alignItems: 'center',
+            justifyContent: 'center',
+            border: 'none',
+            borderRadius: 8,
+            background: 'rgba(255,255,255,.06)',
+            color: '#CBD5E1',
+            cursor: 'pointer',
+          }}
+        >
+          <Icon name="x" size={18} />
+        </button>
       </div>
       <nav style={{ padding: '4px 12px 24px', display: 'flex', flexDirection: 'column', gap: 2 }}>
         {v.navGroups.map((group, i) => (
@@ -78,7 +96,14 @@ export function Sidebar({ v }: { v: SidebarVals }) {
               </div>
             ) : null}
             {group.items.map((item, j) => (
-              <button key={j} onClick={item.onClick} style={css(item.style)}>
+              <button
+                key={j}
+                onClick={() => {
+                  item.onClick();
+                  onClose();
+                }}
+                style={css(item.style)}
+              >
                 <span>{item.label}</span>
                 {item.hasBadge && <span style={css(item.badgeStyle)}>{item.badge}</span>}
               </button>

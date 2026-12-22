@@ -1,0 +1,143 @@
+/*
+ * Responsive layout layer. Views keep colours/typography inline; layout properties that must change
+ * per viewport live here as classes (inline styles beat classes, so don't repeat these props inline).
+ * Breakpoints: sm 640 · md 768 · lg 1024 · xl 1280 (src/shared/ui/breakpoints.ts).
+ */
+
+/* ---------- App shell ---------- */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+.app-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+  height: 100dvh;
+}
+.app-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 28px 32px 60px;
+  container: main / inline-size;
+}
+.app-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+}
+.app-header {
+  padding: 0 24px 0 28px;
+  gap: 12px;
+}
+.app-nav-toggle,
+.app-sidebar-close,
+.app-backdrop {
+  display: none;
+}
+
+/* Tablet & mobile: sidebar becomes an off-canvas drawer. */
+@media (max-width: 1023.98px) {
+  .app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 80;
+    width: min(280px, 86vw);
+    transform: translateX(-100%);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: none;
+  }
+  .app-sidebar.is-open {
+    transform: none;
+    box-shadow: 0 0 48px rgba(15, 28, 46, 0.35);
+  }
+  .app-sidebar-close {
+    display: flex;
+  }
+  .app-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    background: rgba(15, 28, 46, 0.45);
+    animation: xyzfade 0.16s ease-out;
+  }
+  .app-nav-toggle {
+    display: flex;
+  }
+  .app-main {
+    padding: 24px 24px 48px;
+  }
+  .app-header {
+    padding: 0 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-main {
+    padding: 16px 16px 40px;
+  }
+  .app-header {
+    padding: 0 12px;
+  }
+  .hide-below-md {
+    display: none !important;
+  }
+  /* Header popovers span the viewport instead of hanging off their trigger. */
+  .app-popover {
+    position: fixed !important;
+    top: 64px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .hide-below-sm {
+    display: none !important;
+  }
+}
+
+/* ---------- Content grids (container queries on <main>) ----------
+ * Views write `gridTemplateColumns: 'var(--stack-md, 2fr 1fr)'`: the fallback is the desktop layout;
+ * once <main> is narrow enough the variable is set and the grid collapses.
+ *   --cols-4   4-up rows (KPI cards, 4-field form rows): 2 columns < 900px, 1 column < 480px
+ *   --stack-md split layouts (content + side panel): 1 column < 860px
+ *   --stack-sm 2–3 column form rows / filter bars: 1 column < 560px
+ * Variables are set on the page root (main's child) and inherit into nested grids.
+ */
+@container main (max-width: 899.98px) {
+  .app-main > * {
+    --cols-4: repeat(2, minmax(0, 1fr));
+  }
+}
+@container main (max-width: 859.98px) {
+  .app-main > * {
+    --stack-md: minmax(0, 1fr);
+  }
+}
+@container main (max-width: 559.98px) {
+  .app-main > * {
+    --stack-sm: minmax(0, 1fr);
+  }
+}
+@container main (max-width: 479.98px) {
+  .app-main > * {
+    --cols-4: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-sidebar {
+    transition: none;
+  }
+}

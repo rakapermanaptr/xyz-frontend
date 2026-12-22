@@ -10,6 +10,13 @@ const PATHS = {
   ),
   square: <rect width="12" height="12" x="6" y="6" rx="2" />,
   chevronDown: <path d="m6 9 6 6 6-6" />,
+  menu: (
+    <>
+      <path d="M4 6h16" />
+      <path d="M4 12h16" />
+      <path d="M4 18h16" />
+    </>
+  ),
   check: <path d="M20 6 9 17l-5-5" />,
   x: (
     <>

@@ -89,6 +89,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
           display: 'flex',
           alignItems: 'flex-end',
           justifyContent: 'space-between',
+          flexWrap: 'wrap',
           gap: 16,
           marginBottom: 20,
         }}
@@ -263,7 +264,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
           ))}
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.55fr 1fr', gap: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-md, 1.55fr 1fr)', gap: 16, alignItems: 'start' }}>
         {/* left: info + items */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div
@@ -273,7 +274,7 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
               borderRadius: 12,
               padding: '20px 24px',
               display: 'grid',
-              gridTemplateColumns: '1fr 1fr 1fr',
+              gridTemplateColumns: 'var(--stack-sm, 1fr 1fr 1fr)',
               gap: '20px 24px',
             }}
           >

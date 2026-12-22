@@ -76,7 +76,7 @@ export function StockCard({ v }: { v: StockCardVals }) {
           </p>
         </div>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))', gap: 16, marginBottom: 20 }}>
         {v.miStats.map((s, i) => (
           <div
             key={i}

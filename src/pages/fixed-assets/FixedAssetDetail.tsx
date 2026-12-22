@@ -119,7 +119,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
           </button>
         )}
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: 16, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-md, 1fr 2fr)', gap: 16, alignItems: 'start' }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div
             style={{
@@ -173,7 +173,7 @@ export function FixedAssetDetail({ v }: { v: FixedAssetDetailVals }) {
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gap: 16 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, repeat(2,1fr))', gap: 16 }}>
             {v.adStats.map((s, i) => (
               <div
                 key={i}
