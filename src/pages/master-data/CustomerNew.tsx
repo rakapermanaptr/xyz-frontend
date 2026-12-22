@@ -68,7 +68,7 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
             </span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.gotoCustList}
             style={{

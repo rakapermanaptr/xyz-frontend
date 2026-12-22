@@ -182,7 +182,7 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
       </div>
       <div style={{ ...CARD, padding: 0, overflow: 'hidden' }}>
         <div style={{ padding: '16px 20px', fontSize: 14, fontWeight: 600, borderBottom: '1px solid #F1F5F9' }}>Baris Jurnal</div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr>
               <th style={{ ...TH, width: '38%' }}>Akun</th>
@@ -195,7 +195,7 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
           <tbody>
             {form.lines.map((l, i) => (
               <tr key={i} style={{ borderTop: '1px solid #F1F5F9', verticalAlign: 'top' }}>
-                <td style={{ padding: '8px 12px' }}>
+                <td data-label="Akun" style={{ padding: '8px 12px' }}>
                   <select value={l.accountCode} onChange={(e) => setLine(i, { accountCode: e.target.value })} style={invalid(CELL_INPUT, !!err(i, 'accountCode'))}>
                     <option value="">{accounts.isLoading ? 'Memuat akun…' : 'Pilih akun COA…'}</option>
                     {l.accountCode && !known.has(l.accountCode) && <option value={l.accountCode}>{l.accountCode}</option>}
@@ -207,18 +207,18 @@ function JournalFields({ form, set, errors }: { form: JournalForm; set: (f: Jour
                   </select>
                   <FieldError msg={err(i, 'accountCode')} />
                 </td>
-                <td style={{ padding: '8px 12px' }}>
+                <td data-label="Debit" style={{ padding: '8px 12px' }}>
                   <input value={l.debit} inputMode="decimal" placeholder="0" onChange={(e) => setLine(i, { debit: e.target.value })} style={invalid(NUM_INPUT, !!err(i, 'debit'))} />
                   <FieldError msg={err(i, 'debit')} />
                 </td>
-                <td style={{ padding: '8px 12px' }}>
+                <td data-label="Kredit" style={{ padding: '8px 12px' }}>
                   <input value={l.credit} inputMode="decimal" placeholder="0" onChange={(e) => setLine(i, { credit: e.target.value })} style={invalid(NUM_INPUT, !!err(i, 'credit'))} />
                   <FieldError msg={err(i, 'credit')} />
                 </td>
-                <td style={{ padding: '8px 12px' }}>
+                <td data-label="Memo" style={{ padding: '8px 12px' }}>
                   <input value={l.memo} onChange={(e) => setLine(i, { memo: e.target.value })} style={invalid(CELL_INPUT, !!err(i, 'memo'))} />
                 </td>
-                <td style={{ padding: '8px 12px', textAlign: 'center' }}>
+                <td data-label="" style={{ padding: '8px 12px', textAlign: 'center' }}>
                   <button title="Hapus baris" onClick={() => removeLine(i)} style={{ background: 'none', border: 'none', color: '#94A3B8', fontSize: 16, cursor: 'pointer', padding: 6 }}>
                     ×
                   </button>
@@ -288,14 +288,16 @@ export function JournalNewPage() {
   return (
     <div>
       <BackLink onClick={() => logic.navigate('jurnal')} />
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Buat Jurnal Entry</h1>
           <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>Jurnal manual · nomor dibuat otomatis · diposting setelah disetujui SPV dan Manager</p>
         </div>
-        <button disabled={save.busy} onClick={() => void save.run()} style={{ ...BTN_PRIMARY, opacity: save.busy ? 0.6 : 1 }}>
-          Simpan Draft
-        </button>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
+          <button disabled={save.busy} onClick={() => void save.run()} style={{ ...BTN_PRIMARY, opacity: save.busy ? 0.6 : 1 }}>
+            Simpan Draft
+          </button>
+        </div>
       </div>
       <ErrorBanner error={save.banner} onClose={save.clearBanner} />
       <JournalFields form={form} set={setForm} errors={save.errors} />
@@ -380,7 +382,7 @@ function JournalDetail({ j, approval, onBack, onReload }: { j: Journal; approval
     <div>
       <BackLink onClick={onBack} />
       <ErrorBanner error={banner} onClose={clearBanner} />
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600, fontFamily: MONO }}>{j.code}</h1>

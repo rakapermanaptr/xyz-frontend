@@ -61,22 +61,24 @@ export function DeliveryOrderNew({ v }: { v: DeliveryOrderNewVals }) {
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>nomor otomatis</span>
           </p>
         </div>
-        <button
-          onClick={v.doSubmit}
-          style={{
-            background: '#3B5BF6',
-            color: '#fff',
-            border: 'none',
-            borderRadius: 8,
-            padding: '10px 20px',
-            fontFamily: 'inherit',
-            fontSize: 13,
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          Terbitkan DO
-        </button>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
+          <button
+            onClick={v.doSubmit}
+            style={{
+              background: '#3B5BF6',
+              color: '#fff',
+              border: 'none',
+              borderRadius: 8,
+              padding: '10px 20px',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Terbitkan DO
+          </button>
+        </div>
       </div>
       <div
         style={{
@@ -247,7 +249,7 @@ export function DeliveryOrderNew({ v }: { v: DeliveryOrderNewVals }) {
             Qty kirim boleh ≤ qty SO (pengiriman sebagian)
           </span>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -303,7 +305,7 @@ export function DeliveryOrderNew({ v }: { v: DeliveryOrderNewVals }) {
             {v.doNewLines.map((r, i) => (
               <Fragment key={i}>
                 <tr style={css(r.rowStyle)}>
-                  <td style={{ padding: '12px 20px' }}>
+                  <td data-label="Item" style={{ padding: '12px 20px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                     <div
                       style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}
@@ -311,8 +313,8 @@ export function DeliveryOrderNew({ v }: { v: DeliveryOrderNewVals }) {
                       {r.code}
                     </div>
                   </td>
-                  <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.uom}</td>
-                  <td
+                  <td data-label="UOM" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.uom}</td>
+                  <td data-label="Qty SO"
                     style={{
                       padding: '12px 12px',
                       textAlign: 'right',
@@ -323,7 +325,7 @@ export function DeliveryOrderNew({ v }: { v: DeliveryOrderNewVals }) {
                   >
                     {r.qtySo}
                   </td>
-                  <td style={{ padding: '8px 20px' }}>
+                  <td data-label="Qty Kirim" style={{ padding: '8px 20px' }}>
                     <input type="number" value={r.ship} onChange={r.onShip} style={css(r.shipStyle)} />
                   </td>
                 </tr>

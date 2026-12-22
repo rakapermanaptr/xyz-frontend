@@ -47,7 +47,7 @@ export function CoaNew({ v }: { v: CoaNewVals }) {
             Buat akun buku besar baru · chart of account
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.gotoCoaList}
             style={{

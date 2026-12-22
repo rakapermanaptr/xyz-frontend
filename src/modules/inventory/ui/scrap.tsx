@@ -225,14 +225,16 @@ export function ScrapNewPage() {
   return (
     <div>
       <Back onClick={back} label="Kembali ke daftar" />
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
           <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Ajukan Scrap</h1>
           <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>Stok baru dikurangi setelah disetujui SPV · nomor dibuat otomatis</p>
         </div>
-        <button disabled={save.busy} onClick={() => void save.run()} style={{ ...BTN_PRIMARY, opacity: save.busy ? 0.6 : 1 }}>
-          Simpan Draft
-        </button>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
+          <button disabled={save.busy} onClick={() => void save.run()} style={{ ...BTN_PRIMARY, opacity: save.busy ? 0.6 : 1 }}>
+            Simpan Draft
+          </button>
+        </div>
       </div>
       <ErrorBanner error={save.banner} onClose={save.clearBanner} />
       <div style={CARD}>
@@ -302,7 +304,7 @@ function ScrapDetail({ s, approval, onBack, onReload }: { s: Scrap; approval: Re
     <div>
       <Back onClick={onBack} label="Kembali ke daftar" />
       <ErrorBanner error={save.banner ?? approval.banner} onClose={save.banner ? save.clearBanner : approval.clearBanner} />
-      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20 }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: 16, marginBottom: 20, flexWrap: 'wrap' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600, fontFamily: MONO }}>{s.code}</h1>

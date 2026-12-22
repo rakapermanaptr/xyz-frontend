@@ -221,7 +221,7 @@ function StockOpening() {
             <div style={{ fontFamily: MONO, fontSize: 18, fontWeight: 600 }}>{formatRupiah(stockTotal(view).toString())}</div>
           </div>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th style={TH}>Item</th>
@@ -235,7 +235,7 @@ function StockOpening() {
           <tbody>
             {lines.map((l, i) => (
               <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                <td style={{ padding: 6 }}>
+                <td data-label="Item" style={{ padding: 6 }}>
                   <select value={l.itemCode} onChange={(e) => pickItem(i, e.target.value)} style={invalid(CELL, !!err[`lines[${i}].itemCode`])}>
                     <option value="">Pilih item…</option>
                     {(items.data ?? []).map((it) => (
@@ -246,7 +246,7 @@ function StockOpening() {
                   </select>
                   <FieldError msg={err[`lines[${i}].itemCode`]} />
                 </td>
-                <td style={{ padding: 6 }}>
+                <td data-label="Gudang" style={{ padding: 6 }}>
                   <select value={l.warehouse} onChange={(e) => setLine(i, { warehouse: e.target.value })} style={invalid(CELL, !!err[`lines[${i}].warehouse`])}>
                     {(warehouses.data ?? []).map((w) => (
                       <option key={w.code} value={w.code}>
@@ -256,11 +256,11 @@ function StockOpening() {
                   </select>
                   <FieldError msg={err[`lines[${i}].warehouse`]} />
                 </td>
-                <td style={{ padding: 6 }}>
+                <td data-label="Qty" style={{ padding: 6 }}>
                   <input inputMode="decimal" value={l.qty} onChange={(e) => setLine(i, { qty: e.target.value })} style={invalid(NUM_CELL, !!err[`lines[${i}].qty`])} />
                   <FieldError msg={err[`lines[${i}].qty`]} />
                 </td>
-                <td style={{ padding: 6 }}>
+                <td data-label="HPP / Unit" style={{ padding: 6 }}>
                   <input
                     inputMode="decimal"
                     value={l.unitCost}
@@ -269,7 +269,7 @@ function StockOpening() {
                   />
                   <FieldError msg={err[`lines[${i}].unitCost`]} />
                 </td>
-                <td
+                <td data-label="Nilai"
                   style={{
                     padding: '6px 8px',
                     textAlign: 'right',
@@ -279,7 +279,7 @@ function StockOpening() {
                 >
                   {formatRupiah(stockLineValue(l).toString())}
                 </td>
-                <td style={{ padding: 6, textAlign: 'center' }}>
+                <td data-label="" style={{ padding: 6, textAlign: 'center' }}>
                   {lines.length > 1 && (
                     <button
                       aria-label="Hapus baris"
@@ -438,7 +438,7 @@ function GlOpening() {
             <input value={form.description} placeholder="Saldo awal buku besar …" onChange={(e) => setForm({ ...form, description: e.target.value })} style={INPUT} />
           </label>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th style={TH}>Akun</th>
@@ -451,7 +451,7 @@ function GlOpening() {
           <tbody>
             {form.lines.map((l, i) => (
               <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                <td style={{ padding: 6 }}>
+                <td data-label="Akun" style={{ padding: 6 }}>
                   <select value={l.accountCode} onChange={(e) => setLine(i, { accountCode: e.target.value })} style={invalid(CELL, !!err[`lines[${i}].accountCode`])}>
                     <option value="">Pilih akun…</option>
                     {active.map((a) => (
@@ -462,18 +462,18 @@ function GlOpening() {
                   </select>
                   <FieldError msg={err[`lines[${i}].accountCode`]} />
                 </td>
-                <td style={{ padding: 6 }}>
+                <td data-label="Debit" style={{ padding: 6 }}>
                   <input inputMode="decimal" value={l.debit} onChange={(e) => setLine(i, { debit: e.target.value })} style={invalid(NUM_CELL, !!err[`lines[${i}].debit`])} />
                   <FieldError msg={err[`lines[${i}].debit`]} />
                 </td>
-                <td style={{ padding: 6 }}>
+                <td data-label="Kredit" style={{ padding: 6 }}>
                   <input inputMode="decimal" value={l.credit} onChange={(e) => setLine(i, { credit: e.target.value })} style={invalid(NUM_CELL, !!err[`lines[${i}].credit`])} />
                   <FieldError msg={err[`lines[${i}].credit`]} />
                 </td>
-                <td style={{ padding: 6 }}>
+                <td data-label="Memo" style={{ padding: 6 }}>
                   <input value={l.memo} onChange={(e) => setLine(i, { memo: e.target.value })} style={CELL} />
                 </td>
-                <td style={{ padding: 6, textAlign: 'center' }}>
+                <td data-label="" style={{ padding: 6, textAlign: 'center' }}>
                   {form.lines.length > 2 && (
                     <button
                       aria-label="Hapus baris"

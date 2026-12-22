@@ -57,7 +57,7 @@ export function InvoiceNew({ v }: { v: InvoiceNewVals }) {
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>nomor otomatis</span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.invDraft}
             style={{
@@ -253,7 +253,7 @@ export function InvoiceNew({ v }: { v: InvoiceNewVals }) {
           <span style={{ fontSize: 14, fontWeight: 600 }}>Item Ditagih</span>
           <span style={{ fontSize: 12, color: '#94A3B8' }}>Diambil dari qty terkirim pada DO sumber</span>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -316,13 +316,13 @@ export function InvoiceNew({ v }: { v: InvoiceNewVals }) {
           <tbody>
             {v.invNewLines.map((r, i) => (
               <tr key={i} style={css(r.rowStyle)}>
-                <td style={{ padding: '12px 20px' }}>
+                <td data-label="Item" style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                   <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {r.code}
                   </div>
                 </td>
-                <td
+                <td data-label="Qty"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -332,7 +332,7 @@ export function InvoiceNew({ v }: { v: InvoiceNewVals }) {
                 >
                   {r.qty}
                 </td>
-                <td
+                <td data-label="Harga"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -343,7 +343,7 @@ export function InvoiceNew({ v }: { v: InvoiceNewVals }) {
                 >
                   {r.price}
                 </td>
-                <td
+                <td data-label="Disc"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -354,7 +354,7 @@ export function InvoiceNew({ v }: { v: InvoiceNewVals }) {
                 >
                   {r.disc}
                 </td>
-                <td
+                <td data-label="Subtotal"
                   style={{
                     padding: '12px 20px',
                     textAlign: 'right',

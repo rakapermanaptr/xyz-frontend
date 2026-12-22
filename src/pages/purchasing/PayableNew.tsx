@@ -80,7 +80,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>nomor otomatis</span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.apDraft}
             style={{
@@ -250,7 +250,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
             {v.apPickAllLabel}
           </button>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th style={{ width: 48, padding: '10px 0 10px 20px' }} />
@@ -314,7 +314,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
           <tbody>
             {v.apGrnChecks.map((g, i) => (
               <tr key={i} style={css(g.rowStyle)}>
-                <td style={{ padding: '12px 0 12px 20px' }}>
+                <td data-label="" style={{ padding: '12px 0 12px 20px' }}>
                   <input
                     type="checkbox"
                     checked={g.checked}
@@ -322,7 +322,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
                     style={{ width: 15, height: 15, accentColor: '#3B5BF6', cursor: 'pointer', margin: 0 }}
                   />
                 </td>
-                <td
+                <td data-label="No GRN"
                   style={{
                     padding: '12px 12px',
                     fontFamily: "'JetBrains Mono',monospace",
@@ -333,8 +333,8 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
                 >
                   {g.code}
                 </td>
-                <td style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{g.date}</td>
-                <td
+                <td data-label="Tanggal" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{g.date}</td>
+                <td data-label="Ref. PO"
                   style={{
                     padding: '12px 12px',
                     fontFamily: "'JetBrains Mono',monospace",
@@ -344,7 +344,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
                 >
                   {g.po}
                 </td>
-                <td
+                <td data-label="Qty Diterima"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -354,7 +354,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
                 >
                   {g.qty}
                 </td>
-                <td
+                <td data-label="Nilai"
                   style={{
                     padding: '12px 20px',
                     textAlign: 'right',
@@ -386,7 +386,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
         >
           Item Ditagih ({v.apPickCount})
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -441,13 +441,13 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
           <tbody>
             {v.apNewLines.map((l, i) => (
               <tr key={i} style={css(l.rowStyle)}>
-                <td style={{ padding: '12px 20px' }}>
+                <td data-label="Item" style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{l.name}</div>
                   <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {l.code} · {l.src}
                   </div>
                 </td>
-                <td
+                <td data-label="Qty"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -458,7 +458,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
                 >
                   {l.qty}
                 </td>
-                <td
+                <td data-label="Harga Beli"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -469,7 +469,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
                 >
                   {l.cost}
                 </td>
-                <td
+                <td data-label="Subtotal"
                   style={{
                     padding: '12px 20px',
                     textAlign: 'right',

@@ -61,7 +61,7 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>{v.supNewCode}</span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.gotoSupList}
             style={{

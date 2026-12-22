@@ -85,7 +85,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>{v.grnNewCode}</span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.gotoGrnList}
             style={{
@@ -298,7 +298,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
             Qty diterima terisi otomatis dari PO · sesuaikan bila ada selisih
           </span>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -365,13 +365,13 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           <tbody>
             {v.grnNewRows.map((r, i) => (
               <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                <td style={{ padding: '12px 20px' }}>
+                <td data-label="Item" style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                   <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {r.code}
                   </div>
                 </td>
-                <td
+                <td data-label="Qty PO"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -382,13 +382,13 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
                 >
                   {r.qtyPo}
                 </td>
-                <td style={{ padding: '8px 12px', textAlign: 'right' }}>
+                <td data-label="Qty Diterima" style={{ padding: '8px 12px', textAlign: 'right' }}>
                   <input type="number" value={r.rec} onChange={r.onRec} style={css(r.recStyle)} />
                 </td>
-                <td style={{ padding: '12px 12px', textAlign: 'right' }}>
+                <td data-label="Selisih" style={{ padding: '12px 12px', textAlign: 'right' }}>
                   <span style={css(r.selStyle)}>{r.selisih}</span>
                 </td>
-                <td style={{ padding: '12px 20px', textAlign: 'center' }}>
+                <td data-label="Status" style={{ padding: '12px 20px', textAlign: 'center' }}>
                   <span style={css(r.statusStyle)}>{r.statusText}</span>
                 </td>
               </tr>
@@ -396,10 +396,10 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
           </tbody>
           <tfoot>
             <tr style={{ background: '#F8FAFC', borderTop: '2px solid #E2E8F0' }}>
-              <td style={{ padding: '12px 20px', fontSize: 13, fontWeight: 600, color: '#475569' }}>
+              <td data-label="Item" style={{ padding: '12px 20px', fontSize: 13, fontWeight: 600, color: '#475569' }}>
                 TOTAL
               </td>
-              <td
+              <td data-label="Qty PO"
                 style={{
                   padding: '12px 12px',
                   textAlign: 'right',
@@ -410,7 +410,7 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               >
                 {v.grnNewTotPo}
               </td>
-              <td
+              <td data-label="Qty Diterima"
                 style={{
                   padding: '12px 12px',
                   textAlign: 'right',
@@ -421,8 +421,8 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
               >
                 {v.grnNewTotRec}
               </td>
-              <td />
-              <td />
+              <td data-label="Selisih" />
+              <td data-label="Status" />
             </tr>
           </tfoot>
         </table>

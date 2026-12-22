@@ -74,7 +74,7 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>nomor otomatis</span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.poDraft}
             style={{
@@ -233,7 +233,7 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
             Field bertanda <span style={{ color: '#DC2626' }}>*</span> wajib · qty tidak boleh 0
           </span>
         </div>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -290,7 +290,7 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
           <tbody>
             {v.poRows.map((r, i) => (
               <tr key={i} style={css(r.rowStyle)}>
-                <td style={{ padding: '8px 20px' }}>
+                <td data-label="Item" style={{ padding: '8px 20px' }}>
                   <select
                     value={r.itemCode}
                     onChange={r.onItem}
@@ -315,13 +315,13 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
                     ))}
                   </select>
                 </td>
-                <td style={{ padding: '8px 12px' }}>
+                <td data-label="Qty" style={{ padding: '8px 12px' }}>
                   <input type="number" value={r.qty} onChange={r.onQty} style={css(r.qtyStyle)} />
                 </td>
-                <td style={{ padding: '8px 12px' }}>
+                <td data-label="Harga Satuan" style={{ padding: '8px 12px' }}>
                   <input type="number" value={r.price} onChange={r.onPrice} style={css(r.priceStyle)} />
                 </td>
-                <td
+                <td data-label="Subtotal"
                   style={{
                     padding: '8px 12px',
                     textAlign: 'right',
@@ -332,7 +332,7 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
                 >
                   {r.subtotal}
                 </td>
-                <td style={{ padding: '8px 12px', textAlign: 'center' }}>
+                <td data-label="" style={{ padding: '8px 12px', textAlign: 'center' }}>
                   <button
                     onClick={r.onRemove}
                     style={{

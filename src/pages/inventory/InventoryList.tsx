@@ -71,13 +71,14 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
           Tambah Item
         </button>
       </div>
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16 }}>
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
         <input
           value={v.invQuery}
           onChange={v.onInvQuery}
           placeholder="Cari kode atau nama item..."
           style={{
             flex: 1,
+            minWidth: 200,
             maxWidth: 340,
             fontFamily: 'inherit',
             fontSize: 13,

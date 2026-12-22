@@ -221,7 +221,7 @@ function UserFormView({ user, onBack, onReload }: { user: User | null; onBack: (
               : 'Akun baru langsung bisa login dengan kata sandi awal'}
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 8 }}>
           <button onClick={onBack} style={BTN_SECONDARY}>
             Batal
           </button>

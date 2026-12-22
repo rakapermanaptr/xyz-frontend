@@ -68,7 +68,7 @@ export function StockOpnameNew({ v }: { v: StockOpnameNewVals }) {
             Hitung fisik stok gudang · nomor dibuat otomatis saat disimpan
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.opnDraft}
             disabled={v.opnBusy}
@@ -185,7 +185,7 @@ export function StockOpnameNew({ v }: { v: StockOpnameNewVals }) {
           </span>
         </div>
         <div style={{ overflowX: 'auto' }}>
-          <table style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
+          <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse', minWidth: 760 }}>
             <thead>
               <tr style={{ background: '#F8FAFC' }}>
                 <th
@@ -249,13 +249,13 @@ export function StockOpnameNew({ v }: { v: StockOpnameNewVals }) {
             <tbody>
               {v.opnNewRows.map((r, i) => (
                 <tr key={i} style={css(r.rowStyle)}>
-                  <td style={{ padding: '8px 20px' }}>
+                  <td data-label="Item" style={{ padding: '8px 20px' }}>
                     <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                     <div style={{ fontSize: 11, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                       {r.code} · {r.uom}
                     </div>
                   </td>
-                  <td
+                  <td data-label="Stok Sistem"
                     style={{
                       padding: '8px 12px',
                       textAlign: 'right',
@@ -266,7 +266,7 @@ export function StockOpnameNew({ v }: { v: StockOpnameNewVals }) {
                   >
                     {r.sysQty}
                   </td>
-                  <td style={{ padding: '8px 12px', textAlign: 'right' }}>
+                  <td data-label="Hitung Fisik" style={{ padding: '8px 12px', textAlign: 'right' }}>
                     <input
                       type="number"
                       value={r.count}
@@ -275,10 +275,10 @@ export function StockOpnameNew({ v }: { v: StockOpnameNewVals }) {
                       style={css(r.countStyle)}
                     />
                   </td>
-                  <td style={{ padding: '8px 12px' }}>
+                  <td data-label="Selisih" style={{ padding: '8px 12px' }}>
                     <div style={css(r.selStyle)}>{r.selFmt}</div>
                   </td>
-                  <td
+                  <td data-label="Nilai Selisih"
                     style={{
                       padding: '8px 20px',
                       textAlign: 'right',

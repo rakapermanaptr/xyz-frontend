@@ -81,7 +81,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>nomor otomatis</span>
           </p>
         </div>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
           <button
             onClick={v.soDraft}
             style={{
@@ -220,7 +220,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
         </div>
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="line-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -290,7 +290,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
             {v.soRows.map((r, i) => (
               <Fragment key={i}>
                 <tr style={css(r.rowStyle)}>
-                  <td style={{ padding: '8px 20px' }}>
+                  <td data-label="Item" style={{ padding: '8px 20px' }}>
                     <select
                       value={r.itemCode}
                       onChange={r.onItem}
@@ -316,16 +316,16 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                     </select>
                     <div style={{ ...css(r.stockStyle), marginTop: 4 }}>{r.stockText}</div>
                   </td>
-                  <td style={{ padding: '8px 12px', verticalAlign: 'top' }}>
+                  <td data-label="Qty" style={{ padding: '8px 12px', verticalAlign: 'top' }}>
                     <input type="number" value={r.qty} onChange={r.onQty} style={css(r.qtyStyle)} />
                   </td>
-                  <td style={{ padding: '8px 12px', verticalAlign: 'top' }}>
+                  <td data-label="Harga Jual" style={{ padding: '8px 12px', verticalAlign: 'top' }}>
                     <input type="number" value={r.price} onChange={r.onPrice} style={css(r.priceStyle)} />
                   </td>
-                  <td style={{ padding: '8px 12px', verticalAlign: 'top' }}>
+                  <td data-label="Disc %" style={{ padding: '8px 12px', verticalAlign: 'top' }}>
                     <input type="number" value={r.disc} onChange={r.onDisc} style={css(r.discStyle)} />
                   </td>
-                  <td
+                  <td data-label="Subtotal"
                     style={{
                       padding: '8px 12px',
                       textAlign: 'right',
@@ -337,7 +337,7 @@ export function SalesOrderNew({ v }: { v: SalesOrderNewVals }) {
                   >
                     {r.subtotal}
                   </td>
-                  <td style={{ padding: '8px 12px', textAlign: 'center', verticalAlign: 'top' }}>
+                  <td data-label="" style={{ padding: '8px 12px', textAlign: 'center', verticalAlign: 'top' }}>
                     <button
                       onClick={r.onRemove}
                       style={{

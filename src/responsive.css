@@ -219,6 +219,103 @@
   }
 }
 
+/* ---------- Forms ---------- */
+/* Touch screens: 16px text stops iOS Safari zooming into a field on focus; taller hit area. */
+@media (pointer: coarse) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select {
+    min-height: 44px;
+  }
+}
+
+/* Line-item editors (<table className="line-table">, data-label per <td>): one card per row with
+ * the label above each field; the first cell (item / account) spans the card, an unlabelled
+ * last cell (remove button) sits in the card's top-right corner. */
+@container main (max-width: 639.98px) {
+  .line-table {
+    min-width: 0 !important;
+  }
+  .line-table thead {
+    display: none;
+  }
+  .line-table tbody {
+    display: block;
+  }
+  .line-table tr {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 12px;
+    padding: 14px 16px;
+  }
+  .line-table td {
+    display: block;
+    min-width: 0;
+    padding: 0 !important;
+    width: auto !important;
+    text-align: left !important;
+    border: none !important;
+  }
+  .line-table td[colspan] {
+    grid-column: 1 / -1;
+  }
+  .line-table td:first-child {
+    grid-column: 1 / -1;
+    padding-right: 32px !important;
+  }
+  .line-table td[data-label]:not([data-label=''])::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 4px;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+  }
+  .line-table td[data-label=''] {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+  }
+  .line-table td > div,
+  .line-table td > span {
+    text-align: left !important;
+  }
+  .line-table td input:not([type='checkbox']):not([type='radio']),
+  .line-table td select,
+  .line-table td textarea {
+    width: 100% !important;
+    max-width: none !important;
+    text-align: left !important;
+  }
+}
+
+/* Form page actions (Simpan / Submit): a bar pinned to the bottom of the screen on phones. */
+@media (max-width: 639.98px) {
+  .form-actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: #fff;
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -8px 24px rgba(15, 28, 46, 0.08);
+  }
+  .form-actions > * {
+    flex: 1;
+  }
+  .app-main:has(.form-actions) {
+    padding-bottom: 104px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .app-sidebar {
     transition: none;

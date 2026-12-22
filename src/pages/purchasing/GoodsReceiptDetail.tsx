@@ -270,7 +270,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
         </div>
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
-        <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+        <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ background: '#F8FAFC' }}>
               <th
@@ -334,13 +334,13 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           <tbody>
             {grnD.rows.map((r, i) => (
               <tr key={i} style={{ borderTop: '1px solid #F1F5F9' }}>
-                <td style={{ padding: '12px 20px' }}>
+                <td data-label="Item" style={{ padding: '12px 20px' }}>
                   <div style={{ fontSize: 13, fontWeight: 500 }}>{r.name}</div>
                   <div style={{ fontSize: 12, color: '#94A3B8', fontFamily: "'JetBrains Mono',monospace" }}>
                     {r.code}
                   </div>
                 </td>
-                <td
+                <td data-label="Qty PO"
                   style={{
                     padding: '12px 12px',
                     textAlign: 'right',
@@ -351,7 +351,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
                 >
                   {r.qtyPo}
                 </td>
-                <td style={{ padding: '8px 12px', textAlign: 'right' }}>
+                <td data-label="Qty Diterima" style={{ padding: '8px 12px', textAlign: 'right' }}>
                   {r.editable ? (
                     <input type="number" value={r.rec} onChange={r.onRec} style={css(r.recStyle)} />
                   ) : null}{' '}
@@ -361,10 +361,10 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
                     </span>
                   ) : null}
                 </td>
-                <td style={{ padding: '12px 12px', textAlign: 'right' }}>
+                <td data-label="Selisih" style={{ padding: '12px 12px', textAlign: 'right' }}>
                   <span style={css(r.selStyle)}>{r.selisih}</span>
                 </td>
-                <td style={{ padding: '12px 20px', textAlign: 'center' }}>
+                <td data-label="Status" style={{ padding: '12px 20px', textAlign: 'center' }}>
                   <span style={css(r.statusStyle)}>{r.statusText}</span>
                 </td>
               </tr>
@@ -372,10 +372,10 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           </tbody>
           <tfoot>
             <tr style={{ background: '#F8FAFC', borderTop: '2px solid #E2E8F0' }}>
-              <td style={{ padding: '12px 20px', fontSize: 13, fontWeight: 600, color: '#475569' }}>
+              <td data-label="Item" style={{ padding: '12px 20px', fontSize: 13, fontWeight: 600, color: '#475569' }}>
                 TOTAL
               </td>
-              <td
+              <td data-label="Qty PO"
                 style={{
                   padding: '12px 12px',
                   textAlign: 'right',
@@ -386,7 +386,7 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               >
                 {grnD.totPo}
               </td>
-              <td
+              <td data-label="Qty Diterima"
                 style={{
                   padding: '12px 12px',
                   textAlign: 'right',
@@ -397,8 +397,8 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
               >
                 {grnD.totRec}
               </td>
-              <td />
-              <td />
+              <td data-label="Selisih" />
+              <td data-label="Status" />
             </tr>
           </tfoot>
         </table>
