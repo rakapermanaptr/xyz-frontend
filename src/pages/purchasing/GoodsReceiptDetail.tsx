@@ -31,6 +31,9 @@ export interface GoodsReceiptDetailVals {
     }[];
     totPo: string;
     totRec: string;
+    /** Receipt value; for a foreign-currency PO also the rate it was valued at. */
+    valueFmt: string;
+    rateFmt: string;
     onConfirm: () => void;
     onPrint: () => void;
   } | null;
@@ -268,6 +271,16 @@ export function GoodsReceiptDetail({ v }: { v: GoodsReceiptDetailVals }) {
           </div>
           <div style={{ fontSize: 14, fontWeight: 500 }}>{grnD.by}</div>
         </div>
+        <div>
+          <div style={{ fontSize: 12, color: '#94A3B8', marginBottom: 4 }}>Nilai Penerimaan</div>
+          <div style={{ fontSize: 14, fontWeight: 500, fontFamily: "'JetBrains Mono',monospace" }}>{grnD.valueFmt}</div>
+        </div>
+        {grnD.rateFmt && (
+          <div>
+            <div style={{ fontSize: 12, color: '#94A3B8', marginBottom: 4 }}>Kurs Tanggal Terima</div>
+            <div style={{ fontSize: 14, fontWeight: 500 }}>{grnD.rateFmt}</div>
+          </div>
+        )}
       </div>
       <div style={{ background: '#fff', border: '1px solid #E2E8F0', borderRadius: 12, overflow: 'hidden' }}>
         <table className="card-table" style={{ width: '100%', borderCollapse: 'collapse' }}>

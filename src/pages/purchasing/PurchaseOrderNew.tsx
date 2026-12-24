@@ -13,12 +13,26 @@ export interface PurchaseOrderNewVals {
   branchLabel: string;
   poNote: string;
   onPoNote: (e: FieldEvent) => void;
+  /** Currency, manual rate and "Kena PPN". */
+  currencyOptions: { value: string; label: string }[];
+  poCurrency: string;
+  onPoCurrency: (e: FieldEvent) => void;
+  poForeign: boolean;
+  poRate: string;
+  onPoRate: (e: FieldEvent) => void;
+  poRateStyle: string;
+  poRateHint: string;
+  poVatIncluded: boolean;
+  onPoVatIncluded: (e: FieldEvent) => void;
+  poVatHint: string;
   poRows: {
     idx: number;
     itemCode: string;
     qty: number;
     price: number;
     subtotal: string;
+    /** "≈ Rp …" under a foreign-currency subtotal; empty for IDR. */
+    subtotalIdr: string;
     rowStyle: string;
     qtyStyle: string;
     priceStyle: string;
@@ -30,8 +44,25 @@ export interface PurchaseOrderNewVals {
   itemOptions: { value: string; label: string }[];
   addPoLine: () => void;
   poQtyTotal: string;
+  poSubFmt: string;
+  poVatFmt: string;
   poTotalFmt: string;
+  /** Rupiah equivalent of the total at the typed rate; empty for IDR. */
+  poTotalIdrFmt: string;
 }
+
+const labelStyle = { display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 } as const;
+const fieldStyle = {
+  width: '100%',
+  boxSizing: 'border-box',
+  fontFamily: 'inherit',
+  fontSize: 13,
+  padding: '8px 12px',
+  border: '1px solid #E2E8F0',
+  borderRadius: 8,
+  background: '#fff',
+  color: '#1E293B',
+} as const;
 
 export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
   return (
@@ -192,6 +223,42 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
             </div>
           </div>
         </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, 1fr 1fr 1fr)', gap: 16, marginTop: 16 }}>
+          <div>
+            <label style={labelStyle}>
+              Mata Uang <span style={{ color: '#DC2626' }}>*</span>
+            </label>
+            <select value={v.poCurrency} onChange={v.onPoCurrency} style={{ ...fieldStyle, cursor: 'pointer' }}>
+              {v.currencyOptions.map((o) => (
+                <option key={o.value} value={o.value}>
+                  {o.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          {v.poForeign ? (
+            <div>
+              <label style={labelStyle}>
+                Kurs ke Rupiah <span style={{ color: '#DC2626' }}>*</span>
+              </label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}>1 {v.poCurrency} = Rp</span>
+                <input type="number" inputMode="decimal" min="0" step="any" value={v.poRate} onChange={v.onPoRate} placeholder="mis. 15875" style={css(v.poRateStyle)} />
+              </div>
+              <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 4 }}>{v.poRateHint}</div>
+            </div>
+          ) : (
+            <div />
+          )}
+          <div>
+            <label style={labelStyle}>PPN</label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#1E293B', padding: '8px 0', cursor: 'pointer' }}>
+              <input type="checkbox" checked={v.poVatIncluded} onChange={v.onPoVatIncluded} />
+              Kena PPN 11%
+            </label>
+            <div style={{ fontSize: 11, color: '#94A3B8' }}>{v.poVatHint}</div>
+          </div>
+        </div>
         <div style={{ marginTop: 16 }}>
           <label
             style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
@@ -270,7 +337,7 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
                   width: '18%',
                 }}
               >
-                Harga Satuan
+                Harga Satuan{v.poForeign ? ` (${v.poCurrency})` : ''}
               </th>
               <th
                 style={{
@@ -331,6 +398,7 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
                   }}
                 >
                   {r.subtotal}
+                  {r.subtotalIdr && <div style={{ fontSize: 11, color: '#94A3B8', fontWeight: 400, marginTop: 2 }}>{r.subtotalIdr}</div>}
                 </td>
                 <td data-label="" style={{ padding: '8px 12px', textAlign: 'center' }}>
                   <button
@@ -397,6 +465,14 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
+            <div style={{ fontSize: 12, color: '#94A3B8' }}>Subtotal</div>
+            <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 15, fontWeight: 500, marginTop: 4 }}>{v.poSubFmt}</div>
+          </div>
+          <div style={{ textAlign: 'right' }}>
+            <div style={{ fontSize: 12, color: '#94A3B8' }}>PPN</div>
+            <div style={{ fontFamily: "'JetBrains Mono',monospace", fontSize: 15, fontWeight: 500, marginTop: 4 }}>{v.poVatFmt}</div>
+          </div>
+          <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: 12, color: '#94A3B8' }}>
               Total PO
             </div>
@@ -411,6 +487,7 @@ export function PurchaseOrderNew({ v }: { v: PurchaseOrderNewVals }) {
             >
               {v.poTotalFmt}
             </div>
+            {v.poTotalIdrFmt && <div style={{ fontSize: 12, color: '#64748B', marginTop: 4 }}>{v.poTotalIdrFmt}</div>}
           </div>
         </div>
       </div>

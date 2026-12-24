@@ -19,7 +19,8 @@ import type {
 export type PoBody = ReturnType<typeof poPayload>;
 export type GrnBody = ReturnType<typeof grnPayload>;
 export type ApBody = ReturnType<typeof apPayload>;
-export type PaymentBody = ReturnType<typeof paymentPayload>;
+/** `exchangeRate` only for a foreign-currency AP (rate on the payment date). */
+export type PaymentBody = ReturnType<typeof paymentPayload> & { exchangeRate?: string };
 
 export interface PurchasingRepository {
   listPurchaseOrders(q: ListQuery): Promise<Page<PurchaseOrderRow>>;

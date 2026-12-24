@@ -16,6 +16,8 @@ export interface PurchaseOrderListVals {
     branch: string;
     items: string;
     total: string;
+    /** "≈ Rp …" under a foreign-currency total; empty for IDR. */
+    totalIdr: string;
     statusLabel: string;
     canGrn: boolean;
     canSubmit: boolean;
@@ -278,6 +280,7 @@ export function PurchaseOrderList({ v }: { v: PurchaseOrderListVals }) {
                     }}
                   >
                     {r.total}
+                    {r.totalIdr && <div style={{ fontSize: 11, fontWeight: 400, color: '#94A3B8' }}>{r.totalIdr}</div>}
                   </td>
                   <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.badgeStyle)}>{r.statusLabel}</span>

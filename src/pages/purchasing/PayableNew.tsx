@@ -36,7 +36,10 @@ export interface PayableNewVals {
   apLinesEmpty: boolean;
   apNewSubFmt: string;
   apNewPpnFmt: string;
+  apNewPpnLabel: string;
   apNewTotalFmt: string;
+  /** Foreign-currency AP: rupiah book value at the GRN rates (empty for IDR). */
+  apNewTotalIdrFmt: string;
 }
 
 export function PayableNew({ v }: { v: PayableNewVals }) {
@@ -509,7 +512,7 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
               </span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}>
-              <span>PPN Masukan 11%</span>
+              <span>{v.apNewPpnLabel}</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
                 {v.apNewPpnFmt}
               </span>
@@ -535,6 +538,12 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
                 {v.apNewTotalFmt}
               </span>
             </div>
+            {v.apNewTotalIdrFmt && (
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#64748B' }}>
+                <span>Nilai buku (kurs GRN)</span>
+                <span style={{ fontFamily: "'JetBrains Mono',monospace" }}>{v.apNewTotalIdrFmt}</span>
+              </div>
+            )}
           </div>
         </div>
       </div>

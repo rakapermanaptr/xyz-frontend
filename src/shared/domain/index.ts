@@ -9,3 +9,4 @@ export * from './approval-policy';
 export * from './status';
 export * from './payment';
 export * from './aging';
+export * from './currency';

@@ -1,5 +1,5 @@
 import { AppError, IdempotentIntent, type ListQuery } from '../../../shared/application';
-import { paymentPayload, validatePayment, type PaymentForm } from '../../../shared/domain';
+import { isForeign, isValidRate, paymentPayload, validatePayment, type PaymentForm } from '../../../shared/domain';
 import {
   apPayload,
   grnErrorIndex,
@@ -8,11 +8,12 @@ import {
   validateAp,
   validateGrn,
   validatePoForm,
+  type BillableGrn,
   type FieldErrors,
   type GrnLineForm,
   type PoForm,
 } from '../domain/purchasing';
-import type { PurchasingRepository } from './ports';
+import type { PaymentBody, PurchasingRepository } from './ports';
 
 /** Local validation failure, shaped like the API's 400 so the UI handles both the same way. */
 function assertValid(errors: FieldErrors): void {
@@ -95,11 +96,13 @@ export class PurchasingService {
     return (await this.repo.listGoodsReceipts({ ...q, page: 1, pageSize: 1 })).meta.total;
   }
 
-  async createGoodsReceipt(input: { poCode: string; poDate: string | null; date: string; note: string; lines: GrnLineForm[] }) {
+  /** `fx` for a foreign-currency PO: its currency and the receipt-date rate the stock is valued at. */
+  async createGoodsReceipt(input: { poCode: string; poDate: string | null; date: string; note: string; lines: GrnLineForm[]; fx?: { currency: string; rate: string } }) {
     if (!input.poCode) assertValid({ poCode: 'Pilih nomor PO terlebih dahulu' });
-    assertValid(validateGrn(input.lines, input.date, input.poDate));
+    assertValid(validateGrn(input.lines, input.date, input.poDate, input.fx));
+    const rate = input.fx && isForeign(input.fx.currency) ? input.fx.rate : undefined;
     return this.repo
-      .createGoodsReceipt(grnPayload(input.poCode, input.lines, input.date, input.note))
+      .createGoodsReceipt(grnPayload(input.poCode, input.lines, input.date, input.note, rate))
       .catch((e: unknown) => remapLines(e, grnErrorIndex(input.lines)));
   }
 
@@ -128,8 +131,8 @@ export class PurchasingService {
     return this.repo.apAging(q);
   }
 
-  async createPayable(supplierCode: string, picked: string[], supplierInvoiceNo = '') {
-    assertValid(validateAp(supplierCode, picked));
+  async createPayable(supplierCode: string, picked: string[], supplierInvoiceNo = '', billable: BillableGrn[] = []) {
+    assertValid(validateAp(supplierCode, picked, billable));
     return this.repo.createPayable(apPayload(supplierCode, picked, supplierInvoiceNo));
   }
 
@@ -137,10 +140,17 @@ export class PurchasingService {
     return this.repo.deletePayable(code);
   }
 
-  /** Partial or full settlement; never more than what is still owed. */
-  async payPayable(code: string, form: PaymentForm, remaining: string) {
-    assertValid(validatePayment(form, remaining));
-    const body = paymentPayload(form);
+  /**
+   * Partial or full settlement; never more than what is still owed. A foreign-currency AP is paid in
+   * its currency (`remaining` too) at `fx.rate`, the rupiah rate on the payment date.
+   */
+  async payPayable(code: string, form: PaymentForm, remaining: string, fx?: { currency: string; rate: string }) {
+    const foreign = !!fx && isForeign(fx.currency);
+    assertValid({
+      ...validatePayment(form, remaining),
+      ...(foreign && !isValidRate(fx.rate) ? { exchangeRate: `Isi kurs ${fx.currency} hari pembayaran (angka > 0, maks. 6 desimal)` } : {}),
+    });
+    const body: PaymentBody = { ...paymentPayload(form), ...(foreign ? { exchangeRate: fx.rate.trim() } : {}) };
     const intent = this.intent(`ap-pay:${code}`);
     const result = await this.repo.payPayable(code, body, intent.keyFor(body));
     intent.done();

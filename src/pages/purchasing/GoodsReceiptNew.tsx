@@ -28,6 +28,15 @@ export interface GoodsReceiptNewVals {
   grnNewTotPo: string;
   grnNewTotRec: string;
   grnNewEmpty: boolean;
+  /** Set for a foreign-currency PO: the receipt-date rate stock and GR/IR are valued at. */
+  grnFx: {
+    currency: string;
+    rate: string;
+    onRate: (e: FieldEvent) => void;
+    rateStyle: string;
+    hint: string;
+    valueFmt: string;
+  } | null;
 }
 
 export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
@@ -257,6 +266,19 @@ export function GoodsReceiptNew({ v }: { v: GoodsReceiptNewVals }) {
             </div>
           </div>
         </div>
+        {v.grnFx && (
+          <div style={{ marginTop: 16, padding: '12px 16px', background: '#F8FAFC', border: '1px solid #EEF2F6', borderRadius: 8 }}>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}>
+              Kurs Tanggal Terima <span style={{ color: '#DC2626' }}>*</span>
+            </label>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 13, color: '#64748B' }}>1 {v.grnFx.currency} = Rp</span>
+              <input type="number" inputMode="decimal" min="0" step="any" value={v.grnFx.rate} onChange={v.grnFx.onRate} style={css(v.grnFx.rateStyle)} />
+              <span style={{ fontSize: 13, color: '#1E293B', fontFamily: "'JetBrains Mono',monospace" }}>{v.grnFx.valueFmt}</span>
+            </div>
+            <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 4 }}>{v.grnFx.hint}</div>
+          </div>
+        )}
         <div style={{ marginTop: 16 }}>
           <label
             style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}

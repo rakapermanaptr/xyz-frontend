@@ -24,13 +24,17 @@ export interface PayableDetailVals {
     }[];
     lines: { name: string; code: string; qty: string; cost: string; subtotal: string; rowStyle: string }[];
     fields: { label: string; value: string }[];
-    payRows: { date: string; method: string; ref: string; amount: string }[];
+    /** `fx`: "@ kurs = Rp … · rugi/laba kurs Rp …" for a foreign-currency AP, else empty. */
+    payRows: { date: string; method: string; ref: string; amount: string; fx: string }[];
     hasPay: boolean;
     subFmt: string;
     ppnFmt: string;
     totalFmt: string;
     paidFmt: string;
     sisaFmt: string;
+    ppnLabel: string;
+    /** Foreign-currency AP: rupiah book value still owed (empty for IDR). */
+    sisaIdrFmt: string;
     actions: ReactNode;
     notice: ReactNode;
     history: ReactNode;
@@ -327,6 +331,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                         }}
                       >
                         {p.amount}
+                        {p.fx && <div style={{ fontSize: 11, fontWeight: 400, color: '#64748B', marginTop: 2 }}>{p.fx}</div>}
                       </td>
                     </tr>
                   ))}
@@ -377,7 +382,7 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
               <div
                 style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}
               >
-                <span>PPN Masukan</span>
+                <span>{apD.ppnLabel}</span>
                 <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
                   {apD.ppnFmt}
                 </span>
@@ -425,6 +430,12 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
                   {apD.sisaFmt}
                 </span>
               </div>
+              {apD.sisaIdrFmt && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#64748B' }}>
+                  <span>Nilai buku sisa</span>
+                  <span style={{ fontFamily: "'JetBrains Mono',monospace" }}>{apD.sisaIdrFmt}</span>
+                </div>
+              )}
             </div>
           </div>
         </div>

@@ -22,6 +22,15 @@ export interface SettleApModalVals {
     onDate: (e: FieldEvent) => void;
     onMethod: (e: FieldEvent) => void;
     onRef: (e: FieldEvent) => void;
+    /** Header of the amount field, e.g. "Jumlah Dibayar (USD)". */
+    amountLabel: string;
+    /** Foreign-currency AP: payment-date rate and a rupiah / exchange-difference preview. */
+    fx: {
+      currency: string;
+      rate: string;
+      onRate: (e: FieldEvent) => void;
+      preview: string[];
+    } | null;
   } | null;
   closeSettleAp: () => void;
   confirmSettleAp: () => void;
@@ -132,12 +141,47 @@ export function SettleApModal({ v }: { v: SettleApModalVals }) {
               </div>
             </div>
           </div>
+          {v.settleAp.fx && (
+            <div style={{ marginBottom: 12, padding: '10px 12px', background: '#F8FAFC', border: '1px solid #EEF2F6', borderRadius: 8 }}>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}>
+                Kurs Hari Bayar <span style={{ color: '#DC2626' }}>*</span>
+              </label>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontSize: 13, color: '#64748B', whiteSpace: 'nowrap' }}>1 {v.settleAp.fx.currency} = Rp</span>
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min="0"
+                  step="any"
+                  value={v.settleAp.fx.rate}
+                  onChange={v.settleAp.fx.onRate}
+                  placeholder="mis. 16250"
+                  style={{
+                    width: '100%',
+                    boxSizing: 'border-box',
+                    fontFamily: "'JetBrains Mono',monospace",
+                    fontSize: 13,
+                    padding: '8px 12px',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: 8,
+                    background: '#fff',
+                    color: '#1E293B',
+                  }}
+                />
+              </div>
+              {v.settleAp.fx.preview.map((line, i) => (
+                <div key={i} style={{ fontSize: 12, color: '#475569', marginTop: 6 }}>
+                  {line}
+                </div>
+              ))}
+            </div>
+          )}
           <div className="modal-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
             <div>
               <label
                 style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 6 }}
               >
-                Jumlah Dibayar <span style={{ color: '#DC2626' }}>*</span>
+                {v.settleAp.amountLabel} <span style={{ color: '#DC2626' }}>*</span>
               </label>
               <input
                 type="number"

@@ -8,7 +8,7 @@ import type { FieldEvent } from '../../../logic/types';
 import { GoodsReceiptDetail } from '../../../pages/purchasing/GoodsReceiptDetail';
 import { GoodsReceiptList } from '../../../pages/purchasing/GoodsReceiptList';
 import { GoodsReceiptNew } from '../../../pages/purchasing/GoodsReceiptNew';
-import { formatDecimal, formatLocalDate, formatQty, localDateOf } from '../../../shared/domain';
+import { formatDecimal, formatLocalDate, formatMoney, formatQty, formatRate, formatRupiah, isForeign, localDateOf, Money } from '../../../shared/domain';
 import { ErrorBanner } from '../../../shared/ui/ErrorBanner';
 import { FieldSummary } from '../../../shared/ui/FieldSummary';
 import { useDebounced } from '../../../shared/ui/hooks';
@@ -16,7 +16,7 @@ import { PageMessage } from '../../../shared/ui/PageMessage';
 import { Pagination } from '../../../shared/ui/Pagination';
 import { sx } from '../../../shared/ui/styles';
 import { useSubmit } from '../../../shared/ui/use-submit';
-import { GRN_FILTERS, grnLinesFor, receiptVariance, sumQty, type GoodsReceipt, type GrnLineForm } from '../domain/purchasing';
+import { currencyOf, GRN_FILTERS, grnLinesFor, grnReceiptValue, receiptVariance, sumQty, type GoodsReceipt, type GrnLineForm } from '../domain/purchasing';
 import { BRANCH_NAME, grnBadge, inp, PAGE_SIZE, statusPills, usePurchasing, varianceCells } from './common';
 import { apKeys, grnKeys, poKeys } from './keys';
 
@@ -127,15 +127,23 @@ export function GoodsReceiptNewPage({ v }: ViewProps) {
   const [edits, setEdits] = useState<Record<string, Record<number, string>>>({});
   const [date, setDate] = useState(() => localDateOf(new Date()));
   const [note, setNote] = useState('');
+  // Receipt-date rate per PO, starting from the PO's own rate.
+  const [rates, setRates] = useState<Record<string, string>>({});
   const lines: GrnLineForm[] = po.data
     ? grnLinesFor(po.data).map((l, i) => ({ ...l, qtyReceived: edits[poCode]?.[i] ?? l.qtyReceived }))
     : [];
+  const currency = po.data ? currencyOf(po.data) : 'IDR';
+  const foreign = isForeign(currency);
+  const rate = rates[poCode] ?? po.data?.exchangeRate ?? '';
+  const fx = foreign ? { currency, rate } : undefined;
+  // Value of what is being received, in the PO currency and in rupiah at the typed rate.
+  const { value: receivedValue, valueIdr: receivedIdr } = po.data ? grnReceiptValue(po.data, lines, rate) : { value: Money.zero(), valueIdr: Money.zero() };
 
   const save = useSubmit(
-    () => services.purchasing.createGoodsReceipt({ poCode, poDate: po.data?.date ?? null, date, note, lines }),
+    () => services.purchasing.createGoodsReceipt({ poCode, poDate: po.data?.date ?? null, date, note, lines, fx }),
     {
       feedback,
-      values: { poCode, date, note, lines },
+      values: { poCode, date, note, lines, rate },
       onSuccess: (grn) => {
         void qc.invalidateQueries({ queryKey: grnKeys.all });
         void qc.invalidateQueries({ queryKey: poKeys.all });
@@ -156,6 +164,7 @@ export function GoodsReceiptNewPage({ v }: ViewProps) {
         intro: 'GRN baru akan dibuat atas penerimaan barang PO ini. Tindakan ini:',
         lines: [
           { text: 'Membuat dokumen GRN berstatus Menunggu Konfirmasi' },
+          ...(foreign ? [{ text: `Nilai persediaan memakai kurs ${formatRate(rate, currency)}: ${formatMoney(receivedValue, currency)} = ${formatRupiah(receivedIdr.toString())}` }] : []),
           { text: 'Belum mengubah stok — stok naik setelah GRN dikonfirmasi' },
           { text: 'Menjadi dasar penerbitan Account Payable ke supplier' },
         ],
@@ -198,6 +207,16 @@ export function GoodsReceiptNewPage({ v }: ViewProps) {
           onGrnNewDate: (e: FieldEvent) => setDate(e.target.value),
           grnNewNote: note,
           onGrnNewNote: (e: FieldEvent) => setNote(e.target.value),
+          grnFx: foreign
+            ? {
+                currency,
+                rate,
+                onRate: (e: FieldEvent) => setRates((prev) => ({ ...prev, [poCode]: e.target.value })),
+                rateStyle: inp(!!save.errors.exchangeRate) + 'width:160px;',
+                hint: save.errors.exchangeRate ?? `Kurs PO: ${formatRate(po.data?.exchangeRate, currency)}. Persediaan & GR/IR dinilai dengan kurs ini; AP mengikutinya.`,
+                valueFmt: `${formatMoney(receivedValue, currency)} = ${formatRupiah(receivedIdr.toString())}`,
+              }
+            : null,
           saveGrnNew: confirmSave,
           gotoGrnList: () => logic.navigate('grn'),
         }}
@@ -263,6 +282,10 @@ function GrnDetail({ v, grn, onBack, onReload }: ViewProps & { grn: GoodsReceipt
     }),
     totPo: formatQty(sumQty(grn.lines.map((l) => l.qtyPo))),
     totRec: formatQty(sumQty(grn.lines.map((l) => l.qtyReceived))),
+    valueFmt: isForeign(grn.currency)
+      ? `${formatMoney(grn.value, currencyOf(grn))} = ${formatRupiah(grn.valueIdr ?? '0')}`
+      : formatRupiah(grn.valueIdr ?? grn.value),
+    rateFmt: isForeign(grn.currency) ? formatRate(grn.exchangeRate, currencyOf(grn)) + (grn.poExchangeRate && grn.poExchangeRate !== grn.exchangeRate ? ` (PO: ${formatDecimal(grn.poExchangeRate, 6)})` : '') : '',
     onConfirm: () =>
       logic.setState({
         modal: {
@@ -272,7 +295,7 @@ function GrnDetail({ v, grn, onBack, onReload }: ViewProps & { grn: GoodsReceipt
           intro: 'Tindakan ini tidak dapat dibatalkan dan akan:',
           lines: [
             { text: 'Menambah stok ' + grn.lines.length + ' item dan memperbarui HPP rata-rata' },
-            { text: 'Membuat jurnal Persediaan / Barang Diterima Belum Ditagih (GR/IR)' },
+            { text: 'Membuat jurnal Persediaan / Barang Diterima Belum Ditagih (GR/IR) sebesar ' + formatRupiah(grn.valueIdr ?? grn.value) },
             { text: 'Membuka pembuatan Account Payable (AP)' },
           ],
           confirmLabel: 'Ya, Konfirmasi GRN',

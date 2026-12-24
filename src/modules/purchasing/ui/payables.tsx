@@ -13,8 +13,11 @@ import {
   allowedActions,
   formatDecimal,
   formatLocalDate,
+  formatMoney,
   formatQty,
+  formatRate,
   formatRupiah,
+  isForeign,
   localDateOf,
   Money,
   PAYMENT_METHODS,
@@ -42,7 +45,25 @@ import {
   useApprovalHistory,
 } from '../../approval';
 import { useActiveSuppliers, useCashBankAccounts } from '../../master-data';
-import { AP_FILTERS, apDraft, approvable, apPermissions, overdueAmount, payableRefs, payableStep, type Payable } from '../domain/purchasing';
+import {
+  AP_FILTERS,
+  apDraft,
+  apPaymentPreview,
+  approvable,
+  apPermissions,
+  currencyOf,
+  overdueAmount,
+  payableRefs,
+  payableStep,
+  type Payable,
+} from '../domain/purchasing';
+
+/** "rugi kurs Rp 500.000" / "laba kurs Rp 600.000" / "tanpa selisih kurs". */
+function fxDiffText(diff: string | Money): string {
+  const d = Money.of(diff);
+  if (d.isZero()) return 'tanpa selisih kurs';
+  return (d.isPositive() ? 'rugi kurs ' : 'laba kurs ') + formatRupiah(d.isPositive() ? d.toString() : d.neg().toString());
+}
 import { BRANCH_NAME, PAGE_SIZE, statusPills, usePurchasing } from './common';
 import { apKeys, grnKeys } from './keys';
 
@@ -83,9 +104,9 @@ export function PayableListPage({ v }: ViewProps) {
       due: formatLocalDate(ap.dueDate),
       sup: ap.supplier.name,
       grn: ap.grnCodes.join(', ') || '—',
-      total: formatRupiah(ap.total),
-      paidFmt: formatRupiah(ap.paid),
-      sisa: formatRupiah(ap.remaining),
+      total: formatMoney(ap.total, currencyOf(ap)),
+      paidFmt: formatMoney(ap.paid, currencyOf(ap)),
+      sisa: formatMoney(ap.remaining, currencyOf(ap)),
       statusLabel: ap.statusLabel,
       canSettle: payable && can('invoice_ap', 'edit'),
       rowStyle: sx.row(i),
@@ -149,7 +170,7 @@ export function PayableNewPage({ v }: ViewProps) {
 
   const save = useSubmit(
     async (submit: boolean) => {
-      const ap = await services.purchasing.createPayable(supplierCode, chosen);
+      const ap = await services.purchasing.createPayable(supplierCode, chosen, '', grns);
       void qc.invalidateQueries({ queryKey: apKeys.all });
       void qc.invalidateQueries({ queryKey: grnKeys.all });
       if (!submit) return { ap, submitted: false };
@@ -183,7 +204,13 @@ export function PayableNewPage({ v }: ViewProps) {
         intro: 'Tagihan supplier dicatat lalu dikirim ke alur approval (SPV → Manager). Hutang dan jurnalnya baru tercatat setelah disetujui Manager.',
         lines: [
           { text: 'Menggabungkan ' + chosen.length + ' GRN (' + chosen.join(', ') + ') ke dalam 1 tagihan' },
-          { text: 'Total tagihan ' + formatRupiah(draft.total.toString()) + ' (termasuk PPN)' },
+          {
+            text:
+              'Total tagihan ' +
+              formatMoney(draft.total, draft.currency) +
+              (draft.vatIncluded ? ' (termasuk PPN)' : ' (tanpa PPN)') +
+              (isForeign(draft.currency) ? ' — nilai buku ' + formatRupiah(draft.totalIdr.toString()) + ' (kurs GRN)' : ''),
+          },
           { text: 'Status: Draft → Menunggu SPV' },
         ],
         confirmLabel: 'Terbitkan AP',
@@ -215,7 +242,7 @@ export function PayableNewPage({ v }: ViewProps) {
               date: formatLocalDate(g.date),
               po: g.poCode,
               qty: formatQty(g.lines.reduce((s, l) => s.add(Money.of(l.qty)), Money.zero()).toString()),
-              value: formatRupiah(g.value),
+              value: formatMoney(g.value, currencyOf(g)) + (isForeign(g.currency) ? ' @ ' + formatDecimal(g.exchangeRate, 6) : ''),
               checked: on,
               onToggle: () => setPicked((p) => (p.includes(g.code) ? p.filter((x) => x !== g.code) : [...p, g.code])),
               rowStyle: 'border-top:1px solid #F1F5F9; background:' + (on ? '#F5F8FF' : i % 2 ? '#FCFDFE' : '#fff') + ';',
@@ -230,14 +257,16 @@ export function PayableNewPage({ v }: ViewProps) {
             code: l.itemCode,
             src: l.grnCode,
             qty: formatQty(l.qty),
-            cost: formatDecimal(l.unitCost),
-            subtotal: formatDecimal(l.amount.toString()),
+            cost: formatDecimal(l.unitCost, 2, isForeign(draft.currency) ? 2 : 0),
+            subtotal: formatDecimal(l.amount.toString(), 2, isForeign(draft.currency) ? 2 : 0),
             rowStyle: 'border-top:1px solid #F1F5F9;',
           })),
           apLinesEmpty: draft.lines.length === 0,
-          apNewSubFmt: formatRupiah(draft.subtotal.toString()),
-          apNewPpnFmt: formatRupiah(draft.vat.toString()),
-          apNewTotalFmt: formatRupiah(draft.total.toString()),
+          apNewSubFmt: formatMoney(draft.subtotal, draft.currency),
+          apNewPpnFmt: formatMoney(draft.vat, draft.currency),
+          apNewPpnLabel: draft.vatIncluded ? 'PPN Masukan 11%' : 'PPN (tidak dikenakan)',
+          apNewTotalFmt: formatMoney(draft.total, draft.currency),
+          apNewTotalIdrFmt: isForeign(draft.currency) && draft.lines.length > 0 ? formatRupiah(draft.totalIdr.toString()) : '',
           apDraft: () => void save.run(false),
           apSubmit: confirmSubmit,
           apPrint: () => feedback.toast('Cetak AP belum tersedia di API', 'info'),
@@ -292,6 +321,10 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
     : stepRows(approvalSteps('AP', ap.approvalStatus));
   const remaining = Money.of(ap.remaining);
   const refs = payableRefs(ap);
+  const currency = currencyOf(ap);
+  const foreign = isForeign(currency);
+  const money = (x: string) => formatMoney(x, currency);
+  const rates = [...new Set(ap.lines.map((l) => l.exchangeRate ?? '1'))];
 
   const apD = {
     code: ap.code,
@@ -343,8 +376,8 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
       name: l.itemName,
       code: l.itemCode + ' · ' + l.grnCode,
       qty: formatQty(l.qty),
-      cost: formatDecimal(l.unitCost),
-      subtotal: formatDecimal(l.amount),
+      cost: formatDecimal(l.unitCost, 2, foreign ? 2 : 0),
+      subtotal: formatDecimal(l.amount, 2, foreign ? 2 : 0),
       rowStyle: 'border-top:1px solid #F1F5F9;',
     })),
     fields: [
@@ -357,19 +390,29 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
       { label: 'Termin', value: ap.term },
       { label: 'No. Faktur Supplier', value: ap.supplierInvoiceNo || '—' },
       { label: 'Jurnal', value: ap.journal ?? '—' },
+      { label: 'Mata Uang', value: currency },
+      ...(foreign
+        ? [
+            { label: 'Kurs Nilai Buku (GRN)', value: rates.map((r) => formatRate(r, currency)).join(' · ') },
+            { label: 'Nilai Buku Rupiah', value: formatRupiah(ap.totalIdr ?? '0') },
+          ]
+        : []),
     ],
     payRows: ap.payments.map((p) => ({
       date: formatLocalDate(p.date),
       method: p.method + (p.bankAccount ? ' · ' + p.bankAccount : ''),
       ref: p.reference || '—',
-      amount: formatRupiah(p.amount),
+      amount: money(p.amount),
+      fx: foreign ? `@ ${formatDecimal(p.exchangeRate, 6)} = ${formatRupiah(p.amountIdr ?? '0')} · ${fxDiffText(p.fxDiff ?? '0')}` : '',
     })),
     hasPay: ap.payments.length > 0,
-    subFmt: formatRupiah(ap.subtotal),
-    ppnFmt: formatRupiah(ap.vat),
-    totalFmt: formatRupiah(ap.total),
-    paidFmt: formatRupiah(ap.paid),
-    sisaFmt: formatRupiah(ap.remaining),
+    subFmt: money(ap.subtotal),
+    ppnFmt: money(ap.vat),
+    ppnLabel: (ap.vatIncluded ?? true) ? 'PPN Masukan' : 'PPN (tidak dikenakan)',
+    totalFmt: money(ap.total),
+    paidFmt: money(ap.paid),
+    sisaFmt: money(ap.remaining),
+    sisaIdrFmt: foreign ? formatRupiah(ap.remainingIdr ?? '0') : '',
     sisaColor: remaining.isPositive() ? (ap.isOverdue ? '#DC2626' : '#D97706') : '#16A34A',
   };
 
@@ -403,18 +446,22 @@ function SettleForm({ v, code }: ViewProps & { code: string }) {
     reference: '',
     bankAccountCode: '',
   }));
+  const [rate, setRate] = useState('');
   const close = () => logic.setState({ settleApFor: null });
   const remaining = ap.data?.remaining ?? '0';
+  const currency = ap.data ? currencyOf(ap.data) : 'IDR';
+  const foreign = isForeign(currency);
   // Defaults: pay off the remaining amount from the first bank account.
   const amount = form.amount ?? remaining;
   const bankAccountCode = form.bankAccountCode || banks.data?.[0]?.code || '';
 
-  const pay = useSubmit(() => services.purchasing.payPayable(code, { ...form, amount, bankAccountCode }, remaining), {
+  const pay = useSubmit(() => services.purchasing.payPayable(code, { ...form, amount, bankAccountCode }, remaining, foreign ? { currency, rate } : undefined), {
     feedback,
-    values: form,
+    values: { ...form, amount, exchangeRate: rate },
     onSuccess: (r) => {
       for (const key of [apKeys.all, ['reports'], ['suppliers']]) void qc.invalidateQueries({ queryKey: key });
-      feedback.toast(`Pembayaran ${formatRupiah(amount)} dicatat untuk ${r.code} — jurnal ${r.journal.code}`, 'success');
+      const fx = foreign && r.amountIdr ? ` (${formatRupiah(r.amountIdr)}, ${fxDiffText(r.fxDiff ?? '0')})` : '';
+      feedback.toast(`Pembayaran ${formatMoney(amount, currency)}${fx} dicatat untuk ${r.code} — jurnal ${r.journal.code}`, 'success');
       close();
     },
     refetch: () => void ap.refetch(),
@@ -430,8 +477,8 @@ function SettleForm({ v, code }: ViewProps & { code: string }) {
         settleAp: {
           code: ap.data.code,
           sup: ap.data.supplier.name,
-          totalFmt: formatRupiah(ap.data.total),
-          sisaFmt: formatRupiah(remaining),
+          totalFmt: formatMoney(ap.data.total, currency),
+          sisaFmt: formatMoney(remaining, currency) + (foreign ? ` (nilai buku ${formatRupiah(ap.data.remainingIdr ?? '0')})` : ''),
           amount: amount as never,
           date: form.date,
           method: form.method,
@@ -446,6 +493,22 @@ function SettleForm({ v, code }: ViewProps & { code: string }) {
           onMethod: set('method'),
           onRef: set('reference'),
           onBank: set('bankAccountCode'),
+          amountLabel: foreign ? `Jumlah Dibayar (${currency})` : 'Jumlah Dibayar',
+          fx: foreign
+            ? {
+                currency,
+                rate,
+                onRate: (e: FieldEvent) => setRate(e.target.value),
+                preview: (() => {
+                  const p = apPaymentPreview(ap.data, amount, rate);
+                  if (!p) return ['Isi kurs untuk melihat nilai Rupiah dan selisih kurs.'];
+                  return [
+                    `Kas/bank keluar ${formatRupiah(p.cashIdr.toString())} · hutang berkurang ${formatRupiah(p.carryingIdr.toString())} (nilai buku)`,
+                    `Selisih: ${fxDiffText(p.fxDiff)} → akun Laba/Rugi Selisih Kurs`,
+                  ];
+                })(),
+              }
+            : null,
         },
         closeSettleAp: close,
         confirmSettleAp: () => void pay.run(),

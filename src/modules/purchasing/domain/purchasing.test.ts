@@ -2,12 +2,17 @@ import { describe, expect, it } from 'vitest';
 import type { Actor } from '../../../shared/domain';
 import {
   apDraft,
+  apPaymentPreview,
   apPayload,
   apPermissions,
   canReceive,
   grnErrorIndex,
   grnLinesFor,
+  emptyPoForm,
   grnPayload,
+  grnReceiptValue,
+  lineAmountIdr,
+  withCurrency,
   lineAmount,
   overdueAmount,
   payableRefs,
@@ -63,6 +68,9 @@ const form = (p: Partial<PoForm> = {}): PoForm => ({
   supplierCode: 'S-00001',
   date: '2026-10-02',
   note: ' Restock ',
+  currency: 'IDR',
+  exchangeRate: '',
+  vatIncluded: true,
   lines: [
     { itemCode: 'A', qty: '10', unitCost: '6972210' },
     { itemCode: 'B', qty: '6', unitCost: '6426001' },
@@ -120,7 +128,7 @@ describe('validatePoForm', () => {
       'lines[0].qty': 'Qty harus lebih dari 0',
       'lines[0].unitCost': 'Harga beli tidak boleh negatif',
       'lines[1].qty': 'Qty harus lebih dari 0',
-      'lines[1].unitCost': 'Harga beli tidak boleh negatif',
+      'lines[1].unitCost': 'Isi harga beli',
       'lines[2].itemCode': 'Item yang sama tidak boleh muncul dua kali dalam satu PO',
     });
     expect(validatePoForm(form({ lines: [] })).lines).toMatch(/minimal/);
@@ -133,6 +141,8 @@ describe('poPayload / poFormTotals / poToForm', () => {
       supplierCode: 'S-00001',
       date: '2026-10-02',
       note: 'Restock',
+      currency: 'IDR',
+      vatIncluded: true,
       lines: [
         { itemCode: 'A', qty: '10', unitCost: '6972210.00' },
         { itemCode: 'B', qty: '6', unitCost: '6426001.00' },
@@ -142,7 +152,7 @@ describe('poPayload / poFormTotals / poToForm', () => {
   });
 
   it('totals match the server: PPN once per document, rounded to rupiah', () => {
-    const t = poFormTotals(form().lines);
+    const t = poFormTotals(form());
     expect(t.subtotal.toString()).toBe('108278106.00');
     expect(t.vat.toString()).toBe('11910592.00');
     expect(t.total.toString()).toBe('120188698.00');
@@ -155,7 +165,7 @@ describe('poPayload / poFormTotals / poToForm', () => {
   });
 
   it('counts incomplete lines as zero while typing', () => {
-    const t = poFormTotals([{ itemCode: 'A', qty: '', unitCost: '1,5' }]);
+    const t = poFormTotals(form({ lines: [{ itemCode: 'A', qty: '', unitCost: '1,5' }] }));
     expect(t.total.toString()).toBe('0.00');
   });
 
@@ -164,11 +174,67 @@ describe('poPayload / poFormTotals / poToForm', () => {
       supplierCode: 'S-00001',
       date: '2026-10-01',
       note: '',
+      currency: 'IDR',
+      exchangeRate: '',
+      vatIncluded: true,
       lines: [
         { itemCode: 'A', qty: '10', unitCost: '6972210.00' },
         { itemCode: 'B', qty: '5', unitCost: '100.00' },
       ],
     });
+  });
+});
+
+describe('PO valas', () => {
+  const usdForm = (p: Partial<PoForm> = {}) =>
+    form({ currency: 'USD', exchangeRate: '15875.5', vatIncluded: false, lines: [{ itemCode: 'A', qty: '10', unitCost: '450.25' }, { itemCode: 'B', qty: '4', unitCost: '1200' }], ...p });
+
+  it('totals in USD and in rupiah with the server arithmetic (unit price × rate rounded, then × qty)', () => {
+    const t = poFormTotals(usdForm());
+    expect([t.subtotal.toString(), t.vat.toString(), t.total.toString()]).toEqual(['9302.50', '0.00', '9302.50']);
+    expect(t.totalIdr.toString()).toBe('147681838.80');
+    const vat = poFormTotals(usdForm({ vatIncluded: true }));
+    expect([vat.vat.toString(), vat.vatIdr.toString(), vat.totalIdr.toString()]).toEqual(['1023.28', '16245002.00', '163926840.80']);
+    expect(poFormTotals(usdForm({ exchangeRate: '' })).totalIdr.toString()).toBe('0.00');
+    expect(lineAmountIdr(usdForm().lines[0], usdForm()).toString()).toBe('71479438.80');
+  });
+
+  it('requires a valid rate and a price for a foreign currency', () => {
+    expect(validatePoForm(usdForm({ exchangeRate: '' })).exchangeRate).toBe('Isi kurs USD (angka > 0, maks. 6 desimal)');
+    expect(validatePoForm(usdForm({ exchangeRate: '0' })).exchangeRate).toBeDefined();
+    expect(validatePoForm(usdForm({ exchangeRate: '1.1234567' })).exchangeRate).toBeDefined();
+    expect(validatePoForm(usdForm({ lines: [{ itemCode: 'A', qty: '1', unitCost: '' }] }))['lines[0].unitCost']).toBe('Isi harga beli dalam USD');
+    expect(validatePoForm(usdForm())).toEqual({});
+  });
+
+  it('sends currency, rate and PPN flag; IDR never sends a rate', () => {
+    expect(poPayload(usdForm())).toMatchObject({ currency: 'USD', exchangeRate: '15875.5', vatIncluded: false });
+    expect(poPayload(form({ exchangeRate: '99' }))).not.toHaveProperty('exchangeRate');
+  });
+
+  it('switching currency resets Kena PPN to its default', () => {
+    const usd = withCurrency(form(), 'USD');
+    expect([usd.currency, usd.vatIncluded]).toEqual(['USD', false]);
+    const back = withCurrency({ ...usd, exchangeRate: '16000' }, 'IDR');
+    expect([back.currency, back.vatIncluded, back.exchangeRate]).toEqual(['IDR', true, '']);
+    expect(withCurrency({ ...usd, exchangeRate: '16000' }, 'EUR').exchangeRate).toBe('16000');
+  });
+
+  it('edit form keeps the PO currency, rate and PPN flag', () => {
+    expect(poToForm(po({ currency: 'SGD', exchangeRate: '12000', vatIncluded: false }))).toMatchObject({ currency: 'SGD', exchangeRate: '12000', vatIncluded: false });
+    expect(emptyPoForm('2026-12-24')).toMatchObject({ currency: 'IDR', exchangeRate: '', vatIncluded: true });
+  });
+
+  it('GRN: receipt value in PO currency and rupiah at the receipt rate; rate required', () => {
+    const usdPo = po({ currency: 'USD', exchangeRate: '15800', lines: [{ ...po().lines[0], id: 'l1', unitCost: '520.00' }] });
+    const lines = [{ poLineId: 'l1', itemCode: 'A', itemName: 'A', uom: 'Roll', qtyOrdered: '10', qtyRemaining: '6', qtyReceived: '4' }];
+    const v = grnReceiptValue(usdPo, lines, '16000');
+    expect([v.value.toString(), v.valueIdr.toString()]).toEqual(['2080.00', '33280000.00']);
+    expect(grnReceiptValue(usdPo, lines, 'x').valueIdr.toString()).toBe('0.00');
+    expect(validateGrn(lines, '2026-10-05', null, { currency: 'USD', rate: '' }).exchangeRate).toContain('kurs USD');
+    expect(validateGrn(lines, '2026-10-05', null, { currency: 'IDR', rate: '' })).toEqual({});
+    expect(grnPayload('PO-1', lines, '2026-10-05', '', '16000')).toMatchObject({ exchangeRate: '16000' });
+    expect(grnPayload('PO-1', lines, '2026-10-05', '')).not.toHaveProperty('exchangeRate');
   });
 });
 
@@ -263,5 +329,45 @@ describe('account payable rules', () => {
     expect(['draft', 'waiting_spv', 'open', 'partial', 'paid'].map((s) => payableStep(s as never))).toEqual([0, 0, 1, 2, 3]);
     expect(overdueAmount({ asOf: '2026-10-02', rows: [], totals: { total: '150.00', current: '100.00' } }).toString()).toBe('50.00');
     expect(overdueAmount({ asOf: '2026-10-02', rows: [], totals: { total: '150.00' } as never }).toString()).toBe('150.00');
+  });
+});
+
+describe('AP valas', () => {
+  const usdGrn = (code: string, rate: string, p: Partial<BillableGrn> = {}): BillableGrn => ({
+    code,
+    date: '2026-07-01',
+    poCode: 'PO-9',
+    supplier: { code: 'S-1', name: 'Supplier LN' },
+    currency: 'USD',
+    exchangeRate: rate,
+    vatIncluded: false,
+    value: '0',
+    vat: '0',
+    lines: [{ grnLineId: code + '-l', itemCode: 'A', itemName: 'A', qty: '10', unitCost: '450.25' }],
+    ...p,
+  });
+
+  it('draft: USD totals without PPN, rupiah book value at each GRN rate', () => {
+    const b = usdGrn('GRN-B', '16100', { lines: [{ grnLineId: 'b', itemCode: 'B', itemName: 'B', qty: '4', unitCost: '1200' }] });
+    const d = apDraft([usdGrn('GRN-A', '16000'), b], ['GRN-A', 'GRN-B']);
+    expect([d.currency, d.vatIncluded, d.subtotal.toString(), d.vat.toString(), d.total.toString()]).toEqual(['USD', false, '9302.50', '0.00', '9302.50']);
+    expect(d.totalIdr.toString()).toBe('149320000.00'); // 10 × 450,25 × 16.000 + 4 × 1.200 × 16.100
+  });
+
+  it('one AP = one currency and one PPN treatment', () => {
+    const idr: BillableGrn = { ...usdGrn('GRN-I', '1'), currency: 'IDR', vatIncluded: true };
+    expect(validateAp('S-1', ['GRN-A', 'GRN-I'], [usdGrn('GRN-A', '16000'), idr]).grnCodes).toBe('GRN dalam satu AP harus bermata uang sama');
+    expect(validateAp('S-1', ['GRN-A', 'GRN-V'], [usdGrn('GRN-A', '16000'), usdGrn('GRN-V', '16000', { vatIncluded: true })]).grnCodes).toContain('status PPN');
+    expect(validateAp('S-1', ['GRN-A'], [usdGrn('GRN-A', '16000')])).toEqual({});
+  });
+
+  it('payment preview: cash at the payment rate vs book value; the last payment clears the whole book value', () => {
+    const ap = { currency: 'USD', total: '9342.50', remaining: '9342.50', totalIdr: '149964000.00', remainingIdr: '149964000.00' };
+    const p1 = apPaymentPreview(ap, '5000', '16200')!;
+    expect([p1.cashIdr.toString(), p1.carryingIdr.toString(), p1.fxDiff.toString()]).toEqual(['81000000.00', '80259031.31', '740968.69']);
+    const last = apPaymentPreview({ ...ap, remaining: '4342.50', remainingIdr: '69704968.69' }, '4342.5', '15900')!;
+    expect([last.carryingIdr.toString(), last.fxDiff.toString()]).toEqual(['69704968.69', '-659218.69']);
+    expect(apPaymentPreview(ap, '5000', '')).toBeNull();
+    expect(apPaymentPreview({ ...ap, currency: 'IDR' }, '5000', '1')).toBeNull();
   });
 });

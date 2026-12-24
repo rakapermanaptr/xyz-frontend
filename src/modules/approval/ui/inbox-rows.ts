@@ -1,8 +1,8 @@
 import { useApp } from '../../../app/context';
 import type { Vals } from '../../../app/types';
-import { formatRupiah, statusBadge, type ApprovalDocType } from '../../../shared/domain';
+import { statusBadge, type ApprovalDocType } from '../../../shared/domain';
 import { sx } from '../../../shared/ui/styles';
-import type { InboxEntry } from '../domain/approval';
+import { inboxAmount, type InboxEntry } from '../domain/approval';
 import { useApprovalCommand, useInbox } from './use-approval';
 
 const BRANCH_NAME: Record<string, string> = { JKT: 'Jakarta', SBY: 'Surabaya', BOD: 'Head Office' };
@@ -38,7 +38,7 @@ export function useInboxRows() {
       typeLabel: e.typeLabel,
       party: e.party,
       branch: BRANCH_NAME[e.branch] ?? e.branch,
-      total: formatRupiah(e.total),
+      total: inboxAmount(e),
       statusLabel: e.statusLabel,
       rowStyle: sx.row(i),
       badgeStyle: sx.badge(statusBadge({ status: e.approvalStatus })),
@@ -68,7 +68,7 @@ export function useApprovalShell(v: Vals): Partial<Vals> {
     const rej = e.approvalStatus === 'rejected';
     return {
       title: e.code + (rej ? ' ditolak — perlu revisi' : ' menunggu persetujuan Anda'),
-      sub: e.typeLabel + ' · ' + e.party + ' · ' + formatRupiah(e.total),
+      sub: e.typeLabel + ' · ' + e.party + ' · ' + inboxAmount(e),
       style:
         'display:flex; align-items:flex-start; gap:10px; width:100%; text-align:left; border:none; border-bottom:1px solid #F4F6F9; background:#fff; cursor:pointer; padding:12px 16px; font-family:inherit;',
       dotStyle:

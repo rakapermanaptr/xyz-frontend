@@ -14,9 +14,10 @@ export function formatDecimal(value: string | number | null | undefined, maxFrac
   return (neg ? '-' : '') + grouped + (fraction ? ',' + fraction : '');
 }
 
-/** Rupiah display: whole rupiah unless there are cents ("Rp 6.972.210"). */
+/** Rupiah display: whole rupiah unless there are cents, then always two digits ("Rp 6.972.210", "Rp 18.421.875,10"). */
 export function formatRupiah(value: string | number | null | undefined): string {
-  return 'Rp ' + formatDecimal(value, 2);
+  const s = formatDecimal(value, 2);
+  return 'Rp ' + (/,\d$/.test(s) ? s + '0' : s);
 }
 
 /** Quantity display, up to 4 decimals. */

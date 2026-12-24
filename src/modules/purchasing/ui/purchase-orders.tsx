@@ -11,10 +11,14 @@ import { PurchaseOrderList } from '../../../pages/purchasing/PurchaseOrderList';
 import { PurchaseOrderNew } from '../../../pages/purchasing/PurchaseOrderNew';
 import {
   allowedActions,
+  CURRENCIES,
   formatDecimal,
   formatLocalDate,
+  formatApproxRupiah,
+  formatMoney,
   formatQty,
-  formatRupiah,
+  formatRate,
+  isForeign,
   localDateOf,
   statusBadge,
   type ApprovalAction,
@@ -31,11 +35,15 @@ import { useActiveItems, useActiveSuppliers } from '../../master-data';
 import {
   approvable,
   canReceive,
+  currencyOf,
+  emptyPoForm,
   lineAmount,
+  lineAmountIdr,
   PO_FILTERS,
   poFormTotals,
   poPermissions,
   poToForm,
+  withCurrency,
   type PoForm,
   type PoLineForm,
   type PurchaseOrder,
@@ -82,7 +90,8 @@ export function PurchaseOrderListPage({ v }: ViewProps) {
       sup: po.supplier.name,
       branch: BRANCH_NAME[po.branch] ?? po.branch,
       items: formatDecimal(po.itemCount),
-      total: formatRupiah(po.total),
+      total: formatMoney(po.total, currencyOf(po)),
+      totalIdr: isForeign(po.currency) && po.totalIdr ? formatApproxRupiah(po.totalIdr) : '',
       statusLabel: po.statusLabel,
       canGrn: canReceive(po) && can('grn_do', 'edit'),
       canSubmit: acts.includes('submit'),
@@ -144,16 +153,18 @@ function emptyLine(): PoLineForm {
 }
 
 /** Line editing shared by "Buat PO" and editing a draft/rejected PO. */
-function usePoLines(setForm: (f: (prev: PoForm) => PoForm) => void) {
+function usePoLines(setForm: (f: (prev: PoForm) => PoForm) => void, currency: string) {
   const items = useActiveItems();
   const costOf = (code: string) => items.data?.find((i) => i.code === code)?.avgCost ?? '';
+  const foreign = isForeign(currency);
   const setLine = (idx: number, patch: Partial<PoLineForm>) =>
     setForm((f) => ({ ...f, lines: f.lines.map((l, i) => (i === idx ? { ...l, ...patch } : l)) }));
   return {
     items,
     setLine,
-    // FR-4.1: the purchase price defaults to the item's moving-average cost.
-    pickItem: (idx: number, code: string) => setLine(idx, { itemCode: code, unitCost: costOf(code) }),
+    // FR-4.1: the purchase price defaults to the item's moving-average cost — a rupiah figure, so a
+    // foreign-currency PO leaves the price for the user to fill in.
+    pickItem: (idx: number, code: string) => setLine(idx, foreign ? { itemCode: code } : { itemCode: code, unitCost: costOf(code) }),
     addLine: () => setForm((f) => ({ ...f, lines: [...f.lines, emptyLine()] })),
     removeLine: (idx: number) => setForm((f) => ({ ...f, lines: f.lines.filter((_, i) => i !== idx) })),
   };
@@ -164,8 +175,8 @@ export function PurchaseOrderNewPage({ v }: ViewProps) {
   const qc = useQueryClient();
   const feedback = useFeedback();
   const suppliers = useActiveSuppliers();
-  const [form, setForm] = useState<PoForm>(() => ({ supplierCode: '', date: localDateOf(new Date()), note: '', lines: [emptyLine()] }));
-  const lines = usePoLines(setForm);
+  const [form, setForm] = useState<PoForm>(() => emptyPoForm(localDateOf(new Date())));
+  const lines = usePoLines(setForm, form.currency);
   const supplierCode = form.supplierCode || suppliers.data?.[0]?.code || '';
   const withSupplier = { ...form, supplierCode };
 
@@ -195,7 +206,8 @@ export function PurchaseOrderNewPage({ v }: ViewProps) {
     },
   );
 
-  const totals = poFormTotals(form.lines);
+  const totals = poFormTotals(form);
+  const foreign = isForeign(form.currency);
   const confirmSubmit = () => {
     const name = suppliers.data?.find((s) => s.code === supplierCode)?.name ?? supplierCode;
     logic.setState({
@@ -206,7 +218,7 @@ export function PurchaseOrderNewPage({ v }: ViewProps) {
         intro: 'PO baru akan disimpan lalu disubmit ke alur approval bertingkat (SPV → Manager). Setelah disubmit, dokumen tidak dapat diedit hingga disetujui atau ditolak.',
         lines: [
           { text: form.lines.length + ' baris item ke ' + name },
-          { text: 'Total nilai PO ' + formatRupiah(totals.total.toString()) },
+          { text: 'Total nilai PO ' + formatMoney(totals.total, form.currency) + (foreign ? ' (' + formatApproxRupiah(totals.totalIdr) + ' @ ' + formatRate(form.exchangeRate, form.currency) + ')' : '') },
           { text: 'Status: Draft → Menunggu SPV' },
         ],
         confirmLabel: 'Submit untuk Approval',
@@ -233,12 +245,24 @@ export function PurchaseOrderNewPage({ v }: ViewProps) {
           onPoDate: (e: FieldEvent) => setForm((f) => ({ ...f, date: e.target.value })),
           poNote: form.note,
           onPoNote: (e: FieldEvent) => setForm((f) => ({ ...f, note: e.target.value })),
+          currencyOptions: CURRENCIES.map((c) => ({ value: c.code, label: c.label })),
+          poCurrency: form.currency,
+          onPoCurrency: (e: FieldEvent) => setForm((f) => withCurrency(f, e.target.value)),
+          poForeign: foreign,
+          poRate: form.exchangeRate,
+          onPoRate: (e: FieldEvent) => setForm((f) => ({ ...f, exchangeRate: e.target.value })),
+          poRateStyle: inp(!!save.errors.exchangeRate),
+          poRateHint: save.errors.exchangeRate ?? 'Kurs saat PO dibuat (estimasi). Kurs tanggal terima diisi di GRN.',
+          poVatIncluded: form.vatIncluded,
+          onPoVatIncluded: (e: FieldEvent) => setForm((f) => ({ ...f, vatIncluded: (e.target as HTMLInputElement).checked })),
+          poVatHint: foreign ? 'Impor: PPN dibayar lewat PIB, biasanya tidak ditagih supplier' : 'Supplier PKP menagih PPN 11%',
           poRows: form.lines.map((l, i) => ({
             idx: i,
             itemCode: l.itemCode,
             qty: l.qty as never,
             price: l.unitCost as never,
-            subtotal: formatDecimal(lineAmount(l).toString()),
+            subtotal: formatDecimal(lineAmount(l).toString(), 2, foreign ? 2 : 0),
+            subtotalIdr: foreign ? formatApproxRupiah(lineAmountIdr(l, form)) : '',
             rowStyle: 'border-top:1px solid #F1F5F9;',
             qtyStyle: inp(!!save.errors[`lines[${i}].qty`]),
             priceStyle: inp(!!save.errors[`lines[${i}].unitCost`]),
@@ -249,7 +273,10 @@ export function PurchaseOrderNewPage({ v }: ViewProps) {
           })),
           addPoLine: lines.addLine,
           poQtyTotal: formatQty(totals.qty),
-          poTotalFmt: formatRupiah(totals.total.toString()),
+          poSubFmt: formatMoney(totals.subtotal, form.currency),
+          poVatFmt: formatMoney(totals.vat, form.currency),
+          poTotalFmt: formatMoney(totals.total, form.currency),
+          poTotalIdrFmt: foreign ? formatApproxRupiah(totals.totalIdr) : '',
           poDraft: () => void save.run(false),
           poSubmit: confirmSubmit,
           gotoPoList: () => logic.navigate('po'),
@@ -284,7 +311,9 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
   const history = useApprovalHistory('PO', po.code);
   const [form, setForm] = useState<PoForm | null>(null);
   const editing = form !== null;
-  const lineEdit = usePoLines((f) => setForm((prev) => f(prev ?? poToForm(po))));
+  const currency = currencyOf(po);
+  const foreign = isForeign(currency);
+  const lineEdit = usePoLines((f) => setForm((prev) => f(prev ?? poToForm(po))), currency);
 
   const refresh = () => {
     void qc.invalidateQueries({ queryKey: poKeys.all });
@@ -325,7 +354,8 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
   const doc = { type: 'PO' as const, code: po.code, status: po.approvalStatus };
   const events = history.data ?? [];
   const rejection = po.approvalStatus === 'rejected' ? lastRejection(events) : null;
-  const totals = editing ? poFormTotals(form.lines) : null;
+  const totals = editing ? poFormTotals(form) : null;
+  const money = (v: string) => formatMoney(v, currency);
   const confirm = (spec: { title: string; intro: string; lines: string[]; label: string; danger?: boolean; run: () => void }) =>
     logic.setState({
       modal: {
@@ -399,9 +429,9 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
         name: pl.itemName,
         code: pl.itemCode,
         qty: formatQty(pl.qty),
-        price: formatDecimal(pl.unitCost),
+        price: formatDecimal(pl.unitCost, 2, foreign ? 2 : 0),
         uom: pl.uom,
-        subtotal: formatDecimal(el ? lineAmount(el).toString() : pl.amount),
+        subtotal: formatDecimal(el ? lineAmount(el).toString() : pl.amount, 2, foreign ? 2 : 0),
         rowStyle: 'border-top:1px solid #F1F5F9;',
         editing,
         viewing: !editing,
@@ -419,10 +449,23 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
       { label: 'Termin', value: po.term },
       { label: 'Tanggal PO', value: formatLocalDate(po.date) },
       { label: 'Jatuh Tempo', value: formatLocalDate(po.dueDate) },
+      { label: 'Mata Uang', value: currency },
+      ...(foreign ? [{ label: 'Kurs PO (estimasi)', value: formatRate(po.exchangeRate, currency) }] : []),
+      { label: 'PPN', value: (po.vatIncluded ?? true) ? 'Kena PPN 11%' : 'Tidak dikenakan' },
     ],
-    subFmt: formatRupiah(totals ? totals.subtotal.toString() : po.subtotal),
-    ppnFmt: formatRupiah(totals ? totals.vat.toString() : po.vat),
-    totalFmt: formatRupiah(totals ? totals.total.toString() : po.total),
+    priceHeader: foreign ? `Harga Satuan (${currency})` : 'Harga Satuan',
+    foreign,
+    currency,
+    rateDraft: form?.exchangeRate ?? '',
+    onRate: (e: FieldEvent) => setForm((f) => ({ ...(f ?? poToForm(po)), exchangeRate: e.target.value })),
+    rateStyle: inp(!!save.errors.exchangeRate) + 'width:140px;',
+    vatDraft: form?.vatIncluded ?? po.vatIncluded ?? true,
+    onVat: (e: FieldEvent) => setForm((f) => ({ ...(f ?? poToForm(po)), vatIncluded: (e.target as HTMLInputElement).checked })),
+    ppnLabel: (form?.vatIncluded ?? po.vatIncluded ?? true) ? 'PPN 11%' : 'PPN (tidak dikenakan)',
+    subFmt: money(totals ? totals.subtotal.toString() : po.subtotal),
+    ppnFmt: money(totals ? totals.vat.toString() : po.vat),
+    totalFmt: money(totals ? totals.total.toString() : po.total),
+    totalIdrFmt: !foreign ? '' : formatApproxRupiah(totals ? totals.totalIdr : (po.totalIdr ?? '0')),
     log: logRows(timeline(events, { by: po.createdBy, date: po.date, at: po.createdAt })),
   };
 

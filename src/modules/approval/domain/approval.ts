@@ -2,6 +2,9 @@ import {
   APPROVAL_LEVELS,
   formatInstant,
   formatLocalDate,
+  formatApproxRupiah,
+  formatMoney,
+  formatRupiah,
   statusBadge,
   type ApprovalAction,
   type ApprovalDocType,
@@ -164,12 +167,20 @@ export interface InboxEntry {
   code: string;
   party: string;
   branch: string;
+  /** Rupiah; for a foreign-currency document its rupiah equivalent (then `currency`/`totalFx` are set). */
   total: string;
+  currency?: string;
+  totalFx?: string;
   date: string;
   status: string;
   approvalStatus: ApprovalStatus;
   statusLabel: string;
   awaiting: string;
+}
+
+/** "Rp 47.400.000" or, for a foreign-currency document, "USD 3.000,00 (≈ Rp 47.400.000)". */
+export function inboxAmount(e: Pick<InboxEntry, 'total' | 'currency' | 'totalFx'>): string {
+  return e.currency && e.totalFx ? `${formatMoney(e.totalFx, e.currency)} (${formatApproxRupiah(e.total)})` : formatRupiah(e.total);
 }
 
 export interface Inbox {

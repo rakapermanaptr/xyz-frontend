@@ -23,6 +23,9 @@ describe('formatDecimal (id-ID, no floating point)', () => {
 
   it('formats rupiah and quantities', () => {
     expect(formatRupiah('120188698.00')).toBe('Rp 120.188.698');
+    expect(formatRupiah('18421875.10')).toBe('Rp 18.421.875,10');
+    expect(formatRupiah('-178124.9')).toBe('Rp -178.124,90');
+    expect(formatRupiah('0.05')).toBe('Rp 0,05');
     expect(formatQty('12.5000')).toBe('12,5');
     expect(formatQty('0.12345')).toBe('0,1235');
   });

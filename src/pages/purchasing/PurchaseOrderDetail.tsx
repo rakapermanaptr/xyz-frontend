@@ -63,9 +63,20 @@ export interface PurchaseOrderDetailVals {
       onPrice: (e: FieldEvent) => void;
     }[];
     fields: { label: string; value: string }[];
+    /** Foreign-currency PO: price column header, editable rate while editing, rupiah total. */
+    priceHeader: string;
+    foreign: boolean;
+    currency: string;
+    rateDraft: string;
+    onRate: (e: FieldEvent) => void;
+    rateStyle: string;
+    vatDraft: boolean;
+    onVat: (e: FieldEvent) => void;
+    ppnLabel: string;
     subFmt: string;
     ppnFmt: string;
     totalFmt: string;
+    totalIdrFmt: string;
     log: { title: string; who: string; when: string; dotStyle: string; lineStyle: string }[];
   } | null;
   gotoPoList: () => void;
@@ -439,6 +450,18 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
                 >
                   Catatan (dapat diedit)
                 </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginBottom: 8 }}>
+                  {poD.foreign && (
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#475569' }}>
+                      Kurs 1 {poD.currency} = Rp
+                      <input type="number" inputMode="decimal" min="0" step="any" value={poD.rateDraft} onChange={poD.onRate} style={css(poD.rateStyle)} />
+                    </label>
+                  )}
+                  <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: '#475569', cursor: 'pointer' }}>
+                    <input type="checkbox" checked={poD.vatDraft} onChange={poD.onVat} />
+                    Kena PPN 11%
+                  </label>
+                </div>
                 <textarea
                   value={poD.noteDraft}
                   onChange={poD.onNote}
@@ -507,7 +530,7 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
                       color: '#64748B',
                     }}
                   >
-                    Harga Satuan
+                    {poD.priceHeader}
                   </th>
                   <th
                     style={{
@@ -601,7 +624,7 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
                 <div
                   style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, color: '#475569' }}
                 >
-                  <span>PPN 11%</span>
+                  <span>{poD.ppnLabel}</span>
                   <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 500 }}>
                     {poD.ppnFmt}
                   </span>
@@ -627,6 +650,12 @@ export function PurchaseOrderDetail({ v }: { v: PurchaseOrderDetailVals }) {
                     {poD.totalFmt}
                   </span>
                 </div>
+                {poD.totalIdrFmt && (
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, color: '#64748B' }}>
+                    <span>Estimasi Rupiah</span>
+                    <span style={{ fontFamily: "'JetBrains Mono',monospace" }}>{poD.totalIdrFmt}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>

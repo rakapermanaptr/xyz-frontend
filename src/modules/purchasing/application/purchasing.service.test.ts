@@ -83,7 +83,7 @@ class FakeRepo implements PurchasingRepository {
   }
 }
 
-const poForm: PoForm = { supplierCode: 'S-1', date: '2026-10-02', note: '', lines: [{ itemCode: 'A', qty: '2', unitCost: '1000' }] };
+const poForm: PoForm = { supplierCode: 'S-1', date: '2026-10-02', note: '', currency: 'IDR', exchangeRate: '', vatIncluded: true, lines: [{ itemCode: 'A', qty: '2', unitCost: '1000' }] };
 const grnLine: GrnLineForm = { poLineId: 'l1', itemCode: 'A', itemName: 'A', uom: 'Roll', qtyOrdered: '10', qtyRemaining: '6', qtyReceived: '6' };
 const pay: PaymentForm = { amount: '500', date: '2026-10-02', method: 'Transfer Bank', reference: '', bankAccountCode: '2000011' };
 
@@ -185,6 +185,29 @@ describe('payables', () => {
     await service.payPayable('AP-1', pay, '1000');
     expect(repo.payments.map((p) => p.key)).toEqual(['key-1', 'key-1', 'key-2']);
     expect(repo.payments[0].body).toEqual({ amount: '500.00', date: '2026-10-02', method: 'Transfer Bank', reference: undefined, bankAccountCode: '2000011' });
+  });
+
+  it('foreign-currency AP: rate required, sent with the payment; a changed rate is a new intent', async () => {
+    const usd = { currency: 'USD', rate: '' };
+    const err = await service.payPayable('AP-1', pay, '1000', usd).catch((e: unknown) => e);
+    expect(fieldErrors(err)).toEqual({ exchangeRate: 'Isi kurs USD hari pembayaran (angka > 0, maks. 6 desimal)' });
+    expect(repo.payments).toHaveLength(0);
+    await service.payPayable('AP-1', pay, '1000', { currency: 'USD', rate: ' 16250 ' });
+    await service.payPayable('AP-1', pay, '1000', { currency: 'USD', rate: '16300' });
+    expect(repo.payments.map((p) => [p.key, p.body.exchangeRate])).toEqual([
+      ['key-1', '16250'],
+      ['key-2', '16300'],
+    ]);
+    await service.payPayable('AP-1', pay, '1000', { currency: 'IDR', rate: '99' });
+    expect(repo.payments[2].body).not.toHaveProperty('exchangeRate');
+  });
+
+  it('GRN of a foreign-currency PO sends the receipt-date rate', async () => {
+    const err = await service.createGoodsReceipt({ poCode: 'PO-1', poDate: null, date: '2026-10-02', note: '', lines: [grnLine], fx: { currency: 'USD', rate: '0' } }).catch((e: unknown) => e);
+    expect(fieldErrors(err)).toHaveProperty('exchangeRate');
+    await service.createGoodsReceipt({ poCode: 'PO-1', poDate: null, date: '2026-10-02', note: '', lines: [grnLine], fx: { currency: 'USD', rate: '16000' } });
+    await service.createGoodsReceipt({ poCode: 'PO-1', poDate: null, date: '2026-10-02', note: '', lines: [grnLine], fx: { currency: 'IDR', rate: '' } });
+    expect(repo.grnBodies.map((b) => b.exchangeRate)).toEqual(['16000', undefined]);
   });
 
   it('a changed amount after a failure is a new intent', async () => {
