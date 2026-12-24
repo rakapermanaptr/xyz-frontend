@@ -80,6 +80,13 @@ export interface Quotation {
   revisions: { revision: number; date: string; status: QtStatus; statusLabel: string; total: string }[];
 }
 
+/** GET /quotations/:code/print: the detail plus company header and amount in words. */
+export interface QuotationPrint extends Quotation {
+  document: string;
+  company: { name: string; tagline: string; address: string; phone: string; npwp: string };
+  terbilang: string;
+}
+
 export interface QuotationDefaults {
   validityDays: number;
   terms: string;

@@ -6,11 +6,12 @@ import { userMessage } from '../../../shared/application';
 import { useActor, useBranchParam, useCan } from '../../../app/session';
 import type { ViewProps } from '../../../app/types';
 import type { FieldEvent } from '../../../logic/types';
+import { QuotationPrint } from '../../../components/overlays/QuotationPrint';
 import { QuotationDetail } from '../../../pages/sales/QuotationDetail';
 import { QuotationForm } from '../../../pages/sales/QuotationForm';
 import { QuotationList } from '../../../pages/sales/QuotationList';
 import { S } from '../../../pages/sales/qt-styles';
-import { allowedActions, formatDecimal, formatLocalDate, formatQty, formatRupiah, localDateOf, statusBadge, type ApprovalAction } from '../../../shared/domain';
+import { allowedActions, formatDecimal, formatInstant, formatLocalDate, formatQty, formatRupiah, localDateOf, statusBadge, type ApprovalAction } from '../../../shared/domain';
 import { ErrorBanner } from '../../../shared/ui/ErrorBanner';
 import { FieldSummary } from '../../../shared/ui/FieldSummary';
 import { useDebounced } from '../../../shared/ui/hooks';
@@ -366,6 +367,11 @@ function QtDetail({ v, qt, onBack }: ViewProps & { qt: Quotation; onBack: () => 
           Kalah
         </button>
       )}
+      {perms.print && (
+        <button style={S.secondary} disabled={busy} onClick={() => logic.setState({ qtPrint: { code: qt.code, rev: qt.isLatest ? null : qt.revision } })}>
+          Cetak
+        </button>
+      )}
       {perms.edit && (
         <button style={S.secondary} disabled={busy} onClick={() => logic.navigate('qt_new', { qtEdit: qt.code })}>
           Edit Dokumen
@@ -495,5 +501,61 @@ function QtDetail({ v, qt, onBack }: ViewProps & { qt: Quotation; onBack: () => 
       <FieldSummary errors={lose.errors} />
       <QuotationDetail v={{ ...v, qtD, gotoQtList: onBack }} />
     </>
+  );
+}
+
+// ---------- print ----------
+
+const STAMP: Partial<Record<Quotation['status'], string>> = { superseded: 'DIREVISI', expired: 'KEDALUWARSA', lost: 'KALAH' };
+
+/** A4 penawaran harga; opened via `qtPrint` (only approved quotations can be printed). */
+export function QuotationPrintOverlay({ v }: ViewProps) {
+  const { logic } = useApp();
+  const sales = useSales();
+  const target = logic.state.qtPrint;
+  const doc = useQuery({ queryKey: qtKeys.print(target?.code ?? '', target?.rev ?? null), queryFn: () => sales.printQuotation(target!.code, target!.rev ?? undefined), enabled: !!target });
+  if (!target || !doc.data) return null;
+  const p = doc.data;
+  const address = [p.customer.address, p.customer.city].filter(Boolean).join(', ');
+  return (
+    <QuotationPrint
+      v={{
+        ...v,
+        closeQtPrint: () => logic.setState({ qtPrint: null }),
+        doPrintNow: () => window.print(),
+        qtPrintDoc: {
+          code: p.code,
+          revLabel: p.revision > 0 ? 'Rev.' + p.revision : '',
+          customer: { code: p.customer.code, name: p.customer.name, attn: p.customer.pic, address },
+          date: formatLocalDate(p.date),
+          validUntil: formatLocalDate(p.validUntil),
+          term: p.term,
+          // Customer PIC is the customer's contact person ("Up."); the sender signs as the quotation's author.
+          sales: p.createdBy || '—',
+          branch: BRANCH_NAME[p.branch] ?? p.branch,
+          lines: p.lines.map((l, i) => ({
+            no: i + 1,
+            name: l.itemName,
+            code: l.itemCode,
+            qty: formatQty(l.qty),
+            uom: l.uom,
+            price: formatDecimal(l.price),
+            disc: formatDecimal(l.disc) + '%',
+            amount: formatDecimal(l.amount),
+          })),
+          subFmt: formatRupiah(p.subtotal),
+          ppnFmt: formatRupiah(p.vat),
+          withVat: p.withVat,
+          totalFmt: formatRupiah(p.total),
+          terbilang: p.terbilang,
+          terms: p.terms
+            .split('\n')
+            .map((t) => t.trim())
+            .filter(Boolean),
+          approval: p.approvedBy ? `Disetujui SPV: ${p.approvedBy.name} · ${formatInstant(p.approvedBy.at)}` : 'Belum disetujui SPV',
+          stamp: STAMP[p.status] ?? '',
+        },
+      }}
+    />
   );
 }

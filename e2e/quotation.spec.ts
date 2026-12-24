@@ -49,8 +49,20 @@ test('quotation: approval SPV, kirim, revisi, diterima, jadi SO; kalah dengan al
   // 2. SPV menyetujui dari halaman detail
   await approve(andi, 'Quotation', code, 'Disetujui');
 
-  // 3. Kirim ke customer, lalu revisi
+  // 3. Cetak (hanya setelah disetujui), kirim ke customer, lalu revisi
   await openDoc(sari, 'Quotation', code);
+  await main(sari).getByRole('button', { name: 'Cetak' }).click();
+  const printDoc = sari.locator('#do-print-doc');
+  await expect(printDoc).toContainText('PENAWARAN HARGA');
+  await expect(printDoc).toContainText(code);
+  await expect(printDoc).toContainText('Syarat & Ketentuan');
+  await expect(printDoc).toContainText('Disetujui SPV: Andi Rahman');
+  await expect(printDoc).toContainText(/Terbilang: .+ rupiah/i);
+  await sari.waitForTimeout(400); // animasi muncul overlay
+  await shot(sari, '02b-print');
+  await sari.getByRole('button', { name: 'Tutup' }).click();
+  await expect(printDoc).toHaveCount(0);
+
   await main(sari).getByRole('button', { name: 'Tandai Terkirim' }).click();
   await dialogButton(sari, 'Tandai Terkirim').click();
   await expect(main(sari)).toContainText('Terkirim');
@@ -81,7 +93,19 @@ test('quotation: approval SPV, kirim, revisi, diterima, jadi SO; kalah dengan al
   await dialogButton(sari, 'Buat Sales Order').click();
   const so = await docCode(sari, 'SO');
   await expect(main(sari)).toContainText('Draft');
+  await expect(main(sari)).toContainText('Dari Quotation');
+  await expect(main(sari).getByRole('button', { name: `${code} · Rev.1` })).toBeVisible();
+
+  // Harga di SO diubah: baris ditandai beda dari quotation
+  await main(sari).getByRole('button', { name: 'Edit Dokumen' }).click();
+  await main(sari).locator('tbody tr').first().locator('input').nth(1).fill('9000000');
+  await main(sari).getByRole('button', { name: 'Simpan Perubahan' }).click();
+  await expect(main(sari)).toContainText(/beda dari quotation: harga .+ → 9\.000\.000/);
   await shot(sari, '05-so');
+
+  // Tautan kembali ke quotation asal
+  await main(sari).getByRole('button', { name: `${code} · Rev.1` }).click();
+  await expect(heading(sari)).toHaveText(code);
 
   await openDoc(sari, 'Quotation', code);
   await expect(main(sari)).toContainText('Jadi SO');

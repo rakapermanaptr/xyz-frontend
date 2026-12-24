@@ -42,6 +42,7 @@ import {
   QuotationDetailPage,
   QuotationFormPage,
   QuotationListPage,
+  QuotationPrintOverlay,
   SalesOrderDetailPage,
   SalesOrderListPage,
   SalesOrderNewPage,
@@ -228,6 +229,7 @@ export function AppView({ v: base }: ViewProps) {
       <DeliveryOrderPrintOverlay v={v} />
       {/* PRINT PREVIEW INVOICE (A4) */}
       <InvoicePrintOverlay v={v} />
+      <QuotationPrintOverlay v={v} />
       {/* SETTLE AR — CATAT PEMBAYARAN */}
       <SettleInvoiceModal v={v} />
       {/* SETTLE AP — CATAT PEMBAYARAN */}

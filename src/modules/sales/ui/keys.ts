@@ -33,4 +33,5 @@ export const qtKeys = {
   list: (q: object) => ['quotations', 'list', q] as const,
   counts: (q: object) => ['quotations', 'counts', q] as const,
   detail: (code: string, rev: number | null = null) => ['quotations', 'detail', code, rev ?? 'latest'] as const,
+  print: (code: string, rev: number | null) => ['quotations', 'print', code, rev ?? 'latest'] as const,
 };

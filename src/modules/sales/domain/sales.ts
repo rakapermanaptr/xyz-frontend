@@ -86,6 +86,9 @@ export interface SoLine {
   /** Still open for a new DO (ordered − delivered − pending drafts). */
   qtyRemaining: string;
   stockAvailable: string;
+  /** Only on an SO made from a quotation: whether qty/price/disc differ from the quoted line (`quoted` null = not quoted). */
+  differsFromQuotation?: boolean;
+  quoted?: { qty: string; price: string; disc: string } | null;
 }
 
 export interface SalesOrder {
@@ -114,6 +117,8 @@ export interface SalesOrder {
   vat: string;
   total: string;
   deliveryOrders: { code: string; date: string; status: DoStatus }[];
+  /** Quotation this SO was converted from. */
+  quotation?: { code: string; revision: number } | null;
 }
 
 export function canDeliver(so: { status: SoStatus }): boolean {

@@ -19,7 +19,7 @@ import type {
   SoStatus,
   soPayload,
 } from '../domain/sales';
-import type { qtPayload, Quotation, QuotationDefaults, QuotationRow } from '../domain/quotation';
+import type { qtPayload, Quotation, QuotationDefaults, QuotationPrint, QuotationRow } from '../domain/quotation';
 
 export type QtBody = ReturnType<typeof qtPayload>;
 export type SoBody = ReturnType<typeof soPayload>;
@@ -48,6 +48,7 @@ export interface SalesRepository {
   quotationAction(code: string, action: 'send' | 'accept' | 'revise'): Promise<Quotation>;
   loseQuotation(code: string, reason: string): Promise<Quotation>;
   convertQuotation(code: string): Promise<{ code: string; soCode: string }>;
+  printQuotation(code: string, revision?: number): Promise<QuotationPrint>;
 
   listSalesOrders(q: ListQuery): Promise<Page<SalesOrderRow>>;
   getSalesOrder(code: string): Promise<SalesOrder>;

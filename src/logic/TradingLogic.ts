@@ -86,6 +86,8 @@ const initialState = {
   arSelected: '',
   invDo: '',
   invPrint: null as string | null,
+  /** Quotation print preview: code + revision (null = latest). */
+  qtPrint: null as { code: string; rev: number | null } | null,
   settleFor: null as string | null,
   // accounting
   jeQuery: '',

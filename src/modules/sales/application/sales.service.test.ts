@@ -60,6 +60,9 @@ class FakeRepo implements SalesRepository {
     this.qtCalls.push(`lose:${code}:${reason}`);
     return this.getQuotation(code);
   }
+  async printQuotation(code: string) {
+    return { code, document: 'PENAWARAN HARGA' } as never;
+  }
   async convertQuotation(code: string) {
     this.qtCalls.push(`convert:${code}`);
     return { code, soCode: 'SO-9' };

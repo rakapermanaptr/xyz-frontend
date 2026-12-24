@@ -1,7 +1,7 @@
 import type { HttpPort, ListQuery, Page } from '../../../shared/application';
 import type { AgingReport } from '../../../shared/domain';
 import type { DoBody, InvoiceBody, PaymentBody, QtBody, SalesRepository, ShippingBody, SoBody } from '../application/ports';
-import type { Quotation, QuotationDefaults, QuotationRow } from '../domain/quotation';
+import type { Quotation, QuotationDefaults, QuotationPrint, QuotationRow } from '../domain/quotation';
 import type {
   BillableDo,
   DeliveryOrder,
@@ -55,6 +55,10 @@ export class HttpSalesRepository implements SalesRepository {
   }
   convertQuotation(code: string) {
     return this.http.post<{ code: string; soCode: string }>(`/quotations/${enc(code)}/convert`, {});
+  }
+
+  printQuotation(code: string, revision?: number) {
+    return this.http.get<QuotationPrint>(`/quotations/${enc(code)}/print`, revision !== undefined ? { query: { rev: revision } } : undefined);
   }
 
   listSalesOrders(q: ListQuery) {

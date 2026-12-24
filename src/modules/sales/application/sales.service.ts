@@ -99,6 +99,9 @@ export class SalesService {
   convertQuotation(code: string) {
     return this.repo.convertQuotation(code);
   }
+  printQuotation(code: string, revision?: number) {
+    return this.repo.printQuotation(code, revision);
+  }
 
   // ----- Sales Order -----
   listSalesOrders(q: ListQuery) {

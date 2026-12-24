@@ -37,6 +37,8 @@ export interface SalesOrderDetailVals {
       price: string;
       disc: string;
       subtotal: string;
+      /** e.g. "beda dari QT: harga 9.450.000 → 9.200.000"; empty when the line matches the quotation. */
+      quoteDiff?: string;
       rowStyle: string;
       editing: boolean;
       viewing: boolean;
@@ -50,7 +52,7 @@ export interface SalesOrderDetailVals {
       onPrice: (_e: FieldEvent) => void;
       onDisc: (_e: FieldEvent) => void;
     }[];
-    fields: { label: string; value: string }[];
+    fields: { label: string; value: string; onClick?: () => void }[];
     subFmt: string;
     ppnFmt: string;
     totalFmt: string;
@@ -289,7 +291,16 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                 >
                   {fld.label}
                 </div>
-                <div style={{ fontSize: 14, fontWeight: 500, color: '#1E293B' }}>{fld.value}</div>
+                {fld.onClick ? (
+                  <button
+                    onClick={fld.onClick}
+                    style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontSize: 14, fontWeight: 500, color: '#3B5BF6', fontFamily: "'JetBrains Mono',monospace", textAlign: 'left' }}
+                  >
+                    {fld.value}
+                  </button>
+                ) : (
+                  <div style={{ fontSize: 14, fontWeight: 500, color: '#1E293B' }}>{fld.value}</div>
+                )}
               </div>
             ))}
           </div>
@@ -376,6 +387,11 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
                       >
                         {l.code}
                       </div>
+                      {l.quoteDiff && (
+                        <span style={{ display: 'inline-block', marginTop: 4, fontSize: 11, fontWeight: 500, color: '#B45309', background: '#FFFBEB', border: '1px solid #FDE68A', borderRadius: 4, padding: '1px 6px' }}>
+                          {l.quoteDiff}
+                        </span>
+                      )}
                     </td>
                     <td data-label="Qty"
                       style={{

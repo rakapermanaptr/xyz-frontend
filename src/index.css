@@ -73,6 +73,9 @@ button {
   #do-print-doc,
   #do-print-doc * {
     visibility: visible !important;
+    /* Keep the logo block and table header shading on paper. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
   #do-print-doc {
     position: absolute !important;
@@ -86,6 +89,11 @@ button {
   }
   #do-print-toolbar {
     display: none !important;
+  }
+  /* The quotation fills an A4 sheet on screen; on paper @page sets the margins. */
+  .qt-print-doc {
+    min-height: 0 !important;
+    padding: 0 !important;
   }
 }
 @page {

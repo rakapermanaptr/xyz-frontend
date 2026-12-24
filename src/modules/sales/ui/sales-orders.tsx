@@ -49,6 +49,7 @@ import {
   soPermissions,
   soToForm,
   type SalesOrder,
+  type SoLine,
   type SoForm,
   type SoLineForm,
 } from '../domain/sales';
@@ -420,6 +421,7 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
         price: formatDecimal(l.price),
         disc: formatDecimal(l.disc) + '%',
         subtotal: formatDecimal(el ? soLineAmount(el).toString() : l.amount),
+        quoteDiff: so.quotation ? quoteDiff(l) : '',
         rowStyle: 'border-top:1px solid #F1F5F9;',
         editing,
         viewing: !editing,
@@ -443,7 +445,9 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
       { label: 'Jatuh Tempo', value: formatLocalDate(so.dueDate) },
       { label: 'Plafon Kredit', value: so.customer.creditLimit ? formatRupiah(so.customer.creditLimit) : 'Tanpa batas' },
       { label: 'Delivery Order', value: delivered.join(', ') || '—' },
-      { label: 'Dibuat oleh', value: so.createdBy ?? '—' },
+      so.quotation
+        ? { label: 'Dari Quotation', value: so.quotation.code + (so.quotation.revision > 0 ? ' · Rev.' + so.quotation.revision : ''), onClick: () => logic.navigate('qt_detail', { qtSelected: so.quotation!.code, qtRev: so.quotation!.revision }) }
+        : { label: 'Dibuat oleh', value: so.createdBy ?? '—' },
     ],
     subFmt: formatRupiah(totals ? totals.subtotal.toString() : so.subtotal),
     ppnFmt: formatRupiah(totals ? totals.vat.toString() : so.vat),
@@ -462,4 +466,15 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
       />
     </>
   );
+}
+
+/** Label for an SO line that no longer matches its quotation line (only on SOs made from a quotation). */
+function quoteDiff(l: SoLine): string {
+  if (!l.differsFromQuotation) return '';
+  if (!l.quoted) return 'tidak ada di quotation';
+  const parts: string[] = [];
+  if (Number(l.quoted.qty) !== Number(l.qty)) parts.push(`qty ${formatQty(l.quoted.qty)} → ${formatQty(l.qty)}`);
+  if (Number(l.quoted.price) !== Number(l.price)) parts.push(`harga ${formatDecimal(l.quoted.price)} → ${formatDecimal(l.price)}`);
+  if (Number(l.quoted.disc) !== Number(l.disc)) parts.push(`disc ${formatDecimal(l.quoted.disc)}% → ${formatDecimal(l.disc)}%`);
+  return 'beda dari quotation: ' + (parts.join(', ') || 'diubah');
 }
