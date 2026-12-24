@@ -9,7 +9,7 @@ export const ROLE_LABELS: Record<Role, string> = {
 };
 
 /** Branch codes; `ALL` is the cross-branch filter available to Manager and Admin. */
-export type BranchCode = 'JKT' | 'SBY' | 'BOD';
+export type BranchCode = 'BOD';
 export type BranchFilter = BranchCode | 'ALL';
 
 /** Manager and Admin see every branch and pick one; other roles are pinned to their own. */

@@ -262,8 +262,6 @@ export function FixedAssetNew({ v }: { v: FixedAssetNewVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="JKT">Jakarta</option>
-                  <option value="SBY">Surabaya</option>
                   <option value="BOD">Head Office (BOD)</option>
                 </select>
               </div>

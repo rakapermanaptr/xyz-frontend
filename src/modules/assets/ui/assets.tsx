@@ -300,7 +300,7 @@ function AssetFormView({ v, asset, onReload }: ViewProps & { asset: FixedAsset |
   const qc = useQueryClient();
   const feedback = useFeedback();
   const user = useSession(services.auth.session).user;
-  const [form, setForm] = useState<AssetForm>(() => (asset ? assetToForm(asset) : newAssetForm(localDateOf(new Date()), user?.branch ?? 'JKT')));
+  const [form, setForm] = useState<AssetForm>(() => (asset ? assetToForm(asset) : newAssetForm(localDateOf(new Date()), user?.branch ?? 'BOD')));
   const save = useSubmit(() => (asset ? assets.update(asset.code, form, asset.version) : assets.create(form)), {
     feedback,
     values: form,

@@ -5,7 +5,7 @@ import { sx } from '../../../shared/ui/styles';
 import { inboxAmount, type InboxEntry } from '../domain/approval';
 import { useApprovalCommand, useInbox } from './use-approval';
 
-const BRANCH_NAME: Record<string, string> = { JKT: 'Jakarta', SBY: 'Surabaya', BOD: 'Head Office' };
+const BRANCH_NAME: Record<string, string> = { BOD: 'Head Office' };
 
 /** Where a document opens: its detail page once its module uses the API, otherwise its list. */
 const ROUTE: Record<ApprovalDocType, { page: string; select?: string }> = {

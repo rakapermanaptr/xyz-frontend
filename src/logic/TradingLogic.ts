@@ -260,8 +260,8 @@ function editCrumbs(page: string, st: { userEditId: string; cnEditCode: string; 
   return null;
 }
 
-const BRANCH_NAME: Record<BranchFilter, string> = { ALL: 'Semua Branch', JKT: 'Jakarta', SBY: 'Surabaya', BOD: 'Head Office (BOD)' };
-const BRANCHES: BranchFilter[] = ['ALL', 'JKT', 'SBY', 'BOD'];
+const BRANCH_NAME: Record<BranchFilter, string> = { ALL: 'Semua Branch', BOD: 'Head Office (BOD)' };
+const BRANCHES: BranchFilter[] = ['ALL', 'BOD'];
 
 /** Seeded demo accounts for the login screen's quick pick (development builds only). */
 const DEMO_ACCOUNTS: { role: Role; name: string; email: string }[] = import.meta.env.DEV

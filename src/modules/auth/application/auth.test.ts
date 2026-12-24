@@ -64,19 +64,19 @@ describe('SessionStore', () => {
 
   it('pins Data Entry / SPV to their own branch and ignores setBranch for them', () => {
     const s = new SessionStore();
-    s.setSession('t', user({ role: 'spv', branch: 'JKT' }));
-    expect(s.getState().branch).toBe('JKT');
-    s.setBranch('SBY');
-    expect(s.getState().branch).toBe('JKT');
+    s.setSession('t', user({ role: 'spv', branch: 'BOD' }));
+    expect(s.getState().branch).toBe('BOD');
+    s.setBranch('ALL');
+    expect(s.getState().branch).toBe('BOD');
   });
 
   it('lets Manager/Admin pick a branch and keeps it across refreshes of the same user', () => {
     const s = new SessionStore();
     s.setSession('t', user());
     expect(s.getState().branch).toBe('ALL');
-    s.setBranch('SBY');
+    s.setBranch('BOD');
     s.setSession('t2', user());
-    expect(s.getState().branch).toBe('SBY');
+    expect(s.getState().branch).toBe('BOD');
     s.setSession('t3', user({ id: 'u-2' }));
     expect(s.getState().branch).toBe('ALL');
   });
@@ -88,9 +88,9 @@ describe('SessionStore', () => {
     s.setSession('t', user());
     s.updateUser(user({ access: { dashboard: 'view' } }));
     expect(s.getState().user?.access.dashboard).toBe('view');
-    s.setBranch('JKT');
-    s.updateUser(user({ role: 'spv', branch: 'SBY' }));
-    expect(s.getState().branch).toBe('SBY');
+    s.setBranch('ALL');
+    s.updateUser(user({ role: 'spv', branch: 'BOD' }));
+    expect(s.getState().branch).toBe('BOD');
   });
 });
 

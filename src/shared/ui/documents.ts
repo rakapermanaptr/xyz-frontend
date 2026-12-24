@@ -2,7 +2,7 @@ import { sx } from './styles';
 
 /** Rows per page of the document lists. */
 export const PAGE_SIZE = 20;
-export const BRANCH_NAME: Record<string, string> = { JKT: 'Jakarta', SBY: 'Surabaya', BOD: 'Head Office' };
+export const BRANCH_NAME: Record<string, string> = { BOD: 'Head Office' };
 
 /** Numeric input style of the legacy forms (red when invalid). */
 export function inp(bad: boolean, align: 'right' | 'left' = 'right'): string {

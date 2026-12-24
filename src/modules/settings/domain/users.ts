@@ -24,8 +24,6 @@ export interface RoleProfile {
 }
 
 export const BRANCH_OPTIONS = [
-  { value: 'JKT', label: 'Jakarta' },
-  { value: 'SBY', label: 'Surabaya' },
   { value: 'BOD', label: 'Head Office' },
 ] as const;
 
