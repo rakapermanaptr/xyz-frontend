@@ -21,10 +21,11 @@ import { sx } from '../../../shared/ui/styles';
 import { useSubmit } from '../../../shared/ui/use-submit';
 import { ApprovalActions, approvalSteps, lastRejection, logRows, RejectionNotice, stepRows, timeline, useApprovalCommand, useApprovalHistory } from '../../approval';
 import { useActiveCustomers, useActiveItems } from '../../master-data';
-import { addDays, QT_FILTERS, qtLabel, qtPermissions, qtProgressSteps, qtToForm, type QtForm, type Quotation } from '../domain/quotation';
+import { addDays, QT_FILTERS, qtLabel, qtPermissions, qtProgressSteps, qtToForm, type QtForm, type Quotation, type QuotationPrint as QuotationPrintData } from '../domain/quotation';
 import { approvable, soFormTotals, soLineAmount, type SoLineForm } from '../domain/sales';
 import { bannerOf, BRANCH_NAME, inp, PAGE_SIZE, statusPills, useSales } from './common';
 import { qtKeys, soKeys, stockKeys } from './keys';
+import { bundlingNote, usePrintBundling } from './print-bundling';
 
 const QT_PILLS = QT_FILTERS.map((key) => ({ key, label: statusBadge({ status: key }).label }));
 
@@ -431,6 +432,7 @@ function QtDetail({ v, qt, onBack }: ViewProps & { qt: Quotation; onBack: () => 
 
   const notices: { tone: 'warn' | 'danger' | 'info'; text: string; linkLabel?: string; onLink?: () => void }[] = [];
   if (!qt.isLatest) notices.push({ tone: 'info', text: `Anda melihat ${label} yang sudah direvisi (hanya baca).`, linkLabel: 'Buka revisi terbaru', onLink: () => openRev(null) });
+  if (bundlingNote(qt.lines)) notices.push({ tone: 'info', text: bundlingNote(qt.lines) });
   if (qt.status === 'expired') notices.push({ tone: 'warn', text: `Masa berlaku penawaran habis pada ${formatLocalDate(qt.validUntil)}. Buat revisi untuk memperpanjang, atau tandai kalah.` });
   if (qt.status === 'lost') notices.push({ tone: 'danger', text: 'Kalah: ' + qt.lostReason });
   if (qt.creditWarning) {
@@ -515,14 +517,30 @@ export function QuotationPrintOverlay({ v }: ViewProps) {
   const target = logic.state.qtPrint;
   const doc = useQuery({ queryKey: qtKeys.print(target?.code ?? '', target?.rev ?? null), queryFn: () => sales.printQuotation(target!.code, target!.rev ?? undefined), enabled: !!target });
   if (!target || !doc.data) return null;
-  const p = doc.data;
+  return <QtPrint key={`${target.code}:${target.rev}`} v={v} p={doc.data} onSaved={async () => void (await doc.refetch({ throwOnError: true }))} />;
+}
+
+function QtPrint({ v, p, onSaved }: ViewProps & { p: QuotationPrintData; onSaved: () => Promise<void> }) {
+  const { logic } = useApp();
+  const sales = useSales();
+  const qc = useQueryClient();
+  const actor = useActor();
+  const can = useCan();
+  const canEdit = !!actor && can('quotation', 'edit') && qtPermissions(p, actor, { canCreateSo: false }).layout;
+  const bundling = usePrintBundling(p.lines, canEdit, async (layout) => {
+    await sales.setQuotationLayout(p.code, layout);
+    void qc.invalidateQueries({ queryKey: qtKeys.all, refetchType: 'active' });
+    await onSaved();
+  });
   const address = [p.customer.address, p.customer.city].filter(Boolean).join(', ');
   return (
     <QuotationPrint
       v={{
         ...v,
         closeQtPrint: () => logic.setState({ qtPrint: null }),
-        doPrintNow: () => window.print(),
+        doPrintNow: () => void bundling.print(),
+        openBundling: bundling.openPanel,
+        bundlePanel: bundling.panel,
         qtPrintDoc: {
           code: p.code,
           revLabel: p.revision > 0 ? 'Rev.' + p.revision : '',
@@ -533,14 +551,14 @@ export function QuotationPrintOverlay({ v }: ViewProps) {
           // Customer PIC is the customer's contact person ("Up."); the sender signs as the quotation's author.
           sales: p.createdBy || '—',
           branch: BRANCH_NAME[p.branch] ?? p.branch,
-          lines: p.lines.map((l, i) => ({
+          lines: bundling.rows.map((l, i) => ({
             no: i + 1,
             name: l.itemName,
             code: l.itemCode,
             qty: formatQty(l.qty),
             uom: l.uom,
-            price: formatDecimal(l.price),
-            disc: formatDecimal(l.disc) + '%',
+            price: l.price === null ? '–' : formatDecimal(l.price),
+            disc: l.disc === null ? '–' : formatDecimal(l.disc) + '%',
             amount: formatDecimal(l.amount),
           })),
           subFmt: formatRupiah(p.subtotal),

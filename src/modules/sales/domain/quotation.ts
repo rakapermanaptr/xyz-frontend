@@ -36,6 +36,8 @@ export interface QtLine {
   /** Discount percent. */
   disc: string;
   amount: string;
+  /** PDF only: code of the item this line is bundled into. */
+  printParent?: string | null;
   /** On hand − reserved in the branch warehouse; information only (a quotation reserves nothing). */
   stockAvailable: string;
 }
@@ -186,6 +188,8 @@ export function qtPermissions(q: Quotation, actor: Actor, opts: { canCreateSo: b
     revise: de && [...OPEN, 'accepted'].includes(s),
     convert: de && s === 'accepted' && opts.canCreateSo,
     print: q.approvalStatus === 'approved',
+    /** Bundling of the PDF; allowed in every status after approval because the numbers do not change. */
+    layout: de && q.approvalStatus === 'approved',
   };
 }
 

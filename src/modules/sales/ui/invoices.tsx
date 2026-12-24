@@ -10,6 +10,7 @@ import { SettleArModal } from '../../../components/overlays/SettleArModal';
 import { InvoiceDetail } from '../../../pages/sales/InvoiceDetail';
 import { InvoiceList } from '../../../pages/sales/InvoiceList';
 import { InvoiceNew } from '../../../pages/sales/InvoiceNew';
+import { notice } from '../../../pages/sales/qt-styles';
 import { userMessage } from '../../../shared/application';
 import {
   addDays,
@@ -45,9 +46,10 @@ import {
   useApprovalHistory,
 } from '../../approval';
 import { useActiveCustomers, useCashBankAccounts } from '../../master-data';
-import { approvable, INV_FILTERS, invPaymentSteps, invPermissions, type Invoice } from '../domain/sales';
+import { approvable, INV_FILTERS, invPaymentSteps, invPermissions, type Invoice, type InvoicePrint as InvoicePrintData } from '../domain/sales';
 import { BRANCH_NAME, PAGE_SIZE, statusPills, useSales } from './common';
 import { doKeys, invKeys } from './keys';
+import { bundlingNote, usePrintBundling } from './print-bundling';
 
 const INV_PILLS = INV_FILTERS.map((key) => ({ key, label: key === 'issued' ? 'Outstanding' : statusBadge({ status: key }).label }));
 
@@ -264,7 +266,7 @@ function InvDetail({ v, inv, onBack, onReload }: ViewProps & { inv: Invoice; onB
     refetch: onReload,
   });
 
-  const perms = actor ? invPermissions(inv, actor) : { pay: false, cancel: false };
+  const perms = actor ? invPermissions(inv, actor) : { pay: false, cancel: false, layout: false };
   const acts: ApprovalAction[] = actor ? allowedActions(approvable('INV', inv), actor) : [];
   const doc = { type: 'INV' as const, code: inv.code, status: inv.approvalStatus };
   const events = history.data ?? [];
@@ -311,7 +313,20 @@ function InvDetail({ v, inv, onBack, onReload }: ViewProps & { inv: Invoice; onB
         <ApprovalActions actions={acts} onAction={(a) => approval.open(doc, a)} approveLabel="Setujui (SPV)" disabled={approval.busy} />
       </>
     ),
-    notice: <RejectionNotice rejection={inv.approvalStatus === 'rejected' ? lastRejection(events) : null} />,
+    notice: (
+      <>
+        <RejectionNotice rejection={inv.approvalStatus === 'rejected' ? lastRejection(events) : null} />
+        {bundlingNote(inv.lines) && <div style={notice('info')}>{bundlingNote(inv.lines)}</div>}
+        {inv.status !== 'cancelled' &&
+          inv.lines
+            .filter((l) => l.absentPrintParent)
+            .map((l) => (
+              <div key={l.id} style={notice('warn')}>
+                {l.itemName} akan tampil di PDF: di quotation item ini digabung ke {l.absentPrintParent}, yang tidak ada di invoice ini. Atur lewat Cetak Invoice.
+              </div>
+            ))}
+      </>
+    ),
     history: <ApprovalHistory entries={timeline(events, { by: inv.createdBy, date: inv.date, at: inv.createdAt })} loading={history.isLoading} />,
     steps: stepRows(approved ? invPaymentSteps(inv.status) : approvalSteps('INV', inv.approvalStatus)),
     lines: inv.lines.map((l) => ({
@@ -436,7 +451,21 @@ export function InvoicePrintOverlay({ v }: ViewProps) {
   const code = logic.state.invPrint;
   const doc = useQuery({ queryKey: invKeys.print(code ?? ''), queryFn: () => sales.printInvoice(code!), enabled: !!code });
   if (!code || !doc.data) return null;
-  const p = doc.data;
+  return <InvPrint key={code} v={v} p={doc.data} onSaved={async () => void (await doc.refetch({ throwOnError: true }))} />;
+}
+
+function InvPrint({ v, p, onSaved }: ViewProps & { p: InvoicePrintData; onSaved: () => Promise<void> }) {
+  const { logic } = useApp();
+  const sales = useSales();
+  const qc = useQueryClient();
+  const actor = useActor();
+  const can = useCan();
+  const canEdit = !!actor && can('invoice_ap', 'edit') && invPermissions(p, actor).layout;
+  const bundling = usePrintBundling(p.lines, canEdit, async (layout) => {
+    await sales.setInvoiceLayout(p.code, layout);
+    void qc.invalidateQueries({ queryKey: invKeys.all, refetchType: 'active' });
+    await onSaved();
+  });
   const settled = !Money.of(p.remaining).isPositive();
   const stamp = p.status === 'cancelled' ? '#94A3B8' : settled ? '#16A34A' : '#DC2626';
   return (
@@ -444,7 +473,9 @@ export function InvoicePrintOverlay({ v }: ViewProps) {
       v={{
         ...v,
         closeInvPrint: () => logic.setState({ invPrint: null }),
-        doPrintNow: () => window.print(),
+        doPrintNow: () => void bundling.print(),
+        openBundling: bundling.openPanel,
+        bundlePanel: bundling.panel,
         invPrintDoc: {
           code: p.code,
           custName: p.customer.name,
@@ -466,13 +497,13 @@ export function InvoicePrintOverlay({ v }: ViewProps) {
             'display:inline-block; font-size:13px; font-weight:600; padding:6px 16px; border:2px solid ' +
             stamp + '; color:' + stamp + '; border-radius:6px; transform:rotate(-7deg);',
           stampText: p.status === 'cancelled' ? 'BATAL' : settled ? 'LUNAS' : 'BELUM LUNAS',
-          lines: p.lines.map((l, i) => ({
+          lines: bundling.rows.map((l, i) => ({
             no: i + 1,
             name: l.itemName,
             code: l.itemCode,
             qty: formatQty(l.qty),
-            price: formatDecimal(l.price),
-            disc: formatDecimal(l.disc) + '%',
+            price: l.price === null ? '–' : formatDecimal(l.price),
+            disc: l.disc === null ? '–' : formatDecimal(l.disc) + '%',
             subtotal: formatDecimal(l.amount),
           })),
         },

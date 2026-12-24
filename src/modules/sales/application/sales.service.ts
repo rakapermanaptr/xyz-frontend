@@ -14,6 +14,7 @@ import {
   type SoForm,
 } from '../domain/sales';
 import { qtPayload, validateQtForm, type QtForm } from '../domain/quotation';
+import { layoutPayload, type PrintLayout } from '../domain/print-bundle';
 import type { SalesRepository } from './ports';
 
 /** Local validation failure, shaped like the API's 400 so the UI handles both the same way. */
@@ -101,6 +102,10 @@ export class SalesService {
   }
   printQuotation(code: string, revision?: number) {
     return this.repo.printQuotation(code, revision);
+  }
+  /** Items bundled on the PDF; the quotation itself does not change. */
+  setQuotationLayout(code: string, layout: PrintLayout) {
+    return this.repo.setQuotationLayout(code, layoutPayload(layout));
   }
 
   // ----- Sales Order -----
@@ -193,6 +198,9 @@ export class SalesService {
   }
   printInvoice(code: string) {
     return this.repo.printInvoice(code);
+  }
+  setInvoiceLayout(code: string, layout: PrintLayout) {
+    return this.repo.setInvoiceLayout(code, layoutPayload(layout));
   }
   async countInvoices(q: ListQuery): Promise<number> {
     return (await this.repo.listInvoices({ ...q, page: 1, pageSize: 1 })).meta.total;

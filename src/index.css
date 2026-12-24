@@ -87,7 +87,8 @@ button {
     box-shadow: none !important;
     margin: 0 !important;
   }
-  #do-print-toolbar {
+  #do-print-toolbar,
+  .print-panel {
     display: none !important;
   }
   /* The quotation fills an A4 sheet on screen; on paper @page sets the margins. */

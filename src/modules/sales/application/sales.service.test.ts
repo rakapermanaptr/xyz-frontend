@@ -63,6 +63,15 @@ class FakeRepo implements SalesRepository {
   async printQuotation(code: string) {
     return { code, document: 'PENAWARAN HARGA' } as never;
   }
+  layouts: unknown[] = [];
+  async setQuotationLayout(code: string, body: object) {
+    this.layouts.push([code, body]);
+    return this.getQuotation(code);
+  }
+  async setInvoiceLayout(code: string, body: object) {
+    this.layouts.push([code, body]);
+    return this.getInvoice(code);
+  }
   async convertQuotation(code: string) {
     this.qtCalls.push(`convert:${code}`);
     return { code, soCode: 'SO-9' };
@@ -279,6 +288,15 @@ describe('invoices', () => {
     await service.payInvoice('INV-1', pay, '1000').catch(() => {});
     await service.payInvoice('INV-1', { ...pay, amount: '400' }, '1000');
     expect(repo.payments.map((p) => p.key)).toEqual(['key-1', 'key-2']);
+  });
+
+  it('sends the PDF bundling of a quotation and an invoice', async () => {
+    const layout = { parents: ['A'], hidden: { B: 'A' } };
+    await service.setInvoiceLayout('INV-1', layout);
+    const { code } = await repo.createQuotation({} as never);
+    await service.setQuotationLayout(code, layout);
+    const body = { bundles: [{ itemCode: 'B', parentCode: 'A' }] };
+    expect(repo.layouts).toEqual([['INV-1', body], [code, body]]);
   });
 
   it('reads, counts, prints, cancels, lists billable DOs and reports aging', async () => {

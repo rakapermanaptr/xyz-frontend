@@ -1,5 +1,7 @@
 import { css } from '../../lib/css';
 import { useFitScale } from '../../shared/ui/breakpoints';
+import { PANEL_SPACE, useBundlePanelDocked } from './bundle-panel-layout';
+import { PrintBundlePanel, type PrintBundlePanelVals } from './PrintBundlePanel';
 
 export interface InvoicePrintVals {
   invPrintDoc: {
@@ -33,10 +35,13 @@ export interface InvoicePrintVals {
   } | null;
   closeInvPrint: () => void;
   doPrintNow: () => void;
+  openBundling?: () => void;
+  bundlePanel: PrintBundlePanelVals | null;
 }
 
 export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
-  const scale = useFitScale(794);
+  const docked = useBundlePanelDocked(!!v.bundlePanel);
+  const scale = useFitScale(794, docked ? 24 + PANEL_SPACE : 24);
   if (!v.invPrintDoc) return null;
   return (
     <div
@@ -47,7 +52,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
         background: 'rgba(15,28,46,.55)',
         zIndex: 130,
         overflowY: 'auto',
-        padding: '32px 0',
+        padding: docked ? `32px ${PANEL_SPACE}px 32px 0` : '32px 0',
         animation: 'xyzfade .14s cubic-bezier(.22,1,.36,1)',
       }}
     >
@@ -67,6 +72,24 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
       >
         <span style={{ color: '#E2E8F0', fontSize: 13, fontWeight: 500 }}>Pratinjau Cetak Invoice · A4</span>
         <div style={{ display: 'flex', gap: 10 }}>
+          {v.openBundling && (
+            <button
+              onClick={v.openBundling}
+              style={{
+                background: 'rgba(255,255,255,.14)',
+                color: '#fff',
+                border: '1px solid rgba(255,255,255,.22)',
+                borderRadius: 8,
+                padding: '8px 16px',
+                fontFamily: 'inherit',
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Atur Bundling
+            </button>
+          )}
           <button
             onClick={v.closeInvPrint}
             style={{
@@ -101,6 +124,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
           </button>
         </div>
       </div>
+      {v.bundlePanel && <PrintBundlePanel v={v.bundlePanel} docked={docked} />}
       <div
         id="do-print-doc"
         style={{

@@ -929,7 +929,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Settle AP (parsial/penuh): Dr Hutang Usaha / Cr Kas-Bank */
+        /** Settle AP (parsial/penuh): Dr Hutang Usaha / Cr Kas-Bank; AP valas ± Laba/Rugi Selisih Kurs */
         post: operations["PurchasingController_pay"];
         delete?: never;
         options?: never;
@@ -946,6 +946,175 @@ export interface paths {
         };
         get: operations["PurchasingController_apAging"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/defaults": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Default form Quotation baru: masa berlaku (hari) dan syarat & ketentuan */
+        get: operations["SalesController_qtDefaults"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["SalesController_listQt"];
+        put?: never;
+        post: operations["SalesController_createQt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Detail Quotation: revisi terbaru, atau ?rev=N untuk revisi tertentu */
+        get: operations["SalesController_getQt"];
+        put: operations["SalesController_updateQt"];
+        post?: never;
+        delete: operations["SalesController_deleteQt"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}/send": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Tandai Quotation sudah dikirim ke customer */
+        post: operations["SalesController_sendQt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Customer menyetujui penawaran (dalam masa berlaku) */
+        post: operations["SalesController_acceptQt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}/lose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Customer menolak penawaran; alasan wajib */
+        post: operations["SalesController_loseQt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}/revise": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Buat revisi baru (Draft); revisi sekarang menjadi Direvisi */
+        post: operations["SalesController_reviseQt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}/convert": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Buat Sales Order Draft dari Quotation yang diterima customer */
+        post: operations["SalesController_convertQt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}/print": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Data cetak surat penawaran harga */
+        get: operations["SalesController_printQt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quotations/{code}/print-layout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Bundling item di PDF Quotation (mengganti seluruh pengaturan); angka dokumen tidak berubah */
+        put: operations["SalesController_layoutQt"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1207,6 +1376,23 @@ export interface paths {
         /** Data cetak invoice */
         get: operations["SalesController_printInv"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{code}/print-layout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Bundling item di PDF Invoice (mengganti seluruh pengaturan); angka dokumen tidak berubah */
+        put: operations["SalesController_layoutInv"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1649,6 +1835,10 @@ export interface components {
             date?: string;
             term?: string | number;
             note?: string;
+            /** @enum {string} */
+            currency?: "IDR" | "USD" | "SGD" | "CNY" | "EUR";
+            exchangeRate?: string[];
+            vatIncluded?: boolean;
             lines: {
                 itemCode: string;
                 qty: string | number;
@@ -1661,6 +1851,7 @@ export interface components {
             warehouseId?: string;
             date?: string;
             note?: string;
+            exchangeRate?: string[];
             lines: {
                 /** Format: uuid */
                 poLineId: string;
@@ -1685,6 +1876,32 @@ export interface components {
             method: "Transfer Bank" | "Cek / Giro" | "Tunai" | "Virtual Account";
             reference?: string;
             bankAccountCode: string;
+        };
+        QtDto: {
+            customerCode: string;
+            branch?: string;
+            date?: string;
+            validUntil?: string;
+            pic?: string;
+            term?: string | number;
+            terms?: string;
+            note?: string;
+            lines: {
+                itemCode: string;
+                qty: string | number;
+                price?: string | number;
+                disc?: string | number;
+            }[];
+            version?: number;
+        };
+        LoseDto: {
+            reason: string;
+        };
+        PrintLayoutDto: {
+            bundles: {
+                itemCode: string;
+                parentCode: string;
+            }[];
         };
         SoDto: {
             customerCode: string;
@@ -3492,6 +3709,277 @@ export interface operations {
             };
         };
     };
+    SalesController_qtDefaults: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_listQt: {
+        parameters: {
+            query?: {
+                q?: string;
+                status?: string;
+                branch?: string;
+                dateFrom?: string;
+                dateTo?: string;
+                page?: number;
+                pageSize?: number;
+                sort?: string;
+                customer?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_createQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QtDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_getQt: {
+        parameters: {
+            query?: {
+                rev?: number;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_updateQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QtDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_deleteQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_sendQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_acceptQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_loseQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoseDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_reviseQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_convertQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_printQt: {
+        parameters: {
+            query?: {
+                rev?: number;
+            };
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    SalesController_layoutQt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrintLayoutDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     SalesController_listSo: {
         parameters: {
             query?: {
@@ -3938,6 +4426,29 @@ export interface operations {
             };
         };
     };
+    SalesController_layoutInv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PrintLayoutDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     SalesController_arAging: {
         parameters: {
             query?: {
@@ -4238,7 +4749,7 @@ export interface operations {
     ApprovalController_getInbox: {
         parameters: {
             query?: {
-                type?: "PO" | "SO" | "AP" | "INV" | "JV" | "OPN" | "SCR";
+                type?: "PO" | "SO" | "AP" | "INV" | "JV" | "OPN" | "SCR" | "QT";
             };
             header?: never;
             path?: never;

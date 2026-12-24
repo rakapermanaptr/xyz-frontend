@@ -19,6 +19,7 @@ import type {
   SoStatus,
   soPayload,
 } from '../domain/sales';
+import type { layoutPayload } from '../domain/print-bundle';
 import type { qtPayload, Quotation, QuotationDefaults, QuotationPrint, QuotationRow } from '../domain/quotation';
 
 export type QtBody = ReturnType<typeof qtPayload>;
@@ -49,6 +50,7 @@ export interface SalesRepository {
   loseQuotation(code: string, reason: string): Promise<Quotation>;
   convertQuotation(code: string): Promise<{ code: string; soCode: string }>;
   printQuotation(code: string, revision?: number): Promise<QuotationPrint>;
+  setQuotationLayout(code: string, body: ReturnType<typeof layoutPayload>): Promise<Quotation>;
 
   listSalesOrders(q: ListQuery): Promise<Page<SalesOrderRow>>;
   getSalesOrder(code: string): Promise<SalesOrder>;
@@ -70,6 +72,7 @@ export interface SalesRepository {
   listInvoices(q: ListQuery): Promise<Page<InvoiceRow>>;
   getInvoice(code: string): Promise<Invoice>;
   printInvoice(code: string): Promise<InvoicePrint>;
+  setInvoiceLayout(code: string, body: ReturnType<typeof layoutPayload>): Promise<Invoice>;
   billableDeliveryOrders(q: { customer?: string; branch?: string }): Promise<BillableDo[]>;
   createInvoice(body: InvoiceBody): Promise<Invoice>;
   payInvoice(code: string, body: PaymentBody, idempotencyKey: string): Promise<InvPaymentResult>;

@@ -421,6 +421,10 @@ export interface InvoiceLine {
   price: string;
   disc: string;
   amount: string;
+  /** PDF only: code of the item this line is bundled into. */
+  printParent?: string | null;
+  /** Name of the quotation's bundle parent when it is not on this invoice. */
+  absentPrintParent?: string | null;
 }
 
 export interface InvoicePayment {
@@ -485,6 +489,8 @@ export function invPermissions(inv: Pick<Invoice, 'status' | 'approvalStatus' | 
   const cancelByRole = isPosted(inv.status) ? isCreator(doc, actor) || actor.role === 'manager' : canEdit(doc, actor);
   return {
     pay: inv.status === 'issued' || inv.status === 'partial',
+    /** Bundling of the PDF. */
+    layout: actor.role === 'data_entry' && inv.status !== 'cancelled',
     /** Without payments or credit notes; a posted invoice's journal is reversed and its DO billable again. */
     cancel: inv.status !== 'cancelled' && inv.status !== 'waiting_spv' && untouched && cancelByRole,
   };

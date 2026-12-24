@@ -1,6 +1,7 @@
 import type { HttpPort, ListQuery, Page } from '../../../shared/application';
 import type { AgingReport } from '../../../shared/domain';
 import type { DoBody, InvoiceBody, PaymentBody, QtBody, SalesRepository, ShippingBody, SoBody } from '../application/ports';
+import type { layoutPayload } from '../domain/print-bundle';
 import type { Quotation, QuotationDefaults, QuotationPrint, QuotationRow } from '../domain/quotation';
 import type {
   BillableDo,
@@ -61,6 +62,10 @@ export class HttpSalesRepository implements SalesRepository {
     return this.http.get<QuotationPrint>(`/quotations/${enc(code)}/print`, revision !== undefined ? { query: { rev: revision } } : undefined);
   }
 
+  setQuotationLayout(code: string, body: ReturnType<typeof layoutPayload>) {
+    return this.http.put<Quotation>(`/quotations/${enc(code)}/print-layout`, { body });
+  }
+
   listSalesOrders(q: ListQuery) {
     return this.http.get<Page<SalesOrderRow>>('/sales-orders', { query: q });
   }
@@ -113,6 +118,9 @@ export class HttpSalesRepository implements SalesRepository {
   }
   printInvoice(code: string) {
     return this.http.get<InvoicePrint>(`/invoices/${enc(code)}/print`);
+  }
+  setInvoiceLayout(code: string, body: ReturnType<typeof layoutPayload>) {
+    return this.http.put<Invoice>(`/invoices/${enc(code)}/print-layout`, { body });
   }
   async billableDeliveryOrders(q: { customer?: string; branch?: string }) {
     return (await this.http.get<{ data: BillableDo[] }>('/invoices/billable-dos', { query: q })).data;

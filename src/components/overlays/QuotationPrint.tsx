@@ -1,5 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useFitScale } from '../../shared/ui/breakpoints';
+import { PANEL_SPACE, useBundlePanelDocked } from './bundle-panel-layout';
+import { PrintBundlePanel, type PrintBundlePanelVals } from './PrintBundlePanel';
 
 export interface QuotationPrintVals {
   qtPrintDoc: {
@@ -24,6 +26,8 @@ export interface QuotationPrintVals {
   } | null;
   closeQtPrint: () => void;
   doPrintNow: () => void;
+  openBundling?: () => void;
+  bundlePanel: PrintBundlePanelVals | null;
 }
 
 const MONO = "'JetBrains Mono',monospace";
@@ -46,7 +50,8 @@ const btn: CSSProperties = { color: '#fff', borderRadius: 8, padding: '8px 16px'
 
 /** A4 surat penawaran harga, same look as the invoice print (prints only the document). */
 export function QuotationPrint({ v }: { v: QuotationPrintVals }) {
-  const scale = useFitScale(794);
+  const docked = useBundlePanelDocked(!!v.bundlePanel);
+  const scale = useFitScale(794, docked ? 24 + PANEL_SPACE : 24);
   const d = v.qtPrintDoc;
   if (!d) return null;
   const info: [string, string, CSSProperties?][] = [
@@ -58,10 +63,15 @@ export function QuotationPrint({ v }: { v: QuotationPrintVals }) {
     ['Cabang', d.branch],
   ];
   return (
-    <div id="do-print-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(15,28,46,.55)', zIndex: 130, overflowY: 'auto', padding: '32px 0', animation: 'xyzfade .14s cubic-bezier(.22,1,.36,1)' }}>
+    <div id="do-print-overlay" style={{ position: 'fixed', inset: 0, background: 'rgba(15,28,46,.55)', zIndex: 130, overflowY: 'auto', padding: docked ? `32px ${PANEL_SPACE}px 32px 0` : '32px 0', animation: 'xyzfade .14s cubic-bezier(.22,1,.36,1)' }}>
       <div id="do-print-toolbar" className="print-toolbar" style={{ position: 'sticky', top: 0, display: 'flex', alignItems: 'center', justifyContent: 'space-between', maxWidth: 794, margin: '0 auto 16px', padding: '0 4px' }}>
         <span style={{ color: '#E2E8F0', fontSize: 13, fontWeight: 500 }}>Pratinjau Cetak Quotation · A4</span>
         <div style={{ display: 'flex', gap: 10 }}>
+          {v.openBundling && (
+            <button onClick={v.openBundling} style={{ ...btn, background: 'rgba(255,255,255,.14)', border: '1px solid rgba(255,255,255,.22)' }}>
+              Atur Bundling
+            </button>
+          )}
           <button onClick={v.closeQtPrint} style={{ ...btn, background: 'rgba(255,255,255,.14)', border: '1px solid rgba(255,255,255,.22)' }}>
             Tutup
           </button>
@@ -70,6 +80,7 @@ export function QuotationPrint({ v }: { v: QuotationPrintVals }) {
           </button>
         </div>
       </div>
+      {v.bundlePanel && <PrintBundlePanel v={v.bundlePanel} docked={docked} />}
       <div id="do-print-doc" className="qt-print-doc" style={{ width: 794, zoom: scale, minHeight: 1123, margin: '0 auto', background: '#fff', boxShadow: '0 24px 60px rgba(15,28,46,.3)', padding: '48px 56px 40px', boxSizing: 'border-box', color: '#1E293B', position: 'relative', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', borderBottom: '2px solid #0F1C2E', paddingBottom: 18 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>

@@ -101,7 +101,7 @@ describe('Quotation permissions', () => {
 
   it('revisi lama hanya baca', () => {
     const old = qt({ status: 'superseded', approvalStatus: 'approved', isLatest: false });
-    expect(qtPermissions(old, sari, opts)).toEqual({ edit: false, delete: false, send: false, accept: false, lose: false, revise: false, convert: false, print: true });
+    expect(qtPermissions(old, sari, opts)).toEqual({ edit: false, delete: false, send: false, accept: false, lose: false, revise: false, convert: false, print: true, layout: false });
   });
 
   it('step bar penjualan', () => {
