@@ -31,6 +31,13 @@ const BADGES: Record<string, Omit<StatusBadge, 'label'> & { label: string }> = {
   closed: { label: 'Ditutup', bg: '#E2E8F0', fg: '#475569' },
   cancelled: { label: 'Dibatalkan', bg: '#F1F5F9', fg: '#94A3B8' },
   void: { label: 'Dibatalkan', bg: '#F1F5F9', fg: '#94A3B8' },
+  // quotation
+  sent: { label: 'Terkirim', bg: '#DBEAFE', fg: '#1D4ED8' },
+  accepted: { label: 'Diterima', bg: '#DCFCE7', fg: '#15803D' },
+  converted: { label: 'Jadi SO', bg: '#E0E7FF', fg: '#4338CA' },
+  lost: { label: 'Kalah', bg: '#FEE2E2', fg: '#B91C1C' },
+  expired: { label: 'Kedaluwarsa', bg: '#FFEDD5', fg: '#C2410C' },
+  superseded: { label: 'Direvisi', bg: '#F1F5F9', fg: '#64748B' },
   active: { label: 'Aktif', bg: '#DCFCE7', fg: '#15803D' },
   inactive: { label: 'Nonaktif', bg: '#F1F5F9', fg: '#94A3B8' },
 };

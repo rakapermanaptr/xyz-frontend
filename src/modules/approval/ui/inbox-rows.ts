@@ -11,6 +11,7 @@ const BRANCH_NAME: Record<string, string> = { JKT: 'Jakarta', SBY: 'Surabaya', B
 const ROUTE: Record<ApprovalDocType, { page: string; select?: string }> = {
   PO: { page: 'po_detail', select: 'poSelected' },
   AP: { page: 'ap_detail', select: 'apSelected' },
+  QT: { page: 'qt_detail', select: 'qtSelected' },
   SO: { page: 'so_detail', select: 'soSelected' },
   INV: { page: 'ar_detail', select: 'arSelected' },
   JV: { page: 'jurnal_detail', select: 'jeSelected' },

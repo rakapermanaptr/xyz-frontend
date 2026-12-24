@@ -13,6 +13,7 @@ import {
   type FieldErrors,
   type SoForm,
 } from '../domain/sales';
+import { qtPayload, validateQtForm, type QtForm } from '../domain/quotation';
 import type { SalesRepository } from './ports';
 
 /** Local validation failure, shaped like the API's 400 so the UI handles both the same way. */
@@ -54,6 +55,49 @@ export class SalesService {
     let i = this.intents.get(id);
     if (!i) this.intents.set(id, (i = this.newIntent()));
     return i;
+  }
+
+  // ----- Quotation -----
+  quotationDefaults() {
+    return this.repo.quotationDefaults();
+  }
+  listQuotations(q: ListQuery) {
+    return this.repo.listQuotations(q);
+  }
+  getQuotation(code: string, revision?: number) {
+    return this.repo.getQuotation(code, revision);
+  }
+  async countQuotations(q: ListQuery): Promise<number> {
+    return (await this.repo.listQuotations({ ...q, page: 1, pageSize: 1 })).meta.total;
+  }
+  async createQuotation(form: QtForm) {
+    assertValid(validateQtForm(form));
+    return this.repo.createQuotation(qtPayload(form));
+  }
+  async updateQuotation(code: string, form: QtForm, version: number) {
+    assertValid(validateQtForm(form));
+    return this.repo.updateQuotation(code, qtPayload(form, version), version);
+  }
+  deleteQuotation(code: string) {
+    return this.repo.deleteQuotation(code);
+  }
+  sendQuotation(code: string) {
+    return this.repo.quotationAction(code, 'send');
+  }
+  acceptQuotation(code: string) {
+    return this.repo.quotationAction(code, 'accept');
+  }
+  reviseQuotation(code: string) {
+    return this.repo.quotationAction(code, 'revise');
+  }
+  /** Reason of a lost deal: at least 10 characters, like approval notes. */
+  async loseQuotation(code: string, reason: string) {
+    const r = reason.trim();
+    if (r.length < 10) assertValid({ reason: 'Alasan minimal 10 karakter' });
+    return this.repo.loseQuotation(code, r);
+  }
+  convertQuotation(code: string) {
+    return this.repo.convertQuotation(code);
   }
 
   // ----- Sales Order -----

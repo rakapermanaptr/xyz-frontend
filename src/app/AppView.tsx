@@ -39,6 +39,9 @@ import {
   InvoiceListPage,
   InvoiceNewPage,
   InvoicePrintOverlay,
+  QuotationDetailPage,
+  QuotationFormPage,
+  QuotationListPage,
   SalesOrderDetailPage,
   SalesOrderListPage,
   SalesOrderNewPage,
@@ -125,6 +128,10 @@ export function AppView({ v: base }: ViewProps) {
           {v.isGrnDetail && <GoodsReceiptDetailPage v={v} />}
           {/* GRN — BUAT */}
           {v.isGrnNew && <GoodsReceiptNewPage v={v} />}
+          {/* QUOTATION */}
+          {v.isQtList && <QuotationListPage v={v} />}
+          {v.isQtDetail && <QuotationDetailPage v={v} />}
+          {v.isQtNew && <QuotationFormPage v={v} />}
           {/* SALES ORDER — DAFTAR */}
           {v.isSoList && <SalesOrderListPage v={v} />}
           {/* SALES ORDER — DETAIL */}

@@ -1,14 +1,14 @@
 import type { Role } from './role';
 
 /** Document types that run through the approval engine. */
-export type ApprovalDocType = 'PO' | 'SO' | 'AP' | 'INV' | 'JV' | 'OPN' | 'SCR';
+export type ApprovalDocType = 'PO' | 'SO' | 'AP' | 'INV' | 'JV' | 'OPN' | 'SCR' | 'QT';
 export type ApprovalStatus = 'draft' | 'waiting_spv' | 'waiting_manager' | 'approved' | 'rejected';
 export type ApprovalAction = 'submit' | 'approve' | 'reject' | 'resubmit';
 
 export const MIN_NOTE_LENGTH = 10;
 
-/** PO, SO, AP and manual journals need SPV → Manager; Invoice, Opname, Scrap finish at SPV. */
-export const APPROVAL_LEVELS: Record<ApprovalDocType, 1 | 2> = { PO: 2, SO: 2, AP: 2, JV: 2, INV: 1, OPN: 1, SCR: 1 };
+/** PO, SO, AP and manual journals need SPV → Manager; Invoice, Opname, Scrap and Quotation finish at SPV. */
+export const APPROVAL_LEVELS: Record<ApprovalDocType, 1 | 2> = { PO: 2, SO: 2, AP: 2, JV: 2, INV: 1, OPN: 1, SCR: 1, QT: 1 };
 
 /** API path segment of each document type for the generic approval endpoints. */
 export const APPROVAL_RESOURCE: Record<ApprovalDocType, string> = {
@@ -19,6 +19,7 @@ export const APPROVAL_RESOURCE: Record<ApprovalDocType, string> = {
   JV: 'journals',
   OPN: 'stock-opnames',
   SCR: 'scraps',
+  QT: 'quotations',
 };
 
 export const APPROVAL_DOC_LABELS: Record<ApprovalDocType, string> = {
@@ -29,6 +30,7 @@ export const APPROVAL_DOC_LABELS: Record<ApprovalDocType, string> = {
   JV: 'Jurnal Entry',
   OPN: 'Stock Opname',
   SCR: 'Scrap',
+  QT: 'Quotation',
 };
 
 export interface Actor {

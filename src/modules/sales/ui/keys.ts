@@ -27,3 +27,10 @@ export const invKeys = {
 };
 /** Stock changes on approval (reservation), dispatch and cancel. */
 export const stockKeys = { available: ['stock', 'available'] as const };
+export const qtKeys = {
+  all: ['quotations'] as const,
+  defaults: ['quotations', 'defaults'] as const,
+  list: (q: object) => ['quotations', 'list', q] as const,
+  counts: (q: object) => ['quotations', 'counts', q] as const,
+  detail: (code: string, rev: number | null = null) => ['quotations', 'detail', code, rev ?? 'latest'] as const,
+};

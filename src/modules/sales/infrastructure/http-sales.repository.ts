@@ -1,6 +1,7 @@
 import type { HttpPort, ListQuery, Page } from '../../../shared/application';
 import type { AgingReport } from '../../../shared/domain';
-import type { DoBody, InvoiceBody, PaymentBody, SalesRepository, ShippingBody, SoBody } from '../application/ports';
+import type { DoBody, InvoiceBody, PaymentBody, QtBody, SalesRepository, ShippingBody, SoBody } from '../application/ports';
+import type { Quotation, QuotationDefaults, QuotationRow } from '../domain/quotation';
 import type {
   BillableDo,
   DeliveryOrder,
@@ -26,6 +27,34 @@ export class HttpSalesRepository implements SalesRepository {
 
   constructor(http: HttpPort) {
     this.http = http;
+  }
+
+  quotationDefaults() {
+    return this.http.get<QuotationDefaults>('/quotations/defaults');
+  }
+  listQuotations(q: ListQuery) {
+    return this.http.get<Page<QuotationRow>>('/quotations', { query: q });
+  }
+  getQuotation(code: string, revision?: number) {
+    return this.http.get<Quotation>(`/quotations/${enc(code)}`, revision !== undefined ? { query: { rev: revision } } : undefined);
+  }
+  createQuotation(body: QtBody) {
+    return this.http.post<Quotation>('/quotations', { body });
+  }
+  updateQuotation(code: string, body: QtBody, version: number) {
+    return this.http.put<Quotation>(`/quotations/${enc(code)}`, { body, ifMatch: version });
+  }
+  deleteQuotation(code: string) {
+    return this.http.delete<void>(`/quotations/${enc(code)}`);
+  }
+  quotationAction(code: string, action: 'send' | 'accept' | 'revise') {
+    return this.http.post<Quotation>(`/quotations/${enc(code)}/${action}`, {});
+  }
+  loseQuotation(code: string, reason: string) {
+    return this.http.post<Quotation>(`/quotations/${enc(code)}/lose`, { body: { reason } });
+  }
+  convertQuotation(code: string) {
+    return this.http.post<{ code: string; soCode: string }>(`/quotations/${enc(code)}/convert`, {});
   }
 
   listSalesOrders(q: ListQuery) {

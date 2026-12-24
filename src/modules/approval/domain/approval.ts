@@ -188,7 +188,7 @@ export interface Inbox {
   meta: { total: number; byType: Record<string, number> };
 }
 
-const SUMMARY_ORDER: ApprovalDocType[] = ['PO', 'SO', 'AP', 'JV', 'OPN', 'SCR', 'INV'];
+const SUMMARY_ORDER: ApprovalDocType[] = ['PO', 'QT', 'SO', 'AP', 'JV', 'OPN', 'SCR', 'INV'];
 
 /** Count chips per document type, in menu order, empty types left out. */
 export function inboxSummary(inbox: Inbox): { type: ApprovalDocType; count: number }[] {

@@ -62,6 +62,13 @@ const initialState = {
   apSup: '',
   settleApFor: null as string | null,
   // sales
+  qtQuery: '',
+  qtStatus: 'all',
+  qtSelected: '',
+  /** Revision shown on the detail page; null = latest. */
+  qtRev: null as number | null,
+  /** Code being edited on the quotation form; '' = new quotation. */
+  qtEdit: '',
   soQuery: '',
   soStatus: 'all',
   soSelected: '',
@@ -138,6 +145,7 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
   {
     label: 'Penjualan',
     items: [
+      { label: 'Quotation', page: 'qt' },
       { label: 'Sales Order', page: 'so' },
       { label: 'Delivery Order', page: 'do' },
       { label: 'Invoice / AR', page: 'ar' },
@@ -204,6 +212,9 @@ const CRUMBS: Record<string, readonly [string, string]> = {
   ap: ['Pembelian', 'Account Payable'],
   ap_new: ['Pembelian', 'Buat Account Payable'],
   ap_detail: ['Pembelian', 'Detail Account Payable'],
+  qt: ['Penjualan', 'Quotation'],
+  qt_new: ['Penjualan', 'Form Quotation'],
+  qt_detail: ['Penjualan', 'Detail Quotation'],
   so: ['Penjualan', 'Sales Order'],
   so_new: ['Penjualan', 'Buat Sales Order'],
   so_detail: ['Penjualan', 'Detail Sales Order'],
@@ -511,6 +522,9 @@ export class TradingLogic extends Store<State> {
       isAp: page === 'ap',
       isApNew: page === 'ap_new',
       isApDetail: page === 'ap_detail',
+      isQtList: page === 'qt',
+      isQtNew: page === 'qt_new',
+      isQtDetail: page === 'qt_detail',
       isSoList: page === 'so',
       isSoNew: page === 'so_new',
       isSoDetail: page === 'so_detail',

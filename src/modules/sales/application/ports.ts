@@ -19,7 +19,9 @@ import type {
   SoStatus,
   soPayload,
 } from '../domain/sales';
+import type { qtPayload, Quotation, QuotationDefaults, QuotationRow } from '../domain/quotation';
 
+export type QtBody = ReturnType<typeof qtPayload>;
 export type SoBody = ReturnType<typeof soPayload>;
 export type DoBody = ReturnType<typeof doPayload>;
 export type InvoiceBody = ReturnType<typeof invoicePayload>;
@@ -34,6 +36,19 @@ export interface ShippingBody {
 export type StockAvailability = Record<string, string>;
 
 export interface SalesRepository {
+  quotationDefaults(): Promise<QuotationDefaults>;
+  listQuotations(q: ListQuery): Promise<Page<QuotationRow>>;
+  /** Latest revision, or `revision` when given. */
+  getQuotation(code: string, revision?: number): Promise<Quotation>;
+  createQuotation(body: QtBody): Promise<Quotation>;
+  /** `version` goes as If-Match. */
+  updateQuotation(code: string, body: QtBody, version: number): Promise<Quotation>;
+  deleteQuotation(code: string): Promise<void>;
+  /** send / accept / revise: each returns the (latest) quotation after the change. */
+  quotationAction(code: string, action: 'send' | 'accept' | 'revise'): Promise<Quotation>;
+  loseQuotation(code: string, reason: string): Promise<Quotation>;
+  convertQuotation(code: string): Promise<{ code: string; soCode: string }>;
+
   listSalesOrders(q: ListQuery): Promise<Page<SalesOrderRow>>;
   getSalesOrder(code: string): Promise<SalesOrder>;
   createSalesOrder(body: SoBody): Promise<SalesOrder>;

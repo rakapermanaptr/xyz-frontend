@@ -2,7 +2,8 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import { AppError, fieldErrors, IdempotentIntent, type ListQuery, type Page } from '../../../shared/application';
 import type { PaymentForm } from '../../../shared/domain';
 import type { DoLineForm, SalesOrder, SoForm } from '../domain/sales';
-import type { DoBody, InvoiceBody, PaymentBody, SalesRepository, ShippingBody, SoBody } from './ports';
+import type { QtForm, Quotation } from '../domain/quotation';
+import type { DoBody, InvoiceBody, PaymentBody, QtBody, SalesRepository, ShippingBody, SoBody } from './ports';
 import { SalesService } from './sales.service';
 
 const page = <T,>(rows: T[], q: ListQuery): Page<T> => ({ data: rows.slice(0, q.pageSize ?? 20), meta: { page: q.page ?? 1, pageSize: q.pageSize ?? 20, total: rows.length } });
@@ -10,6 +11,8 @@ const page = <T,>(rows: T[], q: ListQuery): Page<T> => ({ data: rows.slice(0, q.
 /** In-memory API double: version check on PUT, Idempotency-Key replay on postings, DO line errors. */
 class FakeRepo implements SalesRepository {
   sos = new Map<string, { body: SoBody; version: number; status: string }>();
+  qts = new Map<string, { body: QtBody; version: number; status: string }>();
+  qtCalls: string[] = [];
   doBodies: DoBody[] = [];
   invoiceBodies: InvoiceBody[] = [];
   dispatches: { code: string; key: string; body: ShippingBody }[] = [];
@@ -22,6 +25,44 @@ class FakeRepo implements SalesRepository {
       this.failNext = false;
       throw AppError.network();
     }
+  }
+
+  async quotationDefaults() {
+    return { validityDays: 14, terms: 'S&K' };
+  }
+  async listQuotations(q: ListQuery) {
+    return page([...this.qts.keys()].map((code) => ({ code }) as never), q);
+  }
+  async getQuotation(code: string) {
+    const s = this.qts.get(code);
+    if (!s) throw new AppError(404, 'NOT_FOUND', 'Quotation tidak ditemukan');
+    return { code, version: s.version, status: s.status } as Quotation;
+  }
+  async createQuotation(body: QtBody) {
+    const code = `QT-${this.qts.size + 1}`;
+    this.qts.set(code, { body, version: 1, status: 'draft' });
+    return this.getQuotation(code);
+  }
+  async updateQuotation(code: string, body: QtBody, version: number) {
+    const s = this.qts.get(code)!;
+    if (s.version !== version) throw new AppError(409, 'VERSION_CONFLICT', 'Dokumen sudah diubah');
+    this.qts.set(code, { ...s, body, version: version + 1 });
+    return this.getQuotation(code);
+  }
+  async deleteQuotation(code: string) {
+    this.qts.delete(code);
+  }
+  async quotationAction(code: string, action: 'send' | 'accept' | 'revise') {
+    this.qtCalls.push(`${action}:${code}`);
+    return this.getQuotation(code);
+  }
+  async loseQuotation(code: string, reason: string) {
+    this.qtCalls.push(`lose:${code}:${reason}`);
+    return this.getQuotation(code);
+  }
+  async convertQuotation(code: string) {
+    this.qtCalls.push(`convert:${code}`);
+    return { code, soCode: 'SO-9' };
   }
 
   async listSalesOrders(q: ListQuery) {
@@ -255,5 +296,55 @@ describe('default wiring', () => {
     const s = new SalesService(repo);
     await s.dispatchDeliveryOrder('DO-1', ship);
     expect(repo.dispatches[0].key).toMatch(/^[0-9a-f-]{36}$/);
+  });
+});
+
+describe('SalesService — Quotation', () => {
+  let repo: FakeRepo;
+  let svc: SalesService;
+  const form = (p: Partial<QtForm> = {}): QtForm => ({
+    customerCode: 'C-00001',
+    date: '2026-12-24',
+    validUntil: '2027-01-07',
+    terms: '  S&K standar  ',
+    note: '',
+    lines: [{ itemCode: 'A3M-WH70-R', qty: '2', price: '10800000', disc: '5' }],
+    ...p,
+  });
+  beforeEach(() => {
+    repo = new FakeRepo();
+    svc = new SalesService(repo);
+  });
+
+  it('validasi lokal sebelum API: tanggal berlaku, baris', async () => {
+    await expect(svc.createQuotation(form({ validUntil: '2026-12-01' }))).rejects.toMatchObject({ status: 400 });
+    await expect(svc.createQuotation(form({ lines: [] }))).rejects.toMatchObject({ status: 400 });
+    expect(repo.qts.size).toBe(0);
+  });
+
+  it('payload dirapikan; edit memakai versi sebagai If-Match', async () => {
+    const qt = await svc.createQuotation(form());
+    expect(repo.qts.get(qt.code)!.body).toEqual({
+      customerCode: 'C-00001',
+      date: '2026-12-24',
+      validUntil: '2027-01-07',
+      terms: 'S&K standar',
+      note: undefined,
+      lines: [{ itemCode: 'A3M-WH70-R', qty: '2', price: '10800000.00', disc: '5' }],
+    });
+    await svc.updateQuotation(qt.code, form({ note: 'revisi' }), 1);
+    await expect(svc.updateQuotation(qt.code, form(), 1)).rejects.toMatchObject({ code: 'VERSION_CONFLICT' });
+    expect(await svc.countQuotations({})).toBe(1);
+  });
+
+  it('aksi status diteruskan; alasan kalah minimal 10 karakter', async () => {
+    const qt = await svc.createQuotation(form());
+    await svc.sendQuotation(qt.code);
+    await svc.acceptQuotation(qt.code);
+    await svc.reviseQuotation(qt.code);
+    await expect(svc.loseQuotation(qt.code, ' mahal ')).rejects.toMatchObject({ status: 400 });
+    await svc.loseQuotation(qt.code, '  Harga kompetitor lebih murah ');
+    expect(await svc.convertQuotation(qt.code)).toEqual({ code: qt.code, soCode: 'SO-9' });
+    expect(repo.qtCalls).toEqual([`send:${qt.code}`, `accept:${qt.code}`, `revise:${qt.code}`, `lose:${qt.code}:Harga kompetitor lebih murah`, `convert:${qt.code}`]);
   });
 });
