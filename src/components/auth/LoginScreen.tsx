@@ -317,47 +317,51 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
           >
             {v.loginBusy ? 'Memproses…' : 'Masuk'}
           </button>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '28px 0 16px' }}>
-            <span style={{ flex: 1, height: 1, background: '#E2E8F0' }} />
-            <span style={{ fontSize: 12, fontWeight: 500, color: '#94A3B8' }}>
-              Akun demo
-            </span>
-            <span style={{ flex: 1, height: 1, background: '#E2E8F0' }} />
-          </div>
-          <div className="login-accounts" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
-            {v.loginAccounts.map((a, i) => (
-              <button key={i} onClick={a.onClick} style={css(a.style)}>
-                <span style={css(a.avatar)}>{a.init}</span>{' '}
-                <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-                  <span
-                    style={{
-                      display: 'block',
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: '#1E293B',
-                      overflow: 'hidden',
-                      textOverflow: 'ellipsis',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {a.name}
-                  </span>
-                  <span style={{ display: 'block', fontSize: 11, color: '#94A3B8' }}>{a.role}</span>
+          {v.loginAccounts.length > 0 && (
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '28px 0 16px' }}>
+                <span style={{ flex: 1, height: 1, background: '#E2E8F0' }} />
+                <span style={{ fontSize: 12, fontWeight: 500, color: '#94A3B8' }}>
+                  Akun demo
                 </span>
-              </button>
-            ))}
-          </div>
-          <p
-            style={{
-              margin: '20px 0 0',
-              fontSize: 12,
-              color: '#94A3B8',
-              lineHeight: '1.6',
-              textAlign: 'center',
-            }}
-          >
-            Pilih akun demo untuk mengisi kredensial, lalu tekan Masuk.
-          </p>
+                <span style={{ flex: 1, height: 1, background: '#E2E8F0' }} />
+              </div>
+              <div className="login-accounts" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
+                {v.loginAccounts.map((a, i) => (
+                  <button key={i} onClick={a.onClick} style={css(a.style)}>
+                    <span style={css(a.avatar)}>{a.init}</span>{' '}
+                    <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
+                      <span
+                        style={{
+                          display: 'block',
+                          fontSize: 12,
+                          fontWeight: 600,
+                          color: '#1E293B',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {a.name}
+                      </span>
+                      <span style={{ display: 'block', fontSize: 11, color: '#94A3B8' }}>{a.role}</span>
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <p
+                style={{
+                  margin: '20px 0 0',
+                  fontSize: 12,
+                  color: '#94A3B8',
+                  lineHeight: '1.6',
+                  textAlign: 'center',
+                }}
+              >
+                Pilih akun demo untuk mengisi kredensial, lalu tekan Masuk.
+              </p>
+            </>
+          )}
         </div>
       </div>
     </div>

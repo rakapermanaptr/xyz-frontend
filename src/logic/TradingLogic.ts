@@ -273,7 +273,7 @@ const DEMO_ACCOUNTS: { role: Role; name: string; email: string }[] = import.meta
     ]
   : [];
 /** Password of every seeded account (backend prisma/seed). Development builds only. */
-const DEMO_PASSWORD = 'xyz2026';
+const DEMO_PASSWORD = import.meta.env.DEV ? 'xyz2026' : '';
 
 const TOAST_LOOK: Record<ToastTone, { bg: string; icon: string; ic: string }> = {
   success: { bg: '#0F1C2E', icon: '✓', ic: '#22C55E' },
