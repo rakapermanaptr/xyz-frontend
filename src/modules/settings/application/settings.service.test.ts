@@ -18,6 +18,9 @@ function repo(): { [K in keyof SettingsRepository]: ReturnType<typeof vi.fn> } {
     roles: vi.fn().mockResolvedValue([]),
     accessMatrix: vi.fn().mockResolvedValue({ roles: [], modules: [] }),
     saveAccessMatrix: vi.fn().mockResolvedValue({ roles: [], modules: [] }),
+    companyBrand: vi.fn().mockResolvedValue({ name: 'PT', logoText: 'P' }),
+    company: vi.fn().mockResolvedValue({ version: 1 }),
+    saveCompany: vi.fn().mockResolvedValue({ version: 2 }),
     metrics: vi.fn().mockResolvedValue({ routes: [], postingsPerHour: {} }),
   };
 }
@@ -40,7 +43,21 @@ async function rejection(p: Promise<unknown>): Promise<AppError> {
   throw new Error('expected a rejection');
 }
 
+const company = { name: ' PT Contoh ', logoText: 'PTC', address: 'Jl. A', phone: '021', npwp: '01.234.567.8-901.000', bankName: 'BCA', bankAccountNo: '123', bankAccountName: 'PT Contoh' };
+
 describe('SettingsService', () => {
+  it('saves the company identity trimmed and with its version; invalid input never leaves the browser', async () => {
+    const r = repo();
+    const svc = new SettingsService(r as unknown as SettingsRepository);
+    await svc.companyBrand();
+    await svc.company();
+    await svc.saveCompany(company, 3);
+    expect(r.saveCompany).toHaveBeenCalledWith({ ...company, name: 'PT Contoh', version: 3 });
+    const e = await rejection(svc.saveCompany({ ...company, npwp: 'x', phone: ' ' }, 3));
+    expect(e.details?.map((d) => d.field)).toEqual(['phone', 'npwp']);
+    expect(r.saveCompany).toHaveBeenCalledTimes(1);
+  });
+
   it('reads users, roles, matrix and metrics', async () => {
     const r = repo();
     const svc = new SettingsService(r as unknown as SettingsRepository);

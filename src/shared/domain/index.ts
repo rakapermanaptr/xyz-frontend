@@ -10,3 +10,4 @@ export * from './status';
 export * from './payment';
 export * from './aging';
 export * from './currency';
+export * from './company';

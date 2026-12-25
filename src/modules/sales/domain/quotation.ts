@@ -1,4 +1,4 @@
-import { isCreator, isDecimalString, isLocalDate, Money, toDec, type Actor, type ApprovalStatus } from '../../../shared/domain';
+import { type CompanyIdentity, isCreator, isDecimalString, isLocalDate, Money, toDec, type Actor, type ApprovalStatus } from '../../../shared/domain';
 import { approvable, type FieldErrors, type PartyRef, type SoLineForm, type StepState } from './sales';
 
 /** Statuses the API returns; `expired` is derived on the server from `validUntil`. */
@@ -85,7 +85,7 @@ export interface Quotation {
 /** GET /quotations/:code/print: the detail plus company header and amount in words. */
 export interface QuotationPrint extends Quotation {
   document: string;
-  company: { name: string; tagline: string; address: string; phone: string; npwp: string };
+  company: CompanyIdentity;
   terbilang: string;
 }
 

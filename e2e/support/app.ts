@@ -30,7 +30,7 @@ export async function login(browser: Browser, email: string): Promise<Page> {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
   await page.goto('/');
-  await page.getByPlaceholder('nama@ptxyz.co.id').fill(email);
+  await page.getByPlaceholder('nama@perusahaan.co.id').fill(email);
   await page.getByPlaceholder('••••••••').fill(PASSWORD);
   const throttled = page.getByText(/Terlalu banyak percobaan/);
   for (let attempt = 0; ; attempt++) {

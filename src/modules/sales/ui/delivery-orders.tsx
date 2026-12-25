@@ -459,6 +459,7 @@ export function DeliveryOrderPrintOverlay({ v }: ViewProps) {
         closePrint: () => logic.setState({ doPrint: null }),
         doPrintNow: () => window.print(),
         doPrintDoc: {
+          company: d.company,
           code: d.code,
           so: d.soCode,
           custName: d.customer.name,

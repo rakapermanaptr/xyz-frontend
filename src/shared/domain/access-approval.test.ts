@@ -46,6 +46,7 @@ describe('access', () => {
     expect(canOpenPage({ user_management: 'view' }, 'user_new')).toBe(false);
     expect(canOpenPage({ user_management: 'full' }, 'user_new')).toBe(true);
     expect(canOpenPage({ user_management: 'view' }, 'monitoring')).toBe(true);
+    expect(canOpenPage({}, 'perusahaan')).toBe(false);
     expect(canOpenPage({ accounting: 'full' }, 'saldo_awal', 'manager')).toBe(false);
     expect(canOpenPage({ accounting: 'full' }, 'saldo_awal', 'admin')).toBe(true);
     expect(canOpenPage({ accounting: 'edit' }, 'saldo_awal', 'admin')).toBe(false);

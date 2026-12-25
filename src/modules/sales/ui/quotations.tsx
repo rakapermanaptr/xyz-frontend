@@ -542,6 +542,7 @@ function QtPrint({ v, p, onSaved }: ViewProps & { p: QuotationPrintData; onSaved
         openBundling: bundling.openPanel,
         bundlePanel: bundling.panel,
         qtPrintDoc: {
+          company: p.company,
           code: p.code,
           revLabel: p.revision > 0 ? 'Rev.' + p.revision : '',
           customer: { code: p.customer.code, name: p.customer.name, attn: p.customer.pic, address },

@@ -1,6 +1,8 @@
 import type { HttpPort, Page } from '../../../shared/application';
 import type { OpeningBalanceRepository, OpeningGlBody, OpeningStockBody, PostedJournal, SettingsRepository, UserQuery } from '../application/ports';
 import type { AccessCell, AccessMatrix } from '../domain/access-matrix';
+import type { CompanyBrand } from '../../../shared/domain';
+import type { CompanyForm, CompanyProfile } from '../domain/company';
 import type { MetricsSnapshot } from '../domain/metrics';
 import type { OpeningStockResult } from '../domain/opening-balances';
 import type { CreateUserBody, RoleProfile, UpdateUserBody, User } from '../domain/users';
@@ -35,6 +37,15 @@ export class HttpSettingsRepository implements SettingsRepository {
   }
   saveAccessMatrix(cells: AccessCell[]) {
     return this.http.put<AccessMatrix>('/access-matrix', { body: { cells } });
+  }
+  companyBrand() {
+    return this.http.get<CompanyBrand>('/company/brand');
+  }
+  company() {
+    return this.http.get<CompanyProfile>('/company');
+  }
+  saveCompany(body: CompanyForm & { version: number }) {
+    return this.http.put<CompanyProfile>('/company', { body });
   }
   metrics() {
     return this.http.get<MetricsSnapshot>('/metrics');

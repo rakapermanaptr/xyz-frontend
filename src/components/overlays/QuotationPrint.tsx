@@ -1,10 +1,13 @@
 import type { CSSProperties } from 'react';
+import type { CompanyIdentity } from '../../shared/domain';
 import { useFitScale } from '../../shared/ui/breakpoints';
 import { PANEL_SPACE, useBundlePanelDocked } from './bundle-panel-layout';
 import { PrintBundlePanel, type PrintBundlePanelVals } from './PrintBundlePanel';
+import { PrintLetterhead } from './PrintLetterhead';
 
 export interface QuotationPrintVals {
   qtPrintDoc: {
+    company: CompanyIdentity;
     code: string;
     revLabel: string;
     customer: { code: string; name: string; attn: string; address: string };
@@ -83,14 +86,7 @@ export function QuotationPrint({ v }: { v: QuotationPrintVals }) {
       {v.bundlePanel && <PrintBundlePanel v={v.bundlePanel} docked={docked} />}
       <div id="do-print-doc" className="qt-print-doc" style={{ width: 794, zoom: scale, minHeight: 1123, margin: '0 auto', background: '#fff', boxShadow: '0 24px 60px rgba(15,28,46,.3)', padding: '48px 56px 40px', boxSizing: 'border-box', color: '#1E293B', position: 'relative', display: 'flex', flexDirection: 'column' }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', borderBottom: '2px solid #0F1C2E', paddingBottom: 18 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div style={{ width: 46, height: 46, borderRadius: 8, background: '#3B5BF6', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 600, fontSize: 15, letterSpacing: 0.5 }}>XYZ</div>
-            <div style={{ lineHeight: '1.4' }}>
-              <div style={{ fontSize: 16, fontWeight: 600, color: '#0F1C2E' }}>PT. XYZ INDONESIA</div>
-              <div style={{ fontSize: 11, color: '#64748B' }}>Jl. Kebon Jeruk Raya No. 27, Jakarta Barat 11530</div>
-              <div style={{ fontSize: 11, color: '#64748B' }}>Telp (021) 5367-8800 · NPWP 01.234.567.8-001.000</div>
-            </div>
-          </div>
+          <PrintLetterhead company={d.company} />
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: 0.5, color: '#0F1C2E' }}>PENAWARAN HARGA</div>
             <div style={{ fontSize: 11, color: '#64748B', letterSpacing: 1 }}>QUOTATION</div>
@@ -194,7 +190,7 @@ export function QuotationPrint({ v }: { v: QuotationPrintVals }) {
             <div>Hormat Kami,</div>
             <div style={{ height: 64 }} />
             <div style={{ borderTop: '1px solid #94A3B8', paddingTop: 6, fontWeight: 600, color: '#1E293B' }}>{d.sales}</div>
-            <div style={{ fontSize: 11, color: '#64748B' }}>Sales · PT. XYZ Indonesia</div>
+            <div style={{ fontSize: 11, color: '#64748B' }}>Sales · {d.company.name}</div>
           </div>
           <div>
             <div>Disetujui oleh Customer,</div>
@@ -205,7 +201,7 @@ export function QuotationPrint({ v }: { v: QuotationPrintVals }) {
         </div>
 
         <div style={{ marginTop: 'auto', paddingTop: 10, borderTop: '1px solid #E2E8F0', display: 'flex', justifyContent: 'space-between', gap: 16, fontSize: 10.5, color: '#64748B' }}>
-          <span>{d.approval} · dicetak dari Trading System PT. XYZ</span>
+          <span>{d.approval} · dicetak dari Trading System {d.company.name}</span>
           <span style={{ fontFamily: MONO, whiteSpace: 'nowrap' }}>
             {d.code}
             {d.revLabel && ' · ' + d.revLabel}

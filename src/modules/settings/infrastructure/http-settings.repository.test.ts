@@ -17,6 +17,9 @@ describe('HttpSettingsRepository', () => {
     await repo.accessMatrix();
     await repo.saveAccessMatrix([{ role: 'spv', module: 'dashboard', level: 'view' }]);
     await repo.metrics();
+    await repo.companyBrand();
+    await repo.company();
+    await repo.saveCompany({ name: 'PT', version: 1 } as never);
     expect(lines()).toEqual([
       'GET /users',
       'POST /users',
@@ -27,6 +30,9 @@ describe('HttpSettingsRepository', () => {
       'GET /access-matrix',
       'PUT /access-matrix',
       'GET /metrics',
+      'GET /company/brand',
+      'GET /company',
+      'PUT /company',
     ]);
     expect(calls[0].opts?.query).toEqual({ q: 'sari', pageSize: 200 });
     // master-style lock: version in the body, never If-Match

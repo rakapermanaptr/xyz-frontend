@@ -28,7 +28,7 @@ export function Splash({ error, onRetry }: { error: string | null; onRetry: () =
           fontSize: 15,
         }}
       >
-        XYZ
+        TS
       </div>
       {error ? (
         <>

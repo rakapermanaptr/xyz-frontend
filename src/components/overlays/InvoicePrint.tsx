@@ -1,10 +1,13 @@
 import { css } from '../../lib/css';
+import type { CompanyIdentity } from '../../shared/domain';
 import { useFitScale } from '../../shared/ui/breakpoints';
 import { PANEL_SPACE, useBundlePanelDocked } from './bundle-panel-layout';
 import { PrintBundlePanel, type PrintBundlePanelVals } from './PrintBundlePanel';
+import { PrintLetterhead } from './PrintLetterhead';
 
 export interface InvoicePrintVals {
   invPrintDoc: {
+    company: CompanyIdentity;
     code: string;
     custName: string;
     date: string;
@@ -149,34 +152,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
             paddingBottom: 20,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div
-              style={{
-                width: 46,
-                height: 46,
-                borderRadius: 8,
-                background: '#3B5BF6',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                fontWeight: 600,
-                fontSize: 15,
-                letterSpacing: 0.5,
-              }}
-            >
-              XYZ
-            </div>
-            <div style={{ lineHeight: '1.35' }}>
-              <div style={{ fontSize: 16, fontWeight: 600, color: '#0F1C2E' }}>PT. XYZ INDONESIA</div>
-              <div style={{ fontSize: 11, color: '#64748B' }}>
-                Jl. Kebon Jeruk Raya No. 27, Jakarta Barat 11530
-              </div>
-              <div style={{ fontSize: 11, color: '#64748B' }}>
-                Telp (021) 5367-8800 · npwp 01.234.567.8-001.000
-              </div>
-            </div>
-          </div>
+          <PrintLetterhead company={v.invPrintDoc.company} />
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: 0.5, color: '#0F1C2E' }}>
               FAKTUR / INVOICE
@@ -420,7 +396,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               </div>
             )}
             <div style={{ marginTop: 20, fontSize: 11, color: '#94A3B8', lineHeight: '1.55' }}>
-              Pembayaran ditransfer ke a/n PT. XYZ Indonesia · BCA 588-301-7788
+              Pembayaran ditransfer ke {v.invPrintDoc.company.bankName} {v.invPrintDoc.company.bankAccountNo} a/n {v.invPrintDoc.company.bankAccountName}
               <br />
               Mohon cantumkan nomor invoice sebagai berita transfer.
             </div>
@@ -503,7 +479,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
           <div style={{ textAlign: 'center' }}>
             <div style={{ fontSize: 12, color: '#475569', marginBottom: 60 }}>Hormat Kami,</div>
             <div style={{ borderTop: '1px solid #94A3B8', paddingTop: 8, fontSize: 12, color: '#64748B' }}>
-              Finance · PT. XYZ Indonesia
+              Finance · {v.invPrintDoc.company.name}
             </div>
           </div>
         </div>
@@ -518,7 +494,7 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
             color: '#94A3B8',
           }}
         >
-          <span>Status: {v.invPrintDoc.statusLabel} · dicetak dari Trading System PT. XYZ</span>
+          <span>Status: {v.invPrintDoc.statusLabel} · dicetak dari Trading System {v.invPrintDoc.company.name}</span>
           <span>{v.invPrintDoc.code}</span>
         </div>
       </div>

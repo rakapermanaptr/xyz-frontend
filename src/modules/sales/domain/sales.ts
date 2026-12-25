@@ -1,4 +1,4 @@
-import {
+import { type CompanyIdentity,
   canEdit,
   documentTotals,
   formatQty,
@@ -283,7 +283,7 @@ export interface DeliveryOrder {
 /** GET /delivery-orders/:code/print. */
 export interface DeliveryOrderPrint extends DeliveryOrder {
   document: string;
-  company: { name: string; tagline: string; address: string; phone: string; npwp: string };
+  company: CompanyIdentity;
 }
 
 /** Result of POST /delivery-orders/:code/dispatch. */
@@ -455,7 +455,7 @@ export interface Invoice extends InvoiceRow {
 /** GET /invoices/:code/print — the invoice plus company header and the amount in words. */
 export interface InvoicePrint extends Invoice {
   document: string;
-  company: { name: string; tagline: string; address: string; phone: string; npwp: string };
+  company: CompanyIdentity;
   terbilang: string;
 }
 

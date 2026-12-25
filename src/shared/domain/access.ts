@@ -47,7 +47,7 @@ export const PAGE_MODULE: Record<string, AccessModule> = {
   trial: 'reports', pnl: 'reports', balance: 'reports',
   cn: 'invoice_ap', cn_new: 'invoice_ap', cn_detail: 'invoice_ap',
   aset: 'accounting', aset_new: 'accounting', aset_detail: 'accounting',
-  users: 'user_management', user_new: 'user_management', roles: 'user_management', monitoring: 'user_management',
+  users: 'user_management', user_new: 'user_management', roles: 'user_management', monitoring: 'user_management', perusahaan: 'user_management',
   saldo_awal: 'accounting',
 };
 

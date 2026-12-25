@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { changedCells, lockedLevel, matrixErrors, setLevel, type AccessMatrix } from './access-matrix';
+import { companyToForm, placeholderFields, sameCompany, validateCompany } from './company';
 import { formatMs, formatPct, metricsSummary, postingHours, routeHealth, sortRoutes, type MetricsSnapshot } from './metrics';
 import {
   blankGlLine,
@@ -148,6 +149,26 @@ describe('users', () => {
       password: '',
       isActive: true,
     });
+  });
+});
+
+describe('company identity', () => {
+  const c = { name: 'PT Contoh', logoText: 'PTC', address: 'Jl. A', phone: '021', npwp: '01.234.567.8-901.000', bankName: 'BCA', bankAccountNo: '123', bankAccountName: 'PT Contoh' };
+  it('requires every field, limits its length and checks the NPWP format', () => {
+    expect(validateCompany(c)).toEqual({});
+    expect(validateCompany({ ...c, npwp: '0123456789012345' })).toEqual({});
+    expect(validateCompany({ ...c, name: ' ', logoText: 'ABCDE', npwp: '1' })).toEqual({
+      name: 'Nama perusahaan wajib diisi',
+      logoText: 'Inisial logo maksimal 4 karakter',
+      npwp: 'Format NPWP tidak valid (00.000.000.0-000.000)',
+    });
+  });
+  it('ignores outer spaces when comparing and flags all-zero placeholders', () => {
+    expect(companyToForm({ ...c, version: 2 } as typeof c)).toEqual(c);
+    expect(sameCompany(c, { ...c, name: ' PT Contoh ' })).toBe(true);
+    expect(sameCompany(c, { ...c, name: 'PT Lain' })).toBe(false);
+    expect(placeholderFields(c)).toEqual([]);
+    expect(placeholderFields({ ...c, npwp: '00.000.000.0-000.000', bankAccountNo: '000-000-0000' })).toEqual(['NPWP', 'Nomor rekening']);
   });
 });
 

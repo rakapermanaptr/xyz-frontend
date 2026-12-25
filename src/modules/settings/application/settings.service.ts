@@ -1,5 +1,6 @@
 import { AppError } from '../../../shared/application';
 import { changedCells, matrixErrors, type AccessMatrix } from '../domain/access-matrix';
+import { companyToForm, validateCompany, type CompanyForm } from '../domain/company';
 import { createUserPayload, updateUserPayload, validateUser, type FieldErrors, type User, type UserForm } from '../domain/users';
 import type { SettingsRepository, UserQuery } from './ports';
 
@@ -61,6 +62,19 @@ export class SettingsService {
     const cells = changedCells(original, edited);
     if (cells.length === 0) return original;
     return this.repo.saveAccessMatrix(cells);
+  }
+
+  companyBrand() {
+    return this.repo.companyBrand();
+  }
+
+  company() {
+    return this.repo.company();
+  }
+
+  async saveCompany(form: CompanyForm, version: number) {
+    assertValid(validateCompany(form));
+    return this.repo.saveCompany({ ...companyToForm(form), version });
   }
 
   metrics() {

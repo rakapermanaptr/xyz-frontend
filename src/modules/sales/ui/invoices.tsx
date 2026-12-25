@@ -477,6 +477,7 @@ function InvPrint({ v, p, onSaved }: ViewProps & { p: InvoicePrintData; onSaved:
         openBundling: bundling.openPanel,
         bundlePanel: bundling.panel,
         invPrintDoc: {
+          company: p.company,
           code: p.code,
           custName: p.customer.name,
           date: formatLocalDate(p.date),

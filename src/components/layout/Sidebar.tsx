@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { css } from '../../lib/css';
+import type { CompanyBrand } from '../../shared/domain';
 import { Icon } from '../../shared/ui/Icon';
 
 export interface SidebarVals {
@@ -16,7 +17,7 @@ export interface SidebarVals {
   }[];
 }
 
-export function Sidebar({ v, open, onClose }: { v: SidebarVals; open: boolean; onClose: () => void }) {
+export function Sidebar({ v, brand, open, onClose }: { v: SidebarVals; brand: CompanyBrand; open: boolean; onClose: () => void }) {
   return (
     <aside
       id="app-sidebar"
@@ -54,10 +55,10 @@ export function Sidebar({ v, open, onClose }: { v: SidebarVals; open: boolean; o
             flexShrink: 0,
           }}
         >
-          XYZ
+          {brand.logoText}
         </div>
         <div style={{ lineHeight: '1.2' }}>
-          <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>PT. XYZ</div>
+          <div style={{ color: '#fff', fontWeight: 600, fontSize: 14 }}>{brand.name}</div>
           <div style={{ color: '#94A3B8', fontSize: 11 }}>Trading System</div>
         </div>
         <button

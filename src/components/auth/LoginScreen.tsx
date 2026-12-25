@@ -1,5 +1,6 @@
 import { css } from '../../lib/css';
 import type { FieldEvent } from '../../logic/types';
+import type { CompanyBrand } from '../../shared/domain';
 import { Icon } from '../../shared/ui/Icon';
 
 export interface LoginScreenVals {
@@ -31,7 +32,7 @@ export interface LoginScreenVals {
   }[];
 }
 
-export function LoginScreen({ v }: { v: LoginScreenVals }) {
+export function LoginScreen({ v, brand }: { v: LoginScreenVals; brand: CompanyBrand }) {
   if (!v.loginOpen) return null;
   return (
     <div
@@ -73,10 +74,10 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
               fontSize: 14,
             }}
           >
-            XYZ
+            {brand.logoText}
           </div>
           <div style={{ lineHeight: '1.2' }}>
-            <div style={{ color: '#fff', fontWeight: 600, fontSize: 15 }}>PT. XYZ</div>
+            <div style={{ color: '#fff', fontWeight: 600, fontSize: 15 }}>{brand.name}</div>
             <div style={{ color: '#94A3B8', fontSize: 12 }}>Trading System</div>
           </div>
         </div>
@@ -129,7 +130,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
           </div>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 20, color: '#64748B', fontSize: 12 }}>
-          <span>© 2026 PT. XYZ</span>
+          <span>© 2026 {brand.name}</span>
           <span style={{ fontFamily: "'JetBrains Mono',monospace" }}>v1.4.0</span>
         </div>
       </div>
@@ -163,10 +164,10 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
                 fontSize: 13,
               }}
             >
-              XYZ
+              {brand.logoText}
             </div>
             <div style={{ lineHeight: '1.2' }}>
-              <div style={{ color: '#1E293B', fontWeight: 600, fontSize: 15 }}>PT. XYZ</div>
+              <div style={{ color: '#1E293B', fontWeight: 600, fontSize: 15 }}>{brand.name}</div>
               <div style={{ color: '#64748B', fontSize: 12 }}>Trading System</div>
             </div>
           </div>
@@ -191,7 +192,7 @@ export function LoginScreen({ v }: { v: LoginScreenVals }) {
           <input
             value={v.loginEmail}
             onChange={v.onLoginEmail}
-            placeholder="nama@ptxyz.co.id"
+            placeholder="nama@perusahaan.co.id"
             style={css(v.loginEmailStyle)}
           />
           <label

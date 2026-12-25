@@ -1,7 +1,10 @@
+import type { CompanyIdentity } from '../../shared/domain';
 import { useFitScale } from '../../shared/ui/breakpoints';
+import { PrintLetterhead } from './PrintLetterhead';
 
 export interface DeliveryOrderPrintVals {
   doPrintDoc: {
+    company: CompanyIdentity;
     code: string;
     so: string;
     custName: string;
@@ -106,34 +109,7 @@ export function DeliveryOrderPrint({ v }: { v: DeliveryOrderPrintVals }) {
             paddingBottom: 20,
           }}
         >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div
-              style={{
-                width: 46,
-                height: 46,
-                borderRadius: 8,
-                background: '#3B5BF6',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                color: '#fff',
-                fontWeight: 600,
-                fontSize: 15,
-                letterSpacing: 0.5,
-              }}
-            >
-              XYZ
-            </div>
-            <div style={{ lineHeight: '1.35' }}>
-              <div style={{ fontSize: 16, fontWeight: 600, color: '#0F1C2E' }}>PT. XYZ INDONESIA</div>
-              <div style={{ fontSize: 11, color: '#64748B' }}>
-                Jl. Kebon Jeruk Raya No. 27, Jakarta Barat 11530
-              </div>
-              <div style={{ fontSize: 11, color: '#64748B' }}>
-                Telp (021) 5367-8800 · npwp 01.234.567.8-001.000
-              </div>
-            </div>
-          </div>
+          <PrintLetterhead company={v.doPrintDoc.company} />
           <div style={{ textAlign: 'right' }}>
             <div style={{ fontSize: 20, fontWeight: 600, letterSpacing: 0.5, color: '#0F1C2E' }}>
               SURAT JALAN
@@ -352,7 +328,7 @@ export function DeliveryOrderPrint({ v }: { v: DeliveryOrderPrintVals }) {
             color: '#94A3B8',
           }}
         >
-          <span>Total {v.doPrintDoc.qtyTot} unit · dicetak dari Trading System PT. XYZ</span>
+          <span>Total {v.doPrintDoc.qtyTot} unit · dicetak dari Trading System {v.doPrintDoc.company.name}</span>
           <span>{v.doPrintDoc.code}</span>
         </div>
       </div>

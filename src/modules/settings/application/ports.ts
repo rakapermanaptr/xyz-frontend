@@ -1,5 +1,7 @@
 import type { Page } from '../../../shared/application';
 import type { AccessCell, AccessMatrix } from '../domain/access-matrix';
+import type { CompanyBrand } from '../../../shared/domain';
+import type { CompanyForm, CompanyProfile } from '../domain/company';
 import type { MetricsSnapshot } from '../domain/metrics';
 import type { OpeningStockResult, openingGlPayload, openingStockPayload } from '../domain/opening-balances';
 import type { CreateUserBody, RoleProfile, UpdateUserBody, User } from '../domain/users';
@@ -19,6 +21,9 @@ export interface SettingsRepository {
   roles(): Promise<RoleProfile[]>;
   accessMatrix(): Promise<AccessMatrix>;
   saveAccessMatrix(cells: AccessCell[]): Promise<AccessMatrix>;
+  companyBrand(): Promise<CompanyBrand>;
+  company(): Promise<CompanyProfile>;
+  saveCompany(body: CompanyForm & { version: number }): Promise<CompanyProfile>;
   metrics(): Promise<MetricsSnapshot>;
 }
 

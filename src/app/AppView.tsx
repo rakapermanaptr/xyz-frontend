@@ -71,13 +71,14 @@ import {
 import { AssetDetailPage, AssetFormPage, AssetListPage } from '../modules/assets';
 import { CreditNoteDetailPage, CreditNoteFormPage, CreditNoteListPage } from '../modules/credit-notes';
 import { DashboardPage } from '../modules/dashboard';
-import { MonitoringPage, OpeningBalancePage, RoleAccessPage, UserFormPage, UserListPage } from '../modules/settings';
+import { CompanyPage, MonitoringPage, OpeningBalancePage, RoleAccessPage, UserFormPage, UserListPage, useCompanyBrand } from '../modules/settings';
 import type { ViewProps } from './types';
 
 export function AppView({ v: base }: ViewProps) {
   // Badge, notifications and the dashboard's top-3 come from the API inbox.
   const v = { ...base, ...useApprovalShell(base) };
   // Below lg the sidebar is an off-canvas drawer (src/responsive.css).
+  const brand = useCompanyBrand();
   const [navOpen, setNavOpen] = useState(false);
   useEffect(() => {
     if (!navOpen) return;
@@ -96,7 +97,7 @@ export function AppView({ v: base }: ViewProps) {
       }}
     >
       {/* SIDEBAR */}
-      <Sidebar v={v} open={navOpen} onClose={() => setNavOpen(false)} />
+      <Sidebar v={v} brand={brand} open={navOpen} onClose={() => setNavOpen(false)} />
       {navOpen && <div className="app-backdrop" onClick={() => setNavOpen(false)} aria-hidden="true" />}
       {/* MAIN COLUMN */}
       <div className="app-column">
@@ -220,6 +221,7 @@ export function AppView({ v: base }: ViewProps) {
           {/* ROLE & AKSES */}
           {v.isRoles && <RoleAccessPage />}
           {/* MONITORING */}
+          {v.isCompany && <CompanyPage />}
           {v.isMonitoring && <MonitoringPage />}
           {/* SALDO AWAL */}
           {v.isOpening && <OpeningBalancePage />}
@@ -237,7 +239,7 @@ export function AppView({ v: base }: ViewProps) {
       {/* MODAL */}
       <ApprovalModal v={v} />
       {/* LOGIN */}
-      <LoginScreen v={v} />
+      <LoginScreen v={v} brand={brand} />
       {/* TOAST */}
       <Toast v={v} />
     </div>
