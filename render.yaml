@@ -19,7 +19,7 @@ services:
       # Same address for the app and the API: the login cookie is SameSite=Strict.
       - type: rewrite
         source: /api/*
-        destination: https://xyz-trading-uat-api.onrender.com/api/*
+        destination: https://xyz-backend-uat.onrender.com/api/*
     headers:
       - path: /*
         name: X-Robots-Tag
