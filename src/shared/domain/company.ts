@@ -4,12 +4,17 @@ export interface CompanyBrand {
   logoText: string;
 }
 
+export interface BankAccount {
+  bankName: string;
+  accountNo: string;
+  accountName: string;
+}
+
 /** Company identity as printed on documents (`company` in every /print response). */
 export interface CompanyIdentity extends CompanyBrand {
   address: string;
   phone: string;
   npwp: string;
-  bankName: string;
-  bankAccountNo: string;
-  bankAccountName: string;
+  /** Transfer destinations on the invoice, in print order (1–5). */
+  bankAccounts: BankAccount[];
 }

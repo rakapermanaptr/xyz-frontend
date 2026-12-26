@@ -4,12 +4,24 @@ import { useApp } from '../../../app/context';
 import { useFeedback } from '../../../app/feedback';
 import { useCan } from '../../../app/session';
 import { PrintLetterhead } from '../../../components/overlays/PrintLetterhead';
-import { BTN_PRIMARY, BTN_SECONDARY, CARD, INPUT, invalid, LABEL } from '../../../shared/ui/controls';
+import { BTN_DANGER, BTN_PRIMARY, BTN_SECONDARY, CARD, INPUT, invalid, LABEL } from '../../../shared/ui/controls';
 import { ErrorBanner } from '../../../shared/ui/ErrorBanner';
 import { FieldError } from '../../../shared/ui/FieldError';
 import { PageMessage } from '../../../shared/ui/PageMessage';
 import { useSubmit } from '../../../shared/ui/use-submit';
-import { COMPANY_FIELDS, companyToForm, placeholderFields, sameCompany, type CompanyForm, type CompanyProfile } from '../domain/company';
+import {
+  addBankAccount,
+  BANK_FIELDS,
+  COMPANY_FIELDS,
+  companyToForm,
+  MAX_BANK_ACCOUNTS,
+  placeholderFields,
+  removeBankAccount,
+  sameCompany,
+  setBankAccount,
+  type CompanyForm,
+  type CompanyProfile,
+} from '../domain/company';
 import { settingsKeys } from './keys';
 
 export function CompanyPage() {
@@ -45,7 +57,7 @@ function CompanyEditor({ company, onReload }: { company: CompanyProfile; onReloa
   const dirty = !sameCompany(form, company);
   const placeholders = placeholderFields(company);
 
-  const field = (k: keyof CompanyForm, opts: { hint?: string; multiline?: boolean; wide?: boolean } = {}) => {
+  const field = (k: keyof typeof COMPANY_FIELDS, opts: { hint?: string; multiline?: boolean; wide?: boolean } = {}) => {
     const props = {
       value: form[k],
       maxLength: COMPANY_FIELDS[k].max,
@@ -59,6 +71,22 @@ function CompanyEditor({ company, onReload }: { company: CompanyProfile; onReloa
         {opts.multiline ? <textarea {...props} rows={2} style={{ ...style, resize: 'vertical' }} /> : <input {...props} style={style} />}
         {opts.hint && <div style={{ marginTop: 4, fontSize: 12, color: '#64748B' }}>{opts.hint}</div>}
         <FieldError msg={save.errors[k]} />
+      </label>
+    );
+  };
+  const bankField = (i: number, k: keyof typeof BANK_FIELDS) => {
+    const error = save.errors[`bankAccounts[${i}].${k}`];
+    return (
+      <label>
+        <span style={LABEL}>{BANK_FIELDS[k].label}</span>
+        <input
+          value={form.bankAccounts[i][k]}
+          maxLength={BANK_FIELDS[k].max}
+          disabled={!canEdit}
+          onChange={(e) => setForm(setBankAccount(form, i, { [k]: e.target.value }))}
+          style={invalid(INPUT, !!error)}
+        />
+        <FieldError msg={error} />
       </label>
     );
   };
@@ -97,11 +125,40 @@ function CompanyEditor({ company, onReload }: { company: CompanyProfile; onReloa
         {field('phone')}
         {field('npwp', { hint: 'Format 00.000.000.0-000.000 atau 15–16 angka' })}
       </div>
-      <div style={grid}>
-        <h2 style={heading}>Rekening pembayaran di Invoice</h2>
-        {field('bankName')}
-        {field('bankAccountNo')}
-        {field('bankAccountName')}
+      <div style={{ ...CARD, maxWidth: 820, boxSizing: 'border-box' }}>
+        <h2 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>Rekening pembayaran di Invoice</h2>
+        <p style={{ margin: '4px 0 16px', fontSize: 12, color: '#64748B' }}>Semua rekening dicetak di Invoice sesuai urutan ini. Maksimal {MAX_BANK_ACCOUNTS} rekening.</p>
+        {form.bankAccounts.map((_, i) => (
+          <div
+            key={i}
+            role="group"
+            aria-label={`Rekening ${i + 1}`}
+            style={{ borderTop: i ? '1px solid #E2E8F0' : 'none', paddingTop: i ? 16 : 0, marginBottom: 16 }}
+          >
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', minHeight: 28, marginBottom: 8 }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: '#1E293B' }}>Rekening {i + 1}</span>
+              {canEdit && form.bankAccounts.length > 1 && (
+                <button
+                  onClick={() => setForm(removeBankAccount(form, i))}
+                  aria-label={`Hapus rekening ${i + 1}`}
+                  style={{ ...BTN_DANGER, padding: '6px 12px', fontSize: 12 }}
+                >
+                  Hapus
+                </button>
+              )}
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-sm, 1fr 1fr 1fr)', gap: '12px 16px' }}>
+              {bankField(i, 'bankName')}
+              {bankField(i, 'accountNo')}
+              {bankField(i, 'accountName')}
+            </div>
+          </div>
+        ))}
+        {canEdit && form.bankAccounts.length < MAX_BANK_ACCOUNTS && (
+          <button onClick={() => setForm(addBankAccount(form))} style={BTN_SECONDARY}>
+            + Tambah rekening
+          </button>
+        )}
       </div>
       <div style={{ ...CARD, maxWidth: 820, boxSizing: 'border-box' }}>
         <h2 style={{ margin: '0 0 16px', fontSize: 15, fontWeight: 600 }}>Pratinjau kop</h2>

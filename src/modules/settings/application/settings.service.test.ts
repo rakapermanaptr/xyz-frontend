@@ -43,7 +43,7 @@ async function rejection(p: Promise<unknown>): Promise<AppError> {
   throw new Error('expected a rejection');
 }
 
-const company = { name: ' PT Contoh ', logoText: 'PTC', address: 'Jl. A', phone: '021', npwp: '01.234.567.8-901.000', bankName: 'BCA', bankAccountNo: '123', bankAccountName: 'PT Contoh' };
+const company = { name: ' PT Contoh ', logoText: 'PTC', address: 'Jl. A', phone: '021', npwp: '01.234.567.8-901.000', bankAccounts: [{ bankName: 'BCA', accountNo: '123', accountName: 'PT Contoh' }] };
 
 describe('SettingsService', () => {
   it('saves the company identity trimmed and with its version; invalid input never leaves the browser', async () => {

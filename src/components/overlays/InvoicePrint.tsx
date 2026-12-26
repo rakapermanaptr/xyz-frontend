@@ -396,8 +396,15 @@ export function InvoicePrint({ v }: { v: InvoicePrintVals }) {
               </div>
             )}
             <div style={{ marginTop: 20, fontSize: 11, color: '#94A3B8', lineHeight: '1.55' }}>
-              Pembayaran ditransfer ke {v.invPrintDoc.company.bankName} {v.invPrintDoc.company.bankAccountNo} a/n {v.invPrintDoc.company.bankAccountName}
-              <br />
+              {v.invPrintDoc.company.bankAccounts.length > 1 ? 'Pembayaran ditransfer ke salah satu rekening berikut:' : 'Pembayaran ditransfer ke:'}
+              {v.invPrintDoc.company.bankAccounts.map((b, i) => (
+                <div key={i} style={{ color: '#475569' }}>
+                  <span style={{ fontWeight: 600 }}>
+                    {b.bankName} {b.accountNo}
+                  </span>{' '}
+                  a/n {b.accountName}
+                </div>
+              ))}
               Mohon cantumkan nomor invoice sebagai berita transfer.
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { changedCells, lockedLevel, matrixErrors, setLevel, type AccessMatrix } from './access-matrix';
-import { companyToForm, placeholderFields, sameCompany, validateCompany } from './company';
+import { addBankAccount, companyToForm, MAX_BANK_ACCOUNTS, placeholderFields, removeBankAccount, sameCompany, setBankAccount, validateCompany } from './company';
 import { formatMs, formatPct, metricsSummary, postingHours, routeHealth, sortRoutes, type MetricsSnapshot } from './metrics';
 import {
   blankGlLine,
@@ -153,7 +153,21 @@ describe('users', () => {
 });
 
 describe('company identity', () => {
-  const c = { name: 'PT Contoh', logoText: 'PTC', address: 'Jl. A', phone: '021', npwp: '01.234.567.8-901.000', bankName: 'BCA', bankAccountNo: '123', bankAccountName: 'PT Contoh' };
+  it('adds, edits and removes bank accounts, keeping 1 to 5; errors point at the row', () => {
+    const two = addBankAccount(c);
+    expect(two.bankAccounts[1]).toEqual({ bankName: '', accountNo: '', accountName: 'PT Contoh' });
+    expect(sameCompany(c, two)).toBe(false);
+    expect(Object.keys(validateCompany(two))).toEqual(['bankAccounts[1].bankName', 'bankAccounts[1].accountNo']);
+    const filled = setBankAccount(two, 1, { bankName: 'Mandiri', accountNo: '456' });
+    expect(validateCompany(filled)).toEqual({});
+    expect(filled.bankAccounts[0]).toEqual(c.bankAccounts[0]);
+    expect(removeBankAccount(filled, 0).bankAccounts.map((b) => b.bankName)).toEqual(['Mandiri']);
+    expect(removeBankAccount(c, 0)).toBe(c);
+    let full = c;
+    for (let i = 0; i < 9; i++) full = addBankAccount(full);
+    expect(full.bankAccounts).toHaveLength(MAX_BANK_ACCOUNTS);
+  });
+  const c = { name: 'PT Contoh', logoText: 'PTC', address: 'Jl. A', phone: '021', npwp: '01.234.567.8-901.000', bankAccounts: [{ bankName: 'BCA', accountNo: '123', accountName: 'PT Contoh' }] };
   it('requires every field, limits its length and checks the NPWP format', () => {
     expect(validateCompany(c)).toEqual({});
     expect(validateCompany({ ...c, npwp: '0123456789012345' })).toEqual({});
@@ -168,7 +182,7 @@ describe('company identity', () => {
     expect(sameCompany(c, { ...c, name: ' PT Contoh ' })).toBe(true);
     expect(sameCompany(c, { ...c, name: 'PT Lain' })).toBe(false);
     expect(placeholderFields(c)).toEqual([]);
-    expect(placeholderFields({ ...c, npwp: '00.000.000.0-000.000', bankAccountNo: '000-000-0000' })).toEqual(['NPWP', 'Nomor rekening']);
+    expect(placeholderFields({ ...c, npwp: '00.000.000.0-000.000', bankAccounts: [...c.bankAccounts, { bankName: 'X', accountNo: '000-000', accountName: 'Y' }] })).toEqual(['NPWP', 'Nomor rekening']);
   });
 });
 
