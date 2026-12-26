@@ -3,6 +3,7 @@ import type { AccessCell, AccessMatrix } from '../domain/access-matrix';
 import type { CompanyBrand } from '../../../shared/domain';
 import type { CompanyForm, CompanyProfile } from '../domain/company';
 import type { MetricsSnapshot } from '../domain/metrics';
+import type { PostingMap, PostingMapForm } from '../domain/posting-map';
 import type { OpeningStockResult, openingGlPayload, openingStockPayload } from '../domain/opening-balances';
 import type { CreateUserBody, RoleProfile, UpdateUserBody, User } from '../domain/users';
 
@@ -24,6 +25,8 @@ export interface SettingsRepository {
   companyBrand(): Promise<CompanyBrand>;
   company(): Promise<CompanyProfile>;
   saveCompany(body: CompanyForm & { version: number }): Promise<CompanyProfile>;
+  postingMap(): Promise<PostingMap>;
+  savePostingMap(accounts: PostingMapForm): Promise<PostingMap>;
   metrics(): Promise<MetricsSnapshot>;
 }
 

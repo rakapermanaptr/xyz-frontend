@@ -48,11 +48,11 @@ export const PAGE_MODULE: Record<string, AccessModule> = {
   cn: 'invoice_ap', cn_new: 'invoice_ap', cn_detail: 'invoice_ap',
   aset: 'accounting', aset_new: 'accounting', aset_detail: 'accounting',
   users: 'user_management', user_new: 'user_management', roles: 'user_management', monitoring: 'user_management', perusahaan: 'user_management',
-  saldo_awal: 'accounting',
+  saldo_awal: 'accounting', pemetaan_akun: 'accounting',
 };
 
-/** Admin actions: creating/editing users and the go-live opening balances. */
-const FULL_PAGES = new Set(['user_new', 'saldo_awal']);
+/** Admin actions: creating/editing users, the go-live opening balances and the posting map. */
+const FULL_PAGES = new Set(['user_new', 'saldo_awal', 'pemetaan_akun']);
 
 /** Pages that change data without the `_new`/`_edit` suffix. */
 const EDIT_PAGES = new Set(['import']);

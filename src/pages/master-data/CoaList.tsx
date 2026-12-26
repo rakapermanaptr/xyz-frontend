@@ -19,6 +19,8 @@ export interface CoaListVals {
     normalStyle: string;
   }[];
   coaListEmpty: boolean;
+  /** No accounts at all, as on a new installation. */
+  coaNone: boolean;
 }
 
 export function CoaList({ v }: { v: CoaListVals }) {
@@ -212,8 +214,8 @@ export function CoaList({ v }: { v: CoaListVals }) {
         </div>
         {v.coaListEmpty && (
           <div style={{ padding: 48, textAlign: 'center', color: '#94A3B8' }}>
-            <div style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>Tidak ada akun yang cocok</div>
-            <div style={{ fontSize: 13, marginTop: 4 }}>Coba ubah filter tipe atau kata kunci.</div>
+            <div style={{ fontSize: 14, fontWeight: 600, color: '#64748B' }}>{v.coaNone ? 'Belum ada akun' : 'Tidak ada akun yang cocok'}</div>
+            <div style={{ fontSize: 13, marginTop: 4 }}>{v.coaNone ? 'Tambah akun satu per satu, atau unggah sekaligus lewat Import Data.' : 'Coba ubah filter tipe atau kata kunci.'}</div>
           </div>
         )}
       </div>

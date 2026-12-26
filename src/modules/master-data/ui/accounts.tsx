@@ -86,7 +86,8 @@ export function CoaListPage({ v }: ViewProps) {
           coaStats: stats,
           coaPills: pills,
           coaRows: rows,
-          coaListEmpty: !accounts.isLoading && rows.length === 0,
+          coaListEmpty: !accounts.isLoading && !accounts.error && rows.length === 0,
+          coaNone: all.length === 0,
           onCoaQuery: (e: FieldEvent) => logic.setState({ coaQuery: e.target.value }),
           onAddCoa: () => logic.navigate('coa_new'),
         }}

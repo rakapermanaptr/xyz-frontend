@@ -72,7 +72,7 @@ import {
 import { AssetDetailPage, AssetFormPage, AssetListPage } from '../modules/assets';
 import { CreditNoteDetailPage, CreditNoteFormPage, CreditNoteListPage } from '../modules/credit-notes';
 import { DashboardPage } from '../modules/dashboard';
-import { ChangePasswordPage, CompanyPage, MonitoringPage, OpeningBalancePage, RoleAccessPage, UserFormPage, UserListPage, useCompanyBrand } from '../modules/settings';
+import { ChangePasswordPage, CompanyPage, MonitoringPage, OpeningBalancePage, PostingMapPage, RoleAccessPage, UserFormPage, UserListPage, useCompanyBrand } from '../modules/settings';
 import type { ViewProps } from './types';
 
 export function AppView({ v: base }: ViewProps) {
@@ -228,6 +228,7 @@ export function AppView({ v: base }: ViewProps) {
           {/* MONITORING */}
           {v.isCompany && <CompanyPage />}
           {v.isMonitoring && <MonitoringPage />}
+          {v.isPostingMap && <PostingMapPage />}
           {/* SALDO AWAL */}
           {v.isOpening && <OpeningBalancePage />}
         </main>

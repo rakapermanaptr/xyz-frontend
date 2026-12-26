@@ -20,6 +20,8 @@ describe('HttpSettingsRepository', () => {
     await repo.companyBrand();
     await repo.company();
     await repo.saveCompany({ name: 'PT', version: 1 } as never);
+    await repo.postingMap();
+    await repo.savePostingMap({ inventory: '1140' });
     expect(lines()).toEqual([
       'GET /users',
       'POST /users',
@@ -33,7 +35,10 @@ describe('HttpSettingsRepository', () => {
       'GET /company/brand',
       'GET /company',
       'PUT /company',
+      'GET /posting-accounts',
+      'PUT /posting-accounts',
     ]);
+    expect(calls[13].opts?.body).toEqual({ accounts: { inventory: '1140' } });
     expect(calls[0].opts?.query).toEqual({ q: 'sari', pageSize: 200 });
     // master-style lock: version in the body, never If-Match
     expect(calls[2].opts).toEqual({ body: { name: 'x', version: 2 } });

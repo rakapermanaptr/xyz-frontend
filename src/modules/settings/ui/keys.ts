@@ -5,5 +5,6 @@ export const settingsKeys = {
   matrix: ['access-matrix'] as const,
   company: ['company'] as const,
   brand: ['company', 'brand'] as const,
+  postingMap: ['posting-accounts'] as const,
   metrics: ['metrics'] as const,
 };

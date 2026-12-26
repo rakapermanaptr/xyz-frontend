@@ -21,6 +21,8 @@ function repo(): { [K in keyof SettingsRepository]: ReturnType<typeof vi.fn> } {
     companyBrand: vi.fn().mockResolvedValue({ name: 'PT', logoText: 'P' }),
     company: vi.fn().mockResolvedValue({ version: 1 }),
     saveCompany: vi.fn().mockResolvedValue({ version: 2 }),
+    postingMap: vi.fn().mockResolvedValue({ complete: false, data: [] }),
+    savePostingMap: vi.fn().mockResolvedValue({ complete: true, data: [] }),
     metrics: vi.fn().mockResolvedValue({ routes: [], postingsPerHour: {} }),
   };
 }
@@ -56,6 +58,17 @@ describe('SettingsService', () => {
     const e = await rejection(svc.saveCompany({ ...company, npwp: 'x', phone: ' ' }, 3));
     expect(e.details?.map((d) => d.field)).toEqual(['phone', 'npwp']);
     expect(r.saveCompany).toHaveBeenCalledTimes(1);
+  });
+
+  it('saves the posting map only when every function has an account', async () => {
+    const r = repo();
+    const svc = new SettingsService(r as unknown as SettingsRepository);
+    expect((await svc.postingMap()).complete).toBe(false);
+    const e = await rejection(svc.savePostingMap({ inventory: '1140', ap: '' }));
+    expect(e.details).toEqual([{ field: 'ap', message: 'Pilih akun' }]);
+    expect(r.savePostingMap).not.toHaveBeenCalled();
+    await svc.savePostingMap({ inventory: '1140', ap: '2110' });
+    expect(r.savePostingMap).toHaveBeenCalledWith({ inventory: '1140', ap: '2110' });
   });
 
   it('reads users, roles, matrix and metrics', async () => {

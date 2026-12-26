@@ -4,6 +4,7 @@ import type { AccessCell, AccessMatrix } from '../domain/access-matrix';
 import type { CompanyBrand } from '../../../shared/domain';
 import type { CompanyForm, CompanyProfile } from '../domain/company';
 import type { MetricsSnapshot } from '../domain/metrics';
+import type { PostingMap, PostingMapForm } from '../domain/posting-map';
 import type { OpeningStockResult } from '../domain/opening-balances';
 import type { CreateUserBody, RoleProfile, UpdateUserBody, User } from '../domain/users';
 
@@ -46,6 +47,12 @@ export class HttpSettingsRepository implements SettingsRepository {
   }
   saveCompany(body: CompanyForm & { version: number }) {
     return this.http.put<CompanyProfile>('/company', { body });
+  }
+  postingMap() {
+    return this.http.get<PostingMap>('/posting-accounts');
+  }
+  savePostingMap(accounts: PostingMapForm) {
+    return this.http.put<PostingMap>('/posting-accounts', { body: { accounts } });
   }
   metrics() {
     return this.http.get<MetricsSnapshot>('/metrics');

@@ -171,6 +171,7 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
       { label: 'Identitas Perusahaan', page: 'perusahaan' },
       { label: 'Users', page: 'users' },
       { label: 'Role & Akses', page: 'roles' },
+      { label: 'Pemetaan Akun', page: 'pemetaan_akun' },
       { label: 'Saldo Awal', page: 'saldo_awal' },
       { label: 'Monitoring', page: 'monitoring' },
     ],
@@ -253,6 +254,7 @@ const CRUMBS: Record<string, readonly [string, string]> = {
   users: ['Pengaturan', 'Manajemen User'],
   user_new: ['Pengaturan', 'Tambah User'],
   roles: ['Pengaturan', 'Role & Hak Akses'],
+  pemetaan_akun: ['Pengaturan', 'Pemetaan Akun'],
   saldo_awal: ['Pengaturan', 'Saldo Awal'],
   monitoring: ['Pengaturan', 'Monitoring API'],
 };
@@ -560,6 +562,7 @@ export class TradingLogic extends Store<State> {
       isUsers: page === 'users',
       isUserNew: page === 'user_new',
       isRoles: page === 'roles',
+      isPostingMap: page === 'pemetaan_akun',
       isOpening: page === 'saldo_awal',
       isMonitoring: page === 'monitoring',
 
