@@ -1,9 +1,8 @@
-import { isDecimalString, isLocalDate, Money, toDec, type LocalDate } from '../../../shared/domain';
+import { ASSET_CATEGORIES, isDecimalString, isLocalDate, Money, toDec, type AssetCategory, type LocalDate } from '../../../shared/domain';
 
 export type FieldErrors = Record<string, string>;
 
-export const ASSET_CATEGORIES = ['Mobil', 'Motor', 'Bangunan', 'Komputer', 'Peralatan Kantor'] as const;
-export type AssetCategory = (typeof ASSET_CATEGORIES)[number];
+export { ASSET_CATEGORIES };
 
 /** Default economic life (years) proposed when a category is picked. */
 export const DEFAULT_LIFE: Record<AssetCategory, number> = { Mobil: 8, Motor: 8, Bangunan: 20, Komputer: 5, 'Peralatan Kantor': 4 };

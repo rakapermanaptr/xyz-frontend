@@ -1,7 +1,7 @@
-import { toDec } from '../../../shared/domain';
-import { CUSTOMER_TYPES, ITEM_CATEGORIES, SUPPLIER_CATEGORIES, TERM_OPTIONS } from './master';
+import { ASSET_CATEGORIES, formatLocalDate, isLocalDate, toDec } from '../../../shared/domain';
+import { ACCOUNT_TYPES, CUSTOMER_TYPES, ITEM_CATEGORIES, SUPPLIER_CATEGORIES, TERM_OPTIONS } from './master';
 
-export type ImportKind = 'items' | 'customers' | 'suppliers';
+export type ImportKind = 'items' | 'customers' | 'suppliers' | 'accounts' | 'fixed-assets';
 
 /** A spreadsheet cell as the file reader returns it. */
 export type RawCell = string | number | boolean | Date | null | undefined;
@@ -16,7 +16,11 @@ export interface ImportColumn {
   example: string;
   /** Digits that are not a number (phone, NPWP): a numeric cell already lost its leading zeros. */
   digits?: boolean;
+  /** Template cells are text, so Excel keeps what was typed (dates would follow the computer's own day/month order). */
+  asText?: boolean;
   options?: readonly string[];
+  /** Cell text as shown in the preview, when that differs from what was typed. */
+  preview?: (text: string) => string;
   /** Cell text → API value; undefined leaves the field out. Default: the text itself. */
   toValue?: (text: string) => unknown;
   /** Extra check for this column; returns a message when the text is not acceptable. */
@@ -72,6 +76,13 @@ const termColumn: ImportColumn = {
   example: 'Net 30',
 };
 
+/** ISO date of "2024-01-31" or day-first "31/01/2024"; null when it is neither. */
+function parseDate(text: string): string | null {
+  const m = /^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/.exec(text);
+  const iso = m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : text;
+  return isLocalDate(iso) ? iso : null;
+}
+
 export const IMPORT_SPECS: Record<ImportKind, ImportSpec> = {
   items: {
     label: 'Item',
@@ -124,6 +135,56 @@ export const IMPORT_SPECS: Record<ImportKind, ImportSpec> = {
       termColumn,
     ],
   },
+  accounts: {
+    label: 'Akun (COA)',
+    columns: [
+      { field: 'code', header: 'Kode Akun', required: true, width: 16, help: '4–12 angka; akun yang sudah ada di sistem tidak perlu diisi lagi', example: '2000015' },
+      { field: 'name', header: 'Nama Akun', required: true, width: 40, help: 'Maksimal 200 karakter', example: 'Bank Mandiri' },
+      { field: 'type', header: 'Tipe', required: true, width: 20, help: 'Menentukan posisi akun di Balance Sheet dan Laba Rugi', example: 'Aset Lancar', options: ACCOUNT_TYPES },
+      {
+        field: 'normalSide',
+        header: 'Saldo Normal',
+        required: true,
+        width: 14,
+        help: 'Sisi yang menambah saldo akun',
+        example: 'Debit',
+        options: ['Debit', 'Kredit'],
+        toValue: (t) => (t === 'Debit' ? 'D' : t === 'Kredit' ? 'K' : undefined),
+        problem: (t) => (['Debit', 'Kredit'].includes(t) ? null : 'Isi dengan Debit atau Kredit'),
+      },
+    ],
+  },
+  'fixed-assets': {
+    label: 'Aset Tetap',
+    columns: [
+      { field: 'name', header: 'Nama Aset', required: true, width: 36, help: 'Kodenya dibuat otomatis. Nama dan tanggal perolehan yang sama tidak bisa didaftarkan dua kali; bedakan namanya, misalnya Laptop 1 dan Laptop 2', example: 'Toyota Avanza B 1234 XYZ' },
+      { field: 'category', header: 'Kategori', required: true, width: 18, help: 'Kategori aset', example: 'Mobil', options: ASSET_CATEGORIES },
+      {
+        field: 'acquisitionDate',
+        header: 'Tanggal Perolehan',
+        required: true,
+        width: 20,
+        help: 'Tanggal/bulan/tahun. Penyusutan mulai bulan berikutnya',
+        example: '31/01/2024',
+        asText: true,
+        toValue: (t) => parseDate(t) ?? undefined,
+        problem: (t) => (parseDate(t) ? null : 'Tulis tanggal/bulan/tahun, misalnya 31/01/2024'),
+        preview: (t) => formatLocalDate(parseDate(t)),
+      },
+      { field: 'cost', header: 'Harga Perolehan', required: true, width: 18, help: 'Angka lebih dari 0, tanpa "Rp"', example: '235000000' },
+      { field: 'residual', header: 'Nilai Residu', required: false, width: 16, help: 'Angka di bawah harga perolehan; kosong = 0', example: '45000000', toValue: (t) => t || '0' },
+      {
+        field: 'lifeYears',
+        header: 'Umur Ekonomis (tahun)',
+        required: true,
+        width: 22,
+        help: 'Angka bulat 1–100',
+        example: '8',
+        toValue: (t) => (/^\d+$/.test(t) ? Number(t) : undefined),
+        problem: (t) => (/^\d+$/.test(t) && Number(t) >= 1 && Number(t) <= 100 ? null : 'Isi dengan angka bulat 1–100'),
+      },
+    ],
+  },
 };
 
 const normal = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
@@ -174,7 +235,7 @@ export function readImportSheet(kind: ImportKind, sheet: RawCell[][]): ImportShe
       if (problem) {
         issues.push({ excelRow, column: col.header, message: problem });
       }
-      row.cells[col.field] = text;
+      row.cells[col.field] = (!problem && col.preview?.(text)) || text;
       const value = col.toValue ? col.toValue(text) : text || undefined;
       if (value !== undefined) row.body[col.field] = value;
     }

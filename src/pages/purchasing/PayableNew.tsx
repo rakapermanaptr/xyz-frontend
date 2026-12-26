@@ -4,7 +4,6 @@ import type { FieldEvent } from '../../logic/types';
 export interface PayableNewVals {
   gotoApList: () => void;
   apDraft: () => void;
-  apPrint: () => void;
   apSubmit: () => void;
   apSup: string;
   onApSup: (e: FieldEvent) => void;
@@ -99,22 +98,6 @@ export function PayableNew({ v }: { v: PayableNewVals }) {
             }}
           >
             Simpan Draft
-          </button>
-          <button
-            onClick={v.apPrint}
-            style={{
-              background: '#fff',
-              color: '#3B5BF6',
-              border: '1px solid #C7D2FE',
-              borderRadius: 8,
-              padding: '10px 16px',
-              fontFamily: 'inherit',
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            Cetak AP
           </button>
           <button
             onClick={v.apSubmit}

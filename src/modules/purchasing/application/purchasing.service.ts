@@ -63,6 +63,9 @@ export class PurchasingService {
   getPurchaseOrder(code: string) {
     return this.repo.getPurchaseOrder(code);
   }
+  printPurchaseOrder(code: string) {
+    return this.repo.printPurchaseOrder(code);
+  }
   async countPurchaseOrders(q: ListQuery): Promise<number> {
     return (await this.repo.listPurchaseOrders({ ...q, page: 1, pageSize: 1 })).meta.total;
   }
@@ -92,6 +95,9 @@ export class PurchasingService {
   getGoodsReceipt(code: string) {
     return this.repo.getGoodsReceipt(code);
   }
+  printGoodsReceipt(code: string) {
+    return this.repo.printGoodsReceipt(code);
+  }
   async countGoodsReceipts(q: ListQuery): Promise<number> {
     return (await this.repo.listGoodsReceipts({ ...q, page: 1, pageSize: 1 })).meta.total;
   }
@@ -120,6 +126,9 @@ export class PurchasingService {
   }
   getPayable(code: string) {
     return this.repo.getPayable(code);
+  }
+  printPayable(code: string) {
+    return this.repo.printPayable(code);
   }
   async countPayables(q: ListQuery): Promise<number> {
     return (await this.repo.listPayables({ ...q, page: 1, pageSize: 1 })).meta.total;

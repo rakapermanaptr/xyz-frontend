@@ -19,6 +19,7 @@ import type {
   SalesOrderRow,
   SoStatus,
 } from '../domain/sales';
+import type { SalesOrderPrint } from '../domain/so-print';
 
 const enc = encodeURIComponent;
 
@@ -71,6 +72,9 @@ export class HttpSalesRepository implements SalesRepository {
   }
   getSalesOrder(code: string) {
     return this.http.get<SalesOrder>(`/sales-orders/${enc(code)}`);
+  }
+  printSalesOrder(code: string) {
+    return this.http.get<SalesOrderPrint>(`/sales-orders/${enc(code)}/print`);
   }
   createSalesOrder(body: SoBody) {
     return this.http.post<SalesOrder>('/sales-orders', { body });

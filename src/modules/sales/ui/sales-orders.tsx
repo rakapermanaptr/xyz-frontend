@@ -4,6 +4,7 @@ import { useApp } from '../../../app/context';
 import { useFeedback } from '../../../app/feedback';
 import { userMessage } from '../../../shared/application';
 import { useActor, useBranchParam, useCan } from '../../../app/session';
+import { useDocumentPrint } from '../../../components/overlays/use-document-print';
 import type { ViewProps } from '../../../app/types';
 import type { FieldEvent } from '../../../logic/types';
 import { SalesOrderDetail } from '../../../pages/sales/SalesOrderDetail';
@@ -53,6 +54,7 @@ import {
   type SoForm,
   type SoLineForm,
 } from '../domain/sales';
+import { soPrintDocument } from '../domain/so-print';
 import { bannerOf, BRANCH_NAME, inp, PAGE_SIZE, statusPills, useSales } from './common';
 import { doKeys, soKeys, stockKeys } from './keys';
 
@@ -351,6 +353,7 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
         },
       },
     });
+  const print = useDocumentPrint(async () => soPrintDocument(await services.sales.printSalesOrder(so.code), BRANCH_NAME[so.branch] ?? so.branch));
   const approved = so.approvalStatus === 'approved';
   const totals = form ? soFormTotals(form.lines, so.withVat) : null;
   const delivered = so.deliveryOrders.filter((d) => d.status !== 'cancelled').map((d) => d.code);
@@ -365,6 +368,7 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
     canDo: perms.deliver && can('grn_do', 'edit'),
     onDo: () => logic.navigate('do_new', { doSo: so.code }),
     editing,
+    canPrint: !editing,
     canEdit: perms.edit && !editing,
     saving: save.busy,
     onEdit: () => setForm(soToForm(so)),
@@ -462,8 +466,9 @@ function SoDetail({ v, so, onBack, onReload }: ViewProps & { so: SalesOrder; onB
       <ErrorBanner {...bannerOf(failed, itemName)} onClose={clearFailed} />
       <FieldSummary errors={save.errors} />
       <SalesOrderDetail
-        v={{ ...v, soD, gotoSoList: onBack, onPrint: () => feedback.toast('Cetak Sales Order belum tersedia di API', 'info') }}
+        v={{ ...v, soD, gotoSoList: onBack, onPrint: print.onPrint }}
       />
+      {print.preview}
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useApp } from '../../../app/context';
+import { useCan } from '../../../app/session';
 import { useFeedback } from '../../../app/feedback';
 import { userMessage } from '../../../shared/application';
 import { formatDecimal } from '../../../shared/domain';
@@ -8,11 +9,11 @@ import { BTN_PRIMARY, BTN_SECONDARY, CARD } from '../../../shared/ui/controls';
 import { ErrorBanner } from '../../../shared/ui/ErrorBanner';
 import type { ImportReview } from '../application/master-data.service';
 import { IMPORT_SPECS, importGuide, MAX_IMPORT_ROWS, type ImportKind } from '../domain/import';
-import { customerKeys, itemKeys, supplierKeys } from './keys';
+import { accountKeys, customerKeys, itemKeys, supplierKeys } from './keys';
 
 const KINDS = Object.keys(IMPORT_SPECS) as ImportKind[];
-const LIST_PAGE: Record<ImportKind, string> = { items: 'inventory', customers: 'customer', suppliers: 'supplier' };
-const CACHE = { items: itemKeys.all, customers: customerKeys.all, suppliers: supplierKeys.all };
+const LIST_PAGE: Record<ImportKind, string> = { items: 'inventory', customers: 'customer', suppliers: 'supplier', accounts: 'coa', 'fixed-assets': 'aset' };
+const CACHE: Record<ImportKind, readonly string[]> = { items: itemKeys.all, customers: customerKeys.all, suppliers: supplierKeys.all, accounts: accountKeys.all, 'fixed-assets': ['fixed-assets'] };
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const PREVIEW_ROWS = 5;
 const ISSUES_SHOWN = 100;
@@ -25,6 +26,7 @@ const TD = { padding: '8px 12px', fontSize: 13, borderTop: '1px solid #F1F5F9', 
 /** Pick a kind → download the template → upload → review every problem → save all rows at once. */
 export function ImportPage() {
   const { logic, services } = useApp();
+  const can = useCan();
   const qc = useQueryClient();
   const feedback = useFeedback();
   const [kind, setKind] = useState<ImportKind>('items');
@@ -34,6 +36,7 @@ export function ImportPage() {
   const [error, setError] = useState<unknown>(null);
   const input = useRef<HTMLInputElement>(null);
   const spec = IMPORT_SPECS[kind];
+  const kinds = KINDS.filter((k) => k !== 'fixed-assets' || can('accounting', 'edit'));
 
   const reset = () => {
     setReview(null);
@@ -46,7 +49,7 @@ export function ImportPage() {
       .downloadTemplate({
         fileName: `Template Import ${spec.label}`,
         sheetName: spec.label,
-        columns: spec.columns.map((c) => ({ header: c.header, width: c.width, text: !!c.digits })),
+        columns: spec.columns.map((c) => ({ header: c.header, width: c.width, text: !!(c.digits || c.asText) })),
         rows: MAX_IMPORT_ROWS,
         guide: importGuide(kind),
       })
@@ -95,7 +98,7 @@ export function ImportPage() {
     <div style={{ maxWidth: 960 }}>
       <div style={{ marginBottom: 20 }}>
         <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Import Data</h1>
-        <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>Tambahkan banyak item, customer, atau supplier sekaligus dari Excel</p>
+        <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>Tambahkan banyak data sekaligus dari Excel</p>
       </div>
       <ErrorBanner error={error} onClose={() => setError(null)} />
 
@@ -103,7 +106,7 @@ export function ImportPage() {
         <h2 style={H2}>1. Pilih data dan isi template</h2>
         <p style={HINT}>Isi di lembar pertama mulai baris kedua. Arti setiap kolom ada di lembar Petunjuk. Maksimal {formatDecimal(MAX_IMPORT_ROWS)} baris per file.</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-          {KINDS.map((k) => (
+          {kinds.map((k) => (
             <button
               key={k}
               aria-pressed={k === kind}

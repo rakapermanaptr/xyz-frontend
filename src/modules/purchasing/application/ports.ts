@@ -15,6 +15,7 @@ import type {
   PurchaseOrder,
   PurchaseOrderRow,
 } from '../domain/purchasing';
+import type { PurchaseOrderPrint, GoodsReceiptPrint, PayablePrint } from '../domain/purchasing-print';
 
 export type PoBody = ReturnType<typeof poPayload>;
 export type GrnBody = ReturnType<typeof grnPayload>;
@@ -25,6 +26,7 @@ export type PaymentBody = ReturnType<typeof paymentPayload> & { exchangeRate?: s
 export interface PurchasingRepository {
   listPurchaseOrders(q: ListQuery): Promise<Page<PurchaseOrderRow>>;
   getPurchaseOrder(code: string): Promise<PurchaseOrder>;
+  printPurchaseOrder(code: string): Promise<PurchaseOrderPrint>;
   createPurchaseOrder(body: PoBody): Promise<PurchaseOrder>;
   /** `version` goes as If-Match. */
   updatePurchaseOrder(code: string, body: PoBody, version: number): Promise<PurchaseOrder>;
@@ -33,11 +35,13 @@ export interface PurchasingRepository {
 
   listGoodsReceipts(q: ListQuery): Promise<Page<GoodsReceiptRow>>;
   getGoodsReceipt(code: string): Promise<GoodsReceipt>;
+  printGoodsReceipt(code: string): Promise<GoodsReceiptPrint>;
   createGoodsReceipt(body: GrnBody): Promise<GoodsReceipt>;
   confirmGoodsReceipt(code: string, idempotencyKey: string): Promise<GrnConfirmation>;
 
   listPayables(q: ListQuery): Promise<Page<PayableRow>>;
   getPayable(code: string): Promise<Payable>;
+  printPayable(code: string): Promise<PayablePrint>;
   billableGrns(supplierCode: string): Promise<BillableGrn[]>;
   createPayable(body: ApBody): Promise<Payable>;
   deletePayable(code: string): Promise<void>;

@@ -21,6 +21,7 @@ import type {
 } from '../domain/sales';
 import type { layoutPayload } from '../domain/print-bundle';
 import type { qtPayload, Quotation, QuotationDefaults, QuotationPrint, QuotationRow } from '../domain/quotation';
+import type { SalesOrderPrint } from '../domain/so-print';
 
 export type QtBody = ReturnType<typeof qtPayload>;
 export type SoBody = ReturnType<typeof soPayload>;
@@ -54,6 +55,7 @@ export interface SalesRepository {
 
   listSalesOrders(q: ListQuery): Promise<Page<SalesOrderRow>>;
   getSalesOrder(code: string): Promise<SalesOrder>;
+  printSalesOrder(code: string): Promise<SalesOrderPrint>;
   createSalesOrder(body: SoBody): Promise<SalesOrder>;
   /** `version` goes as If-Match. */
   updateSalesOrder(code: string, body: SoBody, version: number): Promise<SalesOrder>;

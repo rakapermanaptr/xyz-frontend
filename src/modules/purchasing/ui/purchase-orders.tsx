@@ -4,6 +4,7 @@ import { useApp } from '../../../app/context';
 import { useFeedback } from '../../../app/feedback';
 import { userMessage } from '../../../shared/application';
 import { useActor, useBranchParam, useCan } from '../../../app/session';
+import { useDocumentPrint } from '../../../components/overlays/use-document-print';
 import type { ViewProps } from '../../../app/types';
 import type { FieldEvent } from '../../../logic/types';
 import { PurchaseOrderDetail } from '../../../pages/purchasing/PurchaseOrderDetail';
@@ -48,6 +49,7 @@ import {
   type PoLineForm,
   type PurchaseOrder,
 } from '../domain/purchasing';
+import { poPrintDocument } from '../domain/purchasing-print';
 import { BRANCH_NAME, inp, PAGE_SIZE, statusPills, usePurchasing } from './common';
 import { grnKeys, poKeys } from './keys';
 
@@ -354,6 +356,7 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
   const doc = { type: 'PO' as const, code: po.code, status: po.approvalStatus };
   const events = history.data ?? [];
   const rejection = po.approvalStatus === 'rejected' ? lastRejection(events) : null;
+  const print = useDocumentPrint(async () => poPrintDocument(await services.purchasing.printPurchaseOrder(po.code), BRANCH_NAME[po.branch] ?? po.branch));
   const totals = editing ? poFormTotals(form) : null;
   const money = (v: string) => formatMoney(v, currency);
   const confirm = (spec: { title: string; intro: string; lines: string[]; label: string; danger?: boolean; run: () => void }) =>
@@ -384,7 +387,8 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
     hasNote: !!po.note && !editing,
     badgeStyle: sx.badge(statusBadge(po), 'md'),
     canGrn: perms.receive && can('grn_do', 'edit'),
-    canPrint: perms.receive,
+    // An unapproved PO must not reach the supplier.
+    canPrint: po.approvalStatus === 'approved',
     canSubmit: acts.includes('submit'),
     canApprove: acts.includes('approve'),
     canResubmit: acts.includes('resubmit'),
@@ -399,7 +403,7 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
     onSaveEdit: () => void save.run(),
     onCancelEdit: () => setForm(null),
     onGrn: () => logic.navigate('grn_new', { grnNewPo: po.code }),
-    onPrint: () => feedback.toast('Cetak Purchase Order belum tersedia di API', 'info'),
+    onPrint: print.onPrint,
     onSubmit: () => approval.open(doc, 'submit'),
     onApprove: () => approval.open(doc, 'approve'),
     onReject: () => approval.open(doc, 'reject'),
@@ -474,6 +478,7 @@ function PoDetail({ v, po, onBack, onReload }: ViewProps & { po: PurchaseOrder; 
       <ErrorBanner error={save.banner ?? remove.banner ?? close.banner ?? approval.banner} onClose={approval.banner ? approval.clearBanner : undefined} />
       <FieldSummary errors={save.errors} />
       <PurchaseOrderDetail v={{ ...v, poD, gotoPoList: onBack }} />
+      {print.preview}
     </>
   );
 }

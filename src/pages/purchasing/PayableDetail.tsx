@@ -13,6 +13,7 @@ export interface PayableDetailVals {
     badgeStyle: string;
     canSettle: boolean;
     onSettle: () => void;
+    onPrint: () => void;
     steps: {
       label: string;
       icon: string;
@@ -98,6 +99,22 @@ export function PayableDetail({ v }: { v: PayableDetailVals }) {
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
           {apD.actions}
+          <button
+            onClick={apD.onPrint}
+            style={{
+              background: '#fff',
+              color: '#475569',
+              border: '1px solid #E2E8F0',
+              borderRadius: 8,
+              padding: '10px 16px',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            Cetak AP
+          </button>
           {apD.canSettle && (
             <button
               onClick={apD.onSettle}

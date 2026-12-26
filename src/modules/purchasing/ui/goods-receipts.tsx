@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import { useApp } from '../../../app/context';
 import { useFeedback } from '../../../app/feedback';
 import { useBranchParam, useCan } from '../../../app/session';
+import { useDocumentPrint } from '../../../components/overlays/use-document-print';
 import type { ViewProps } from '../../../app/types';
 import type { FieldEvent } from '../../../logic/types';
 import { GoodsReceiptDetail } from '../../../pages/purchasing/GoodsReceiptDetail';
@@ -17,6 +18,7 @@ import { Pagination } from '../../../shared/ui/Pagination';
 import { sx } from '../../../shared/ui/styles';
 import { useSubmit } from '../../../shared/ui/use-submit';
 import { currencyOf, GRN_FILTERS, grnLinesFor, grnReceiptValue, receiptVariance, sumQty, type GoodsReceipt, type GrnLineForm } from '../domain/purchasing';
+import { grnPrintDocument } from '../domain/purchasing-print';
 import { BRANCH_NAME, grnBadge, inp, PAGE_SIZE, statusPills, usePurchasing, varianceCells } from './common';
 import { apKeys, grnKeys, poKeys } from './keys';
 
@@ -252,6 +254,7 @@ function GrnDetail({ v, grn, onBack, onReload }: ViewProps & { grn: GoodsReceipt
     refetch: onReload,
   });
 
+  const print = useDocumentPrint(async () => grnPrintDocument(await services.purchasing.printGoodsReceipt(grn.code), BRANCH_NAME[grn.branch] ?? grn.branch));
   const canConfirm = grn.status === 'draft' && can('grn_do', 'edit');
   const grnD = {
     code: grn.code,
@@ -305,13 +308,14 @@ function GrnDetail({ v, grn, onBack, onReload }: ViewProps & { grn: GoodsReceipt
           },
         },
       }),
-    onPrint: () => feedback.toast('Cetak GRN belum tersedia di API', 'info'),
+    onPrint: print.onPrint,
   };
 
   return (
     <>
       <ErrorBanner error={confirm.banner} onClose={confirm.clearBanner} />
       <GoodsReceiptDetail v={{ ...v, grnD, gotoGrnList: onBack }} />
+      {print.preview}
     </>
   );
 }

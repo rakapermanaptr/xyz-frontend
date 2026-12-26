@@ -115,6 +115,9 @@ export class SalesService {
   getSalesOrder(code: string) {
     return this.repo.getSalesOrder(code);
   }
+  printSalesOrder(code: string) {
+    return this.repo.printSalesOrder(code);
+  }
   async countSalesOrders(q: ListQuery): Promise<number> {
     return (await this.repo.listSalesOrders({ ...q, page: 1, pageSize: 1 })).meta.total;
   }

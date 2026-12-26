@@ -12,3 +12,5 @@ export * from './aging';
 export * from './currency';
 export * from './company';
 export * from './report-table';
+export * from './asset-category';
+export * from './print-document';

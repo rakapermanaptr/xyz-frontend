@@ -3,6 +3,7 @@ import { keepPreviousData, useQuery, useQueryClient } from '@tanstack/react-quer
 import { useApp } from '../../../app/context';
 import { useFeedback } from '../../../app/feedback';
 import { useActor, useBranchParam, useCan } from '../../../app/session';
+import { useDocumentPrint } from '../../../components/overlays/use-document-print';
 import type { ViewProps } from '../../../app/types';
 import type { FieldEvent } from '../../../logic/types';
 import { SettleApModal } from '../../../components/overlays/SettleApModal';
@@ -64,6 +65,7 @@ function fxDiffText(diff: string | Money): string {
   if (d.isZero()) return 'tanpa selisih kurs';
   return (d.isPositive() ? 'rugi kurs ' : 'laba kurs ') + formatRupiah(d.isPositive() ? d.toString() : d.neg().toString());
 }
+import { apPrintDocument } from '../domain/purchasing-print';
 import { BRANCH_NAME, PAGE_SIZE, statusPills, usePurchasing } from './common';
 import { apKeys, grnKeys } from './keys';
 
@@ -269,7 +271,6 @@ export function PayableNewPage({ v }: ViewProps) {
           apNewTotalIdrFmt: isForeign(draft.currency) && draft.lines.length > 0 ? formatRupiah(draft.totalIdr.toString()) : '',
           apDraft: () => void save.run(false),
           apSubmit: confirmSubmit,
-          apPrint: () => feedback.toast('Cetak AP belum tersedia di API', 'info'),
           gotoApList: () => logic.navigate('ap'),
         }}
       />
@@ -326,6 +327,7 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
   const money = (x: string) => formatMoney(x, currency);
   const rates = [...new Set(ap.lines.map((l) => l.exchangeRate ?? '1'))];
 
+  const print = useDocumentPrint(async () => apPrintDocument(await services.purchasing.printPayable(ap.code), BRANCH_NAME[ap.branch] ?? ap.branch));
   const apD = {
     code: ap.code,
     statusLabel: ap.statusLabel,
@@ -336,6 +338,7 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
     badgeStyle: sx.badge(statusBadge(ap), 'md'),
     canSettle: perms.pay && can('invoice_ap', 'edit'),
     onSettle: () => logic.setState({ settleApFor: ap.code }),
+    onPrint: print.onPrint,
     actions: (
       <>
         {perms.delete && (
@@ -421,6 +424,7 @@ function ApDetail({ v, ap, onBack, onReload }: ViewProps & { ap: Payable; onBack
       <ErrorBanner error={remove.banner} onClose={remove.clearBanner} />
       <ErrorBanner error={approval.banner} onClose={approval.clearBanner} />
       <PayableDetail v={{ ...v, apD, gotoApList: onBack }} />
+      {print.preview}
     </>
   );
 }

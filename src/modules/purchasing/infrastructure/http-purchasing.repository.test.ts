@@ -25,6 +25,9 @@ describe('HttpPurchasingRepository', () => {
     await repo.deletePayable('AP-1');
     await repo.payPayable('AP-1', { amount: '1.00' } as never, 'k2');
     await repo.apAging({ branch: 'JKT' });
+    await repo.printPurchaseOrder('PO 1');
+    await repo.printGoodsReceipt('GRN-1');
+    await repo.printPayable('AP-1');
     expect(lines()).toEqual([
       'GET /purchase-orders',
       'GET /purchase-orders/PO%201',
@@ -43,6 +46,9 @@ describe('HttpPurchasingRepository', () => {
       'DELETE /payables/AP-1',
       'POST /payables/AP-1/payments',
       'GET /reports/ap-aging',
+      'GET /purchase-orders/PO%201/print',
+      'GET /goods-receipts/GRN-1/print',
+      'GET /payables/AP-1/print',
     ]);
     expect(calls[3].opts).toMatchObject({ ifMatch: 4 });
     expect(calls[9].opts).toEqual({ idempotencyKey: 'k1' });

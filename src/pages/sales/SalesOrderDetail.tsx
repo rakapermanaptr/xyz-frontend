@@ -14,6 +14,7 @@ export interface SalesOrderDetailVals {
     canDo: boolean;
     onDo: () => void;
     editing: boolean;
+    canPrint: boolean;
     canEdit: boolean;
     saving: boolean;
     onEdit: () => void;
@@ -172,22 +173,24 @@ export function SalesOrderDetail({ v }: { v: SalesOrderDetailVals }) {
               Simpan Perubahan
             </button>
           )}
-          <button
-            onClick={v.onPrint}
-            style={{
-              background: '#fff',
-              color: '#475569',
-              border: '1px solid #E2E8F0',
-              borderRadius: 8,
-              padding: '10px 16px',
-              fontFamily: 'inherit',
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            Cetak SO
-          </button>
+          {soD.canPrint && (
+            <button
+              onClick={v.onPrint}
+              style={{
+                background: '#fff',
+                color: '#475569',
+                border: '1px solid #E2E8F0',
+                borderRadius: 8,
+                padding: '10px 16px',
+                fontFamily: 'inherit',
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Cetak SO
+            </button>
+          )}
           {soD.canDo && (
             <button
               onClick={soD.onDo}

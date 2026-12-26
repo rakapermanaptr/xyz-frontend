@@ -12,6 +12,7 @@ import type {
   PurchaseOrder,
   PurchaseOrderRow,
 } from '../domain/purchasing';
+import type { PurchaseOrderPrint, GoodsReceiptPrint, PayablePrint } from '../domain/purchasing-print';
 
 const enc = encodeURIComponent;
 
@@ -28,6 +29,9 @@ export class HttpPurchasingRepository implements PurchasingRepository {
   }
   getPurchaseOrder(code: string) {
     return this.http.get<PurchaseOrder>(`/purchase-orders/${enc(code)}`);
+  }
+  printPurchaseOrder(code: string) {
+    return this.http.get<PurchaseOrderPrint>(`/purchase-orders/${enc(code)}/print`);
   }
   createPurchaseOrder(body: PoBody) {
     return this.http.post<PurchaseOrder>('/purchase-orders', { body });
@@ -48,6 +52,9 @@ export class HttpPurchasingRepository implements PurchasingRepository {
   getGoodsReceipt(code: string) {
     return this.http.get<GoodsReceipt>(`/goods-receipts/${enc(code)}`);
   }
+  printGoodsReceipt(code: string) {
+    return this.http.get<GoodsReceiptPrint>(`/goods-receipts/${enc(code)}/print`);
+  }
   createGoodsReceipt(body: GrnBody) {
     return this.http.post<GoodsReceipt>('/goods-receipts', { body });
   }
@@ -60,6 +67,9 @@ export class HttpPurchasingRepository implements PurchasingRepository {
   }
   getPayable(code: string) {
     return this.http.get<Payable>(`/payables/${enc(code)}`);
+  }
+  printPayable(code: string) {
+    return this.http.get<PayablePrint>(`/payables/${enc(code)}/print`);
   }
   async billableGrns(supplierCode: string) {
     return (await this.http.get<{ data: BillableGrn[] }>('/payables/billable-grns', { query: { supplier: supplierCode } })).data;

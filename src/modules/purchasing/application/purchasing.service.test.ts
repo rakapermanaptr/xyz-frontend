@@ -59,6 +59,15 @@ class FakeRepo implements PurchasingRepository {
   async listPayables(q: ListQuery) {
     return page([] as PayableRow[], q);
   }
+  async printPurchaseOrder(code: string) {
+    return { code, document: 'PO' } as never;
+  }
+  async printGoodsReceipt(code: string) {
+    return { code, document: 'GRN' } as never;
+  }
+  async printPayable(code: string) {
+    return { code, document: 'AP' } as never;
+  }
   async getPayable(code: string) {
     return { code } as Payable;
   }
@@ -221,6 +230,7 @@ describe('payables', () => {
     expect(await service.countPayables({})).toBe(0);
     expect((await service.listPayables({})).meta.total).toBe(0);
     expect((await service.getPayable('AP-1')).code).toBe('AP-1');
+    expect([(await service.printPurchaseOrder('X')).document, (await service.printGoodsReceipt('X')).document, (await service.printPayable('X')).document]).toEqual(['PO', 'GRN', 'AP']);
     await service.deletePayable('AP-1');
     expect((await service.apAging()).totals.total).toBe('0');
   });

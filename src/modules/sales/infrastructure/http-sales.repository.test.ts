@@ -32,6 +32,7 @@ describe('HttpSalesRepository', () => {
     await repo.cancelInvoice('INV-1');
     await repo.arAging({ branch: 'SBY' });
     expect(await repo.stockAvailability()).toEqual({ A: '5', B: '0' });
+    await repo.printSalesOrder('SO-1');
     expect(lines()).toEqual([
       'GET /sales-orders',
       'GET /sales-orders/SO%201',
@@ -56,6 +57,7 @@ describe('HttpSalesRepository', () => {
       'POST /invoices/INV-1/cancel',
       'GET /reports/ar-aging',
       'GET /stock',
+      'GET /sales-orders/SO-1/print',
     ]);
     expect(calls[3].opts).toMatchObject({ ifMatch: 4 });
     expect(calls[10].opts).toMatchObject({ idempotencyKey: 'k1', body: { driver: 'J', plate: 'B' } });

@@ -109,6 +109,9 @@ class FakeRepo implements SalesRepository {
   async getDeliveryOrder(code: string) {
     return { code } as never;
   }
+  async printSalesOrder(code: string) {
+    return { code, document: 'SALES ORDER' } as never;
+  }
   async printDeliveryOrder(code: string) {
     return { code, document: 'SURAT JALAN' } as never;
   }
@@ -253,6 +256,7 @@ describe('delivery orders', () => {
     expect(await service.countDeliveryOrders({})).toBe(3);
     expect((await service.listDeliveryOrders({})).data).toHaveLength(3);
     expect((await service.getDeliveryOrder('DO-1')).code).toBe('DO-1');
+    expect((await service.printSalesOrder('SO-1')).document).toBe('SALES ORDER');
     expect((await service.printDeliveryOrder('DO-1')).document).toBe('SURAT JALAN');
     expect((await service.deliverDeliveryOrder('DO-1')).status).toBe('delivered');
     expect((await service.confirmDeliveryOrder('DO-1')).status).toBe('confirmed');
