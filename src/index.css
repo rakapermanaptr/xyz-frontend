@@ -101,3 +101,31 @@ button {
   size: A4;
   margin: 14mm;
 }
+
+/* UAT build (src/app/environment.ts): a badge on screen, a watermark on every printed page. */
+html[data-env='uat'] body::after {
+  content: 'UAT · data uji';
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9999;
+  pointer-events: none;
+  padding: 2px 12px 3px;
+  border-radius: 0 0 8px 8px;
+  background: #b45309;
+  color: #fff;
+  font: 600 11px/1.4 Inter, -apple-system, sans-serif;
+}
+@media print {
+  html[data-env='uat'] body::after {
+    content: 'UAT - BUKAN DOKUMEN RESMI';
+    top: 45%;
+    transform: translate(-50%, -50%) rotate(-35deg);
+    padding: 0;
+    background: none;
+    color: rgba(180, 83, 9, 0.22);
+    font-size: 40px;
+    white-space: nowrap;
+  }
+}

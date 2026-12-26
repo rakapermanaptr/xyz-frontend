@@ -1,0 +1,29 @@
+# UAT on Render (free). Steps: README of the backend repo, "UAT di Render + Neon". Not for go-live.
+services:
+  - type: web
+    name: xyz-trading-uat
+    runtime: static
+    branch: main
+    # Manual deploys only, so testers do not get a new version mid-test.
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: VITE_API_URL
+        value: /api/v1
+      - key: VITE_APP_ENV
+        value: uat
+    routes:
+      # Same address for the app and the API: the login cookie is SameSite=Strict.
+      - type: rewrite
+        source: /api/*
+        destination: https://xyz-trading-uat-api.onrender.com/api/*
+    headers:
+      - path: /*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
