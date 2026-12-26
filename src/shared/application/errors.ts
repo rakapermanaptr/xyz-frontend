@@ -79,6 +79,6 @@ export function userMessage(e: unknown): string {
 export function fieldErrors(e: unknown): Record<string, string> {
   if (!isAppError(e) || e.status !== 400) return {};
   const out: Record<string, string> = {};
-  for (const d of e.details) if (d.field && !(d.field in out)) out[d.field] = d.message;
+  for (const d of e.details) if (d.field && !(d.field in out)) out[d.field] = d.message || e.message;
   return out;
 }

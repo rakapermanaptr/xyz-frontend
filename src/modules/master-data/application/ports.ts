@@ -1,4 +1,5 @@
 import type { ListQuery, Page } from '../../../shared/application';
+import type { ImportKind } from '../domain/import';
 import type {
   Account,
   Customer,
@@ -44,7 +45,20 @@ export interface DocumentLine {
   amount: string;
 }
 
+/** `row` is the 0-based position in the submitted rows. */
+export interface ImportFinding {
+  row: number;
+  field: string;
+  message: string;
+}
+
 export interface MasterRepository {
+  /** Checks every row without saving. */
+  checkImport(kind: ImportKind, rows: Record<string, unknown>[]): Promise<{ issues: ImportFinding[] }>;
+  /** Saves all rows or none. */
+  saveImport(kind: ImportKind, rows: Record<string, unknown>[]): Promise<{ created: number }>;
+
+
   listCustomers(q: ListQuery): Promise<Page<Customer>>;
   getCustomer(code: string): Promise<Customer>;
   createCustomer(body: CustomerBody): Promise<Customer>;

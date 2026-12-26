@@ -7,3 +7,4 @@ export type { Customer, Supplier, Item, Account } from './domain/master';
 export { marginAmount, marginPct, meetsMarginTarget, ITEM_CATEGORIES } from './domain/master';
 export { itemKeys } from './ui/keys';
 export type { MasterDataService } from './application/master-data.service';
+export { ImportPage } from './ui/import';

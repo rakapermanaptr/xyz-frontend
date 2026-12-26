@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { AppError } from '../../../shared/application';
+import { AppError, fieldErrors } from '../../../shared/application';
 import type { SessionUser } from '../domain/session-user';
 import type { AuthGateway, AuthResult } from './ports';
 import { SessionStore } from './session-store';
-import { Login, Logout, RefreshSession, ReloadProfile } from './use-cases';
+import { ChangePassword, Login, Logout, RefreshSession, ReloadProfile } from './use-cases';
 
 const user = (over: Partial<SessionUser> = {}): SessionUser => ({
   id: 'u-1',
@@ -40,6 +40,11 @@ class FakeGateway implements AuthGateway {
   }
   async logout(): Promise<void> {
     this.calls.push('logout');
+  }
+  async changePassword(current: string): Promise<AuthResult> {
+    this.calls.push('changePassword');
+    if (current !== 'xyz2026') throw new AppError(400, 'VALIDATION_ERROR', 'Kata sandi saat ini salah', [{ field: 'currentPassword', message: '' }]);
+    return { accessToken: 'tok-new', user: this.profile };
   }
   async me(): Promise<SessionUser> {
     this.calls.push('me');
@@ -134,6 +139,24 @@ describe('auth use cases', () => {
     s.setSession('t', user());
     await expect(new RefreshSession(gw, s).execute()).rejects.toMatchObject({ code: 'NETWORK_ERROR' });
     expect(s.getState().status).toBe('authenticated');
+  });
+
+  it('ChangePassword checks the form first, then replaces the session', async () => {
+    const gw = new FakeGateway();
+    const s = new SessionStore();
+    s.setSession('t', user());
+    const change = (currentPassword: string, newPassword: string, repeatPassword = newPassword) =>
+      new ChangePassword(gw, s).execute({ currentPassword, newPassword, repeatPassword });
+    const fields = (p: Promise<void>) => p.then(() => ({}), fieldErrors);
+    expect(await fields(change('', 'pendek'))).toEqual({ currentPassword: 'Isi kata sandi saat ini', newPassword: 'Kata sandi minimal 8 karakter' });
+    expect(await fields(change('a', 'x'.repeat(73)))).toEqual({ newPassword: 'Kata sandi maksimal 72 karakter' });
+    expect(await fields(change('sandi-lama', 'sandi-lama'))).toEqual({ newPassword: 'Kata sandi baru harus berbeda dari yang lama' });
+    expect(await fields(change('xyz2026', 'sandi-baru-1', 'beda'))).toEqual({ repeatPassword: 'Tidak sama dengan kata sandi baru' });
+    expect(gw.calls).toEqual([]);
+    expect(await fields(change('salah', 'sandi-baru-1'))).toEqual({ currentPassword: 'Kata sandi saat ini salah' });
+    expect(s.getAccessToken()).toBe('t');
+    await change('xyz2026', 'sandi-baru-1');
+    expect(s.getAccessToken()).toBe('tok-new');
   });
 
   it('ReloadProfile re-reads access only when logged in', async () => {

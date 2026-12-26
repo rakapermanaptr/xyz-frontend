@@ -4,7 +4,8 @@ import { Icon } from '../../shared/ui/Icon';
 export interface TrialBalanceVals {
   reportPeriodLabel: string;
   branchLabel: string;
-  onExport: () => void;
+  onExportPdf: () => void;
+  onExportExcel: () => void;
   tbBalanced: boolean;
   tbUnbalancedNote: string;
   tbLaba: { nrCr: string; lrDr: string; val: string };
@@ -59,7 +60,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button
-            onClick={v.onExport}
+            onClick={v.onExportPdf}
             style={{
               background: '#fff',
               color: '#475569',
@@ -75,7 +76,7 @@ export function TrialBalance({ v }: { v: TrialBalanceVals }) {
             Export PDF
           </button>
           <button
-            onClick={v.onExport}
+            onClick={v.onExportExcel}
             style={{
               background: '#fff',
               color: '#3B5BF6',

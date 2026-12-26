@@ -17,6 +17,7 @@ import {
   type ScrapForm,
   type TransferResult,
 } from '../domain/inventory';
+import type { MovementRow } from '../domain/inventory';
 import type { InventoryRepository, StockQuery } from './ports';
 
 /** Local validation failure, shaped like the API's 400 so the UI handles both the same way. */
@@ -70,6 +71,15 @@ export class InventoryService {
   // ----- Movements -----
   listMovements(q: ListQuery) {
     return this.repo.listMovements(q);
+  }
+  /** Every movement matching the filter, for the export. */
+  async allMovements(q: ListQuery): Promise<MovementRow[]> {
+    const rows: MovementRow[] = [];
+    for (let page = 1; ; page++) {
+      const { data, meta } = await this.repo.listMovements({ ...q, page, pageSize: 200 });
+      rows.push(...data);
+      if (data.length === 0 || rows.length >= meta.total) return rows;
+    }
   }
   async countMovements(q: ListQuery): Promise<number> {
     return (await this.repo.listMovements({ ...q, page: 1, pageSize: 1 })).meta.total;

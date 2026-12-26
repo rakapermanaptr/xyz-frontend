@@ -1,6 +1,6 @@
 import type { HttpPort } from '../../shared/application';
 import { SessionStore } from './application/session-store';
-import { Login, Logout, RefreshSession, ReloadProfile } from './application/use-cases';
+import { ChangePassword, Login, Logout, RefreshSession, ReloadProfile } from './application/use-cases';
 import { HttpAuthGateway } from './infrastructure/http-auth-gateway';
 import { singleFlightRefresh } from './infrastructure/single-flight-refresh';
 
@@ -12,6 +12,7 @@ export function createAuthModule(http: HttpPort, onLoggedOut: () => void) {
   return {
     session,
     login: new Login(gateway, session),
+    changePassword: new ChangePassword(gateway, session),
     logout: new Logout(gateway, session, onLoggedOut),
     reloadProfile: new ReloadProfile(gateway, session),
     /** Single-flight (per tab) + Web Lock (across tabs) refresh; also restores the session on load. */

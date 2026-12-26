@@ -4,6 +4,7 @@ import type { FieldEvent } from '../../logic/types';
 export interface StockMovementsVals {
   branchLabel: string;
   onMutExport: () => void;
+  mutExportBusy: boolean;
   mutStats: { label: string; value: string; note: string }[];
   mutPills: { label: string; count: number; style: string; countStyle: string; onClick: () => void }[];
   mutQuery: string;
@@ -47,7 +48,9 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
         </div>
         <button
           onClick={v.onMutExport}
+          disabled={v.mutExportBusy}
           style={{
+            opacity: v.mutExportBusy ? 0.6 : 1,
             background: '#fff',
             color: '#475569',
             border: '1px solid #E2E8F0',
@@ -59,7 +62,7 @@ export function StockMovements({ v }: { v: StockMovementsVals }) {
             cursor: 'pointer',
           }}
         >
-          Export Kartu Stok
+          {v.mutExportBusy ? 'Menyiapkan…' : 'Export Excel'}
         </button>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'var(--cols-4, repeat(4,1fr))', gap: 16, marginBottom: 20 }}>

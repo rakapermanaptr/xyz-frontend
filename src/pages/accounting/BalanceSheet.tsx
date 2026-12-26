@@ -5,7 +5,8 @@ import { Icon } from '../../shared/ui/Icon';
 export interface BalanceSheetVals {
   reportPeriodLabel: string;
   branchLabel: string;
-  onBsExport: () => void;
+  onExportPdf: () => void;
+  onExportExcel: () => void;
   bsBalanced: boolean;
   bsTotalAset: string;
   bsCards: { label: string; value: string; sub: string; c: string }[];
@@ -47,7 +48,7 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button
-            onClick={v.onBsExport}
+            onClick={v.onExportPdf}
             style={{
               background: '#fff',
               color: '#475569',
@@ -63,7 +64,7 @@ export function BalanceSheet({ v }: { v: BalanceSheetVals }) {
             Export PDF
           </button>
           <button
-            onClick={v.onBsExport}
+            onClick={v.onExportExcel}
             style={{
               background: '#fff',
               color: '#3B5BF6',

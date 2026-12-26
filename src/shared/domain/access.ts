@@ -33,7 +33,7 @@ export const PAGE_MODULE: Record<string, AccessModule> = {
   dashboard: 'dashboard',
   customer: 'master_data', customer_detail: 'master_data', customer_new: 'master_data',
   supplier: 'master_data', supplier_detail: 'master_data', supplier_new: 'master_data',
-  coa: 'master_data', coa_new: 'master_data', item_new: 'master_data',
+  coa: 'master_data', coa_new: 'master_data', item_new: 'master_data', import: 'master_data',
   inventory: 'inventory', item_detail: 'inventory', item_edit: 'master_data', item_mutasi: 'inventory', mutasi: 'inventory',
   po: 'purchase_order', po_new: 'purchase_order', po_detail: 'purchase_order',
   grn: 'grn_do', grn_new: 'grn_do', grn_detail: 'grn_do',
@@ -54,11 +54,14 @@ export const PAGE_MODULE: Record<string, AccessModule> = {
 /** Admin actions: creating/editing users and the go-live opening balances. */
 const FULL_PAGES = new Set(['user_new', 'saldo_awal']);
 
+/** Pages that change data without the `_new`/`_edit` suffix. */
+const EDIT_PAGES = new Set(['import']);
+
 /** Level a page needs: create/edit screens need `edit`, everything else `view`. */
 export function pageRequirement(page: string): { module: AccessModule; level: AccessLevel } | null {
   const module = PAGE_MODULE[page];
   if (!module) return null;
-  const level: AccessLevel = FULL_PAGES.has(page) ? 'full' : /_new$|_edit$/.test(page) ? 'edit' : 'view';
+  const level: AccessLevel = FULL_PAGES.has(page) ? 'full' : EDIT_PAGES.has(page) || /_new$|_edit$/.test(page) ? 'edit' : 'view';
   return { module, level };
 }
 

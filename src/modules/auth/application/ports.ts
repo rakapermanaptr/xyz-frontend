@@ -10,5 +10,7 @@ export interface AuthGateway {
   login(email: string, password: string): Promise<AuthResult>;
   refresh(): Promise<AuthResult>;
   logout(): Promise<void>;
+  /** The server ends the user's other sessions and returns a new one for this browser. */
+  changePassword(currentPassword: string, newPassword: string): Promise<AuthResult>;
   me(): Promise<SessionUser>;
 }

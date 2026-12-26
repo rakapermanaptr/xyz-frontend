@@ -1,6 +1,7 @@
 import { QueryClient } from '@tanstack/react-query';
 import { ApiClient } from '../api/client';
-import { isAppError } from '../shared/application';
+import { isAppError, type SpreadsheetPort } from '../shared/application';
+import { XlsxSpreadsheet } from '../shared/infrastructure/xlsx-spreadsheet';
 import { createAuthModule } from '../modules/auth/composition';
 import { createMasterDataModule } from '../modules/master-data/composition';
 import { createApprovalModule } from '../modules/approval/composition';
@@ -60,6 +61,7 @@ export function createServices(baseUrl: string = import.meta.env.VITE_API_URL ??
     creditNotes: createCreditNotesModule(http),
     dashboard: createDashboardModule(http),
     ...createSettingsModule(http),
+    spreadsheet: new XlsxSpreadsheet() as SpreadsheetPort,
     lastRequestId: () => lastRequestId,
   };
 }

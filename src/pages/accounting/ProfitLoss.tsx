@@ -4,7 +4,8 @@ import { css } from '../../lib/css';
 export interface ProfitLossVals {
   reportPeriodLabel: string;
   branchLabel: string;
-  onPnlExport: () => void;
+  onExportPdf: () => void;
+  onExportExcel: () => void;
   pnlCards: { label: string; value: string; sub: string; c: string }[];
   pnlCurLabel: string;
   pnlPrevLabel: string;
@@ -71,7 +72,7 @@ export function ProfitLoss({ v }: { v: ProfitLossVals }) {
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
           <button
-            onClick={v.onPnlExport}
+            onClick={v.onExportPdf}
             style={{
               background: '#fff',
               color: '#475569',
@@ -87,7 +88,7 @@ export function ProfitLoss({ v }: { v: ProfitLossVals }) {
             Export PDF
           </button>
           <button
-            onClick={v.onPnlExport}
+            onClick={v.onExportExcel}
             style={{
               background: '#fff',
               color: '#3B5BF6',

@@ -34,6 +34,7 @@ import {
   type StockRow,
   validateMovement,
 } from '../domain/inventory';
+import { movementReport } from '../domain/movement-report';
 import {
   BRANCH_NAME,
   BTN_PRIMARY,
@@ -446,7 +447,7 @@ function MovementPanel({ itemCode, uom, avgCost, stock }: { itemCode: string; uo
 const MOVE_PILLS = MOVEMENT_FILTERS.map((f) => ({ key: f.key as string, label: f.label as string }));
 
 export function StockMovementsPage({ v }: ViewProps) {
-  const { logic } = useApp();
+  const { logic, services } = useApp();
   const feedback = useFeedback();
   const inventory = useInventory();
   const { warehouse, ready } = useWarehouseParam();
@@ -470,6 +471,15 @@ export function StockMovementsPage({ v }: ViewProps) {
     },
     enabled: ready,
   });
+  const exportExcel = useSubmit(
+    async () => {
+      const typeLabel = MOVE_PILLS.find((p) => p.key === type)?.label ?? 'Semua jenis';
+      const filterLabel = [v.branchLabel, typeLabel, ...(q ? [`pencarian "${q}"`] : [])].join(' · ');
+      const all = await inventory.allMovements(filter);
+      await services.spreadsheet.downloadReport(movementReport(all, filterLabel, `Mutasi Stok ${localDateOf(new Date())}`));
+    },
+    { feedback },
+  );
   const c = counts.data;
   const rows = (list.data?.data ?? []).map((m, i) => ({
     date: formatLocalDate(m.date),
@@ -510,7 +520,8 @@ export function StockMovementsPage({ v }: ViewProps) {
             setPage(1);
             logic.setState({ mutQuery: e.target.value });
           },
-          onMutExport: () => feedback.toast('Export mutasi stok belum tersedia di API', 'info'),
+          onMutExport: () => void exportExcel.run(),
+          mutExportBusy: exportExcel.busy,
         }}
       />
       <Pagination meta={list.data?.meta} onPage={setPage} />

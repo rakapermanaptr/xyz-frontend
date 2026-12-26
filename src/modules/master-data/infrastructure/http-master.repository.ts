@@ -3,12 +3,14 @@ import type {
   AccountBody,
   CustomerBody,
   DocumentLine,
+  ImportFinding,
   ItemBody,
   MasterRepository,
   OpenDocument,
   PartyBalance,
   SupplierBody,
 } from '../application/ports';
+import type { ImportKind } from '../domain/import';
 import type { Account, Customer, Item, Supplier } from '../domain/master';
 
 interface AgingResponse {
@@ -56,6 +58,13 @@ export class HttpMasterRepository implements MasterRepository {
 
   constructor(http: HttpPort) {
     this.http = http;
+  }
+
+  checkImport(kind: ImportKind, rows: Record<string, unknown>[]) {
+    return this.http.post<{ issues: ImportFinding[] }>(`/imports/${kind}/check`, { body: { rows } });
+  }
+  saveImport(kind: ImportKind, rows: Record<string, unknown>[]) {
+    return this.http.post<{ created: number }>(`/imports/${kind}`, { body: { rows } });
   }
 
   listCustomers(q: ListQuery) {

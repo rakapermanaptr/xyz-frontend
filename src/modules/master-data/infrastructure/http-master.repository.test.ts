@@ -16,6 +16,17 @@ function fakeHttp(responses: Record<string, unknown> = {}) {
 }
 
 describe('HttpMasterRepository', () => {
+  it('maps the bulk import endpoints', async () => {
+    const { http, calls } = fakeHttp();
+    const repo = new HttpMasterRepository(http);
+    await repo.checkImport('items', [{ code: 'A' }]);
+    await repo.saveImport('customers', [{ name: 'B' }]);
+    expect(calls).toEqual([
+      { method: 'POST', path: '/imports/items/check', opts: { body: { rows: [{ code: 'A' }] } } },
+      { method: 'POST', path: '/imports/customers', opts: { body: { rows: [{ name: 'B' }] } } },
+    ]);
+  });
+
   it('maps CRUD calls to the REST endpoints with encoded codes', async () => {
     const { http, calls } = fakeHttp();
     const repo = new HttpMasterRepository(http);

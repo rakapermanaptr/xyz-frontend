@@ -1,4 +1,5 @@
 import { AppError, isAppError } from '../../../shared/application';
+import { validatePasswordChange, type PasswordForm } from '../domain/password';
 import type { AuthGateway } from './ports';
 import type { SessionStore } from './session-store';
 
@@ -63,6 +64,30 @@ export class ReloadProfile {
   async execute(): Promise<void> {
     if (this.session.getState().status !== 'authenticated') return;
     this.session.updateUser(await this.gateway.me());
+  }
+}
+
+export class ChangePassword {
+  private readonly gateway: AuthGateway;
+  private readonly session: SessionStore;
+
+  constructor(gateway: AuthGateway, session: SessionStore) {
+    this.gateway = gateway;
+    this.session = session;
+  }
+
+  async execute(form: PasswordForm): Promise<void> {
+    const errors = validatePasswordChange(form);
+    if (Object.keys(errors).length > 0) {
+      throw new AppError(
+        400,
+        'VALIDATION_ERROR',
+        'Periksa kembali isian yang ditandai.',
+        Object.entries(errors).map(([field, message]) => ({ field, message })),
+      );
+    }
+    const result = await this.gateway.changePassword(form.currentPassword, form.newPassword);
+    this.session.setSession(result.accessToken, result.user);
   }
 }
 

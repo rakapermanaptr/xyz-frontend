@@ -80,6 +80,8 @@ describe('HttpAuthGateway', () => {
     await expect(gw.login('a@b', 'p')).resolves.toEqual({ accessToken: 't', user });
     expect(http.post).toHaveBeenCalledWith('/auth/login', { body: { email: 'a@b', password: 'p' } });
     await expect(gw.refresh()).resolves.toEqual({ accessToken: 't', user });
+    await expect(gw.changePassword('a', 'b')).resolves.toEqual({ accessToken: 't', user });
+    expect(http.post).toHaveBeenCalledWith('/auth/change-password', { body: { currentPassword: 'a', newPassword: 'b' } });
     await expect(gw.logout()).resolves.toBeUndefined();
     await expect(gw.me()).resolves.toBe(user);
     expect(http.get).toHaveBeenCalledWith('/auth/me');

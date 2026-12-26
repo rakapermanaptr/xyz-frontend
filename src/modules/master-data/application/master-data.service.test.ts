@@ -13,6 +13,18 @@ function page<T>(rows: T[], q: ListQuery = {}): Page<T> {
 /** In-memory fake with the API's version semantics (stale version → VERSION_CONFLICT). */
 class FakeRepo implements MasterRepository {
   customers: Customer[] = [];
+  imported: Record<string, unknown>[] = [];
+  async checkImport(_kind: string, rows: Record<string, unknown>[]) {
+    this.calls.push('check:' + rows.length);
+    return { issues: rows.flatMap((r, row) => [
+      ...(r.code === 'ADA-1' ? [{ row, field: 'code', message: 'Kode item sudah terdaftar di sistem' }] : []),
+      ...(r.creditLimit === '' ? [{ row, field: 'creditLimit', message: 'dari server' }, { row, field: 'type', message: 'tipe' }] : []),
+    ]) };
+  }
+  async saveImport(_kind: string, rows: Record<string, unknown>[]) {
+    this.imported = rows;
+    return { created: rows.length };
+  }
   suppliers: Supplier[] = [];
   items: Item[] = [
     {
@@ -141,6 +153,23 @@ const customerForm = {
 const itemForm = { name: 'Film Baru', cat: 'AUTO FILM', uom: 'Roll', reorder: '5', price: '1000000', margin: '25' };
 
 describe('MasterDataService', () => {
+  it('reviews an import with file and server problems in file order, then saves the API bodies', async () => {
+    const repo = new FakeRepo();
+    const svc = new MasterDataService(repo);
+    const head = ['Kode', 'Nama', 'Kategori', 'Satuan', 'Harga Jual'];
+    const bad = await svc.reviewImport('items', [head, ['ADA-1', 'Film', 'AUTO FILM', 'Roll', 100]]);
+    expect(bad.issues).toEqual([{ excelRow: 2, column: 'Kode', message: 'Kode item sudah terdaftar di sistem' }]);
+    const customers = await svc.reviewImport('customers', [['Nama', 'Tipe', 'Termin', 'Plafon Kredit'], ['PT A', 'Dealer', 'COD', null]]);
+    // One message per cell: the file's own wins over the server's.
+    expect(customers.issues.map((i) => [i.column, i.message])).toEqual([['Plafon Kredit', 'Isi dengan angka, atau tulis "Tanpa batas"'], ['Tipe', 'tipe']]);
+    expect((await svc.reviewImport('items', [head])).fileProblem).toContain('belum berisi data');
+    expect(repo.calls).toEqual(['check:1', 'check:1']);
+    const good = await svc.reviewImport('items', [head, ['BARU-1', 'Film', 'auto film', 'Roll', 100]]);
+    expect(await svc.saveImport('items', good.rows)).toEqual({ created: 1 });
+    expect(repo.imported).toEqual([{ code: 'BARU-1', name: 'Film', category: 'AUTO FILM', uom: 'Roll', reorderPoint: '0', sellPrice: '100' }]);
+  });
+
+
   it('creates a customer after local validation', async () => {
     const repo = new FakeRepo();
     const svc = new MasterDataService(repo);

@@ -11,6 +11,7 @@ import {
   CustomerDetailPage,
   CustomerListPage,
   CustomerNewPage,
+  ImportPage,
   ItemEditPage,
   ItemNewPage,
   SupplierDetailPage,
@@ -71,7 +72,7 @@ import {
 import { AssetDetailPage, AssetFormPage, AssetListPage } from '../modules/assets';
 import { CreditNoteDetailPage, CreditNoteFormPage, CreditNoteListPage } from '../modules/credit-notes';
 import { DashboardPage } from '../modules/dashboard';
-import { CompanyPage, MonitoringPage, OpeningBalancePage, RoleAccessPage, UserFormPage, UserListPage, useCompanyBrand } from '../modules/settings';
+import { ChangePasswordPage, CompanyPage, MonitoringPage, OpeningBalancePage, RoleAccessPage, UserFormPage, UserListPage, useCompanyBrand } from '../modules/settings';
 import type { ViewProps } from './types';
 
 export function AppView({ v: base }: ViewProps) {
@@ -214,6 +215,10 @@ export function AppView({ v: base }: ViewProps) {
           {v.isCnDetail && <CreditNoteDetailPage v={v} />}
           {/* NOTA KREDIT — BARU */}
           {v.isCnNew && <CreditNoteFormPage v={v} />}
+          {/* IMPORT MASTER DATA */}
+          {v.isImport && <ImportPage />}
+          {/* GANTI KATA SANDI */}
+          {v.isPassword && <ChangePasswordPage />}
           {/* USERS */}
           {v.isUsers && <UserListPage />}
           {/* USER — TAMBAH / EDIT */}

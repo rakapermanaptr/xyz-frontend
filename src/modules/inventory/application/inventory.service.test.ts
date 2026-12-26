@@ -265,6 +265,20 @@ describe('InventoryService — scrap', () => {
 });
 
 describe('InventoryService — reads', () => {
+  it('allMovements walks every page, and stops when rows disappear meanwhile', async () => {
+    const many = Array.from({ length: 450 }, (_, i) => ({ reference: 'M' + i }));
+    const pages: number[] = [];
+    let total = many.length;
+    repo.listMovements = async (q: ListQuery) => {
+      pages.push(q.page!);
+      return { data: many.slice((q.page! - 1) * q.pageSize!, q.page! * q.pageSize!) as never[], meta: { page: q.page!, pageSize: q.pageSize!, total } };
+    };
+    expect((await svc.allMovements({ type: 'in' })).map((m) => m.reference)).toEqual(many.map((m) => m.reference));
+    expect(pages).toEqual([1, 2, 3]);
+    total = 999;
+    expect(await svc.allMovements({})).toHaveLength(450);
+  });
+
   it('passes queries through to the repository', async () => {
     expect(await svc.stock()).toEqual([]);
     expect((await svc.stockCard('A')).item.code).toBe('A');

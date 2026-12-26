@@ -14,7 +14,10 @@ import {
   type ItemForm,
   type SupplierForm,
 } from '../domain/master';
+import { readImportSheet, toFileIssues, type ImportIssue, type ImportKind, type ImportRow, type ImportSheet, type RawCell } from '../domain/import';
 import type { MasterRepository } from './ports';
+
+export type ImportReview = ImportSheet;
 
 /** Local validation failure, shaped exactly like the API's 400 so the UI handles both the same way. */
 function invalid(errors: FieldErrors): AppError {
@@ -82,6 +85,21 @@ export class MasterDataService {
   /** Number of records matching a filter, without loading them (pill counters). */
   async countCustomers(q: ListQuery): Promise<number> {
     return (await this.repo.listCustomers({ ...q, page: 1, pageSize: 1 })).meta.total;
+  }
+
+  // ----- bulk import -----
+  /** Every problem at once: what the sheet itself shows plus what the server finds. Saves nothing. */
+  async reviewImport(kind: ImportKind, sheet: RawCell[][]): Promise<ImportReview> {
+    const read = readImportSheet(kind, sheet);
+    if (read.fileProblem) return read;
+    const { issues } = await this.repo.checkImport(kind, read.rows.map((r) => r.body));
+    const cell = (i: ImportIssue) => `${i.excelRow}|${i.column}`;
+    const known = new Set(read.issues.map(cell));
+    const more = toFileIssues(kind, read.rows, issues).filter((i) => !known.has(cell(i)));
+    return { ...read, issues: [...read.issues, ...more].sort((a, b) => a.excelRow - b.excelRow) };
+  }
+  saveImport(kind: ImportKind, rows: ImportRow[]) {
+    return this.repo.saveImport(kind, rows.map((r) => r.body));
   }
 
   // ----- commands -----

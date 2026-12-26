@@ -25,6 +25,7 @@ export interface HeaderVals {
   currUserInit: string;
   roleMenuOpen: boolean;
   currUserEmail: string;
+  gotoPassword: () => void;
   doLogout: () => void;
 }
 
@@ -299,6 +300,28 @@ export function Header({ v, navOpen, onToggleNav }: { v: HeaderVals; navOpen: bo
                 <div style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>{v.currUserEmail}</div>
                 <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 6 }}>{v.currUserSub}</div>
               </div>
+              <button
+                onClick={v.gotoPassword}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 8,
+                  border: 'none',
+                  borderTop: '1px solid #F1F5F9',
+                  background: 'none',
+                  fontFamily: 'inherit',
+                  fontSize: 13,
+                  fontWeight: 600,
+                  color: '#334155',
+                  padding: '10px 8px',
+                  cursor: 'pointer',
+                  textAlign: 'left',
+                }}
+              >
+                <Icon name="lock" size={16} />
+                Ganti Kata Sandi
+              </button>
               <button
                 onClick={v.doLogout}
                 style={{

@@ -27,13 +27,14 @@ import {
   type ProfitLoss as ProfitLossReport,
 } from '../domain/accounting';
 import { BTN_PRIMARY, BTN_SECONDARY, INPUT, useAccounting } from './common';
+import { balanceSheetReport, profitLossReport, trialBalanceReport } from '../domain/report-export';
 import { periodKeys, reportKeys } from './keys';
+import { useReportExport } from './use-report-export';
 
 /** Whole rupiah, blank for zero — the worksheet's cell format. */
 const cell = (v: string) => (toDec(v).isZero() ? '' : formatDecimal(v, 0));
 const num = (v: string) => formatDecimal(v, 0);
 const rp = (v: string) => 'Rp ' + formatDecimal(v, 0);
-const notExported = (feedback: ReturnType<typeof useFeedback>) => () => feedback.toast('Export belum tersedia di API — gunakan cetak browser untuk sementara', 'info');
 
 /** Selected report period, shared by the three report pages (default: current month). */
 function useReportPeriod(): [PeriodText, (p: PeriodText) => void] {
@@ -117,10 +118,10 @@ function PeriodBar({ period, onPeriod, extra }: { period: PeriodText; onPeriod: 
 
 export function TrialBalancePage({ v }: ViewProps) {
   const accounting = useAccounting();
-  const feedback = useFeedback();
   const branch = useBranchParam();
   const [period, setPeriod] = useReportPeriod();
   const tb = useQuery({ queryKey: reportKeys.trialBalance(period, branch), queryFn: () => accounting.trialBalance(period, branch), placeholderData: keepPreviousData });
+  const exports = useReportExport(() => trialBalanceReport(tb.data!, v.branchLabel));
 
   const bar = <PeriodBar period={period} onPeriod={setPeriod} />;
   if (tb.isLoading) return (<>{bar}<PageMessage text="Memuat trial balance…" /></>);
@@ -173,9 +174,11 @@ export function TrialBalancePage({ v }: ViewProps) {
           },
           tbBalanced: ws.balanced,
           tbUnbalancedNote: ws.balanced ? '' : 'Neraca tidak seimbang — total debit dan kredit berbeda. Periksa jurnal periode ini.',
-          onExport: notExported(feedback),
+          onExportPdf: exports.onPdf,
+          onExportExcel: exports.onExcel,
         }}
       />
+      {exports.preview}
     </>
   );
 }
@@ -240,11 +243,11 @@ function plGroups(pl: ProfitLossReport) {
 export function ProfitLossPage({ v }: ViewProps) {
   const { logic } = useApp();
   const accounting = useAccounting();
-  const feedback = useFeedback();
   const branch = useBranchParam();
   const [period, setPeriod] = useReportPeriod();
   const compare = logic.state.pnlCompare;
   const pl = useQuery({ queryKey: reportKeys.profitLoss(period, compare, branch), queryFn: () => accounting.profitLoss(period, compare, branch), placeholderData: keepPreviousData });
+  const exports = useReportExport(() => profitLossReport(pl.data!, v.branchLabel));
 
   const bar = (
     <PeriodBar
@@ -285,22 +288,24 @@ export function ProfitLossPage({ v }: ViewProps) {
           ],
           pnlGroups: groups,
           pnlNet: plRow('Laba Bersih', r.netProfit, revenue),
-          onPnlExport: notExported(feedback),
+          onExportPdf: exports.onPdf,
+          onExportExcel: exports.onExcel,
         }}
       />
+      {exports.preview}
     </>
   );
 }
 
 export function BalanceSheetPage({ v }: ViewProps) {
   const accounting = useAccounting();
-  const feedback = useFeedback();
   const branch = useBranchParam();
   const [period, setPeriod] = useReportPeriod();
   const today = localDateOf(new Date());
   // Current month: position as of today; past months: as of their last day.
   const asOf = periodOf(today) === period ? today : lastDayOf(period);
   const bs = useQuery({ queryKey: reportKeys.balanceSheet(asOf, branch), queryFn: () => accounting.balanceSheet(asOf, branch), placeholderData: keepPreviousData });
+  const exports = useReportExport(() => balanceSheetReport(bs.data!, formatLocalDate(bs.data!.asOf), v.branchLabel));
 
   const bar = <PeriodBar period={period} onPeriod={setPeriod} />;
   if (bs.isLoading) return (<>{bar}<PageMessage text="Memuat neraca…" /></>);
@@ -334,9 +339,11 @@ export function BalanceSheetPage({ v }: ViewProps) {
             { label: 'Total Ekuitas', value: rp(r.equity.total), sub: pctOf(r.equity.total, r.assets.total) + ' dari aset', c: '#16A34A' },
             { label: 'Aset Lancar', value: rp(current), sub: 'rasio lancar ' + currentRatio, c: '#0891B2' },
           ],
-          onBsExport: notExported(feedback),
+          onExportPdf: exports.onPdf,
+          onExportExcel: exports.onExcel,
         }}
       />
+      {exports.preview}
     </>
   );
 }

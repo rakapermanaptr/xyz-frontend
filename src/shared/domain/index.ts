@@ -11,3 +11,4 @@ export * from './payment';
 export * from './aging';
 export * from './currency';
 export * from './company';
+export * from './report-table';

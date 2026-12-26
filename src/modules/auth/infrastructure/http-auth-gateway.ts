@@ -28,6 +28,10 @@ export class HttpAuthGateway implements AuthGateway {
     await this.http.post<void>('/auth/logout');
   }
 
+  async changePassword(currentPassword: string, newPassword: string): Promise<AuthResult> {
+    return toResult(await this.http.post<AuthResponse>('/auth/change-password', { body: { currentPassword, newPassword } }));
+  }
+
   me(): Promise<SessionUser> {
     return this.http.get<SessionUser>('/auth/me');
   }

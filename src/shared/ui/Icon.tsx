@@ -17,6 +17,12 @@ const PATHS = {
       <path d="M4 18h16" />
     </>
   ),
+  lock: (
+    <>
+      <rect width="18" height="11" x="3" y="11" rx="2" />
+      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+    </>
+  ),
   check: <path d="M20 6 9 17l-5-5" />,
   x: (
     <>

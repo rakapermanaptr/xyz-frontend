@@ -126,6 +126,7 @@ const NAV: { label?: string; items: { label: string; page: string }[] }[] = [
       { label: 'Supplier', page: 'supplier' },
       { label: 'Inventory', page: 'inventory' },
       { label: 'COA', page: 'coa' },
+      { label: 'Import Data', page: 'import' },
     ],
   },
   {
@@ -205,6 +206,8 @@ const CRUMBS: Record<string, readonly [string, string]> = {
   supplier_new: ['Master Data', 'Tambah Supplier'],
   coa: ['Master Data', 'Chart of Account'],
   coa_new: ['Master Data', 'Tambah Akun'],
+  import: ['Master Data', 'Import Data'],
+  sandi: ['Akun', 'Ganti Kata Sandi'],
   item_new: ['Master Data', 'Tambah Item'],
   po: ['Pembelian', 'Purchase Order'],
   po_new: ['Pembelian', 'Buat Purchase Order'],
@@ -473,6 +476,7 @@ export class TradingLogic extends Store<State> {
         'width:36px; height:36px; border-radius:50%; background:#E2E8F0; color:#334155; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:13px; flex-shrink:0;',
       roleMenuOpen: this.state.roleMenuOpen,
       toggleRoleMenu: this.toggleRoleMenu,
+      gotoPassword: () => this.navigate('sandi', { roleMenuOpen: false }),
       // Inbox-driven values start empty; the approval shell fills them from the API inbox.
       notifOpen: this.state.notifOpen,
       toggleNotif: this.toggleNotif,
@@ -550,6 +554,8 @@ export class TradingLogic extends Store<State> {
       isCn: page === 'cn',
       isCnNew: page === 'cn_new',
       isCnDetail: page === 'cn_detail',
+      isImport: page === 'import',
+      isPassword: page === 'sandi',
       isCompany: page === 'perusahaan',
       isUsers: page === 'users',
       isUserNew: page === 'user_new',
