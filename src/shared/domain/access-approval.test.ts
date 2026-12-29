@@ -41,6 +41,9 @@ describe('access', () => {
     expect(pageRequirement('unknown')).toBeNull();
     expect(canOpenPage({ master_data: 'view' }, 'customer')).toBe(true);
     expect(canOpenPage({ master_data: 'view' }, 'customer_new')).toBe(false);
+    expect(canOpenPage({ master_data: 'view' }, 'customer_edit')).toBe(false);
+    expect(canOpenPage({ master_data: 'edit' }, 'customer_edit')).toBe(true);
+    expect(canOpenPage({ master_data: 'view' }, 'supplier_edit')).toBe(false);
     // Fase 6: user forms need full user management; opening balances are Admin-only whatever the matrix says.
     expect(canOpenPage({ user_management: 'view' }, 'users')).toBe(true);
     expect(canOpenPage({ user_management: 'view' }, 'user_new')).toBe(false);

@@ -4,6 +4,10 @@ import type { FieldEvent } from '../../logic/types';
 export interface CustomerNewVals {
   gotoCustList: () => void;
   custNewCode: string;
+  /** Edit an existing customer instead of adding one. */
+  custEditing?: boolean;
+  custCities: string[];
+  custTerms: string[];
   saveCust: () => void;
   custForm: {
     name: string;
@@ -27,6 +31,7 @@ export interface CustomerNewVals {
   branchLabel: string;
 }
 
+/** Customer form, for adding (default) and editing (`custEditing`). */
 export function CustomerNew({ v }: { v: CustomerNewVals }) {
   return (
     <div>
@@ -47,7 +52,7 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
           marginBottom: 16,
         }}
       >
-        ← Kembali ke daftar
+        {v.custEditing ? '← Kembali ke detail customer' : '← Kembali ke daftar'}
       </button>
       <div
         style={{
@@ -60,9 +65,9 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Tambah Customer</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{v.custEditing ? 'Edit Customer' : 'Tambah Customer'}</h1>
           <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
-            Daftarkan pelanggan baru · kode{' '}
+            {v.custEditing ? 'Ubah data pelanggan' : 'Daftarkan pelanggan baru'} · kode{' '}
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>
               {v.custNewCode}
             </span>
@@ -99,7 +104,7 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
               cursor: 'pointer',
             }}
           >
-            Simpan Customer
+            {v.custEditing ? 'Simpan Perubahan' : 'Simpan Customer'}
           </button>
         </div>
       </div>
@@ -182,7 +187,7 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
                   <option value="Dealer">Dealer</option>
                   <option value="Workshop">Workshop</option>
                   <option value="Retail">Retail</option>
-                  <option value="Korporat">Korporat</option>
+                  {!v.custEditing && <option value="Korporat">Korporat</option>}
                 </select>
                 <FieldError msg={v.custErr?.type} />
               </div>
@@ -227,24 +232,39 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
                 >
                   Status
                 </label>
-                <select
-                  value={String(v.custForm.active)}
-                  onChange={v.custH.active}
-                  style={{
-                    width: '100%',
-                    fontFamily: 'inherit',
-                    fontSize: 13,
-                    padding: '8px 12px',
-                    border: '1px solid #E2E8F0',
-                    borderRadius: 8,
-                    background: '#fff',
-                    color: '#1E293B',
-                    cursor: 'pointer',
-                  }}
-                >
-                  <option value="true">Aktif</option>
-                  <option value="false">Nonaktif</option>
-                </select>
+                {v.custEditing ? (
+                  <div
+                    style={{
+                      fontSize: 13,
+                      padding: '8px 12px',
+                      border: '1px solid #EEF2F6',
+                      borderRadius: 8,
+                      background: '#F8FAFC',
+                      color: '#64748B',
+                    }}
+                  >
+                    {String(v.custForm.active) === 'true' ? 'Aktif' : 'Nonaktif'} · ubah dari halaman detail
+                  </div>
+                ) : (
+                  <select
+                    value={String(v.custForm.active)}
+                    onChange={v.custH.active}
+                    style={{
+                      width: '100%',
+                      fontFamily: 'inherit',
+                      fontSize: 13,
+                      padding: '8px 12px',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: 8,
+                      background: '#fff',
+                      color: '#1E293B',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    <option value="true">Aktif</option>
+                    <option value="false">Nonaktif</option>
+                  </select>
+                )}
                 <FieldError msg={v.custErr?.active} />
               </div>
               <div>
@@ -274,12 +294,11 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="Jakarta">Jakarta</option>
-                  <option value="Surabaya">Surabaya</option>
-                  <option value="Bandung">Bandung</option>
-                  <option value="Bogor">Bogor</option>
-                  <option value="Semarang">Semarang</option>
-                  <option value="Medan">Medan</option>
+                  {v.custCities.map((c) => (
+                    <option key={c} value={c}>
+                      {c || 'Belum diisi'}
+                    </option>
+                  ))}
                 </select>
                 <FieldError msg={v.custErr?.city} />
               </div>
@@ -481,10 +500,11 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="COD">COD / Tunai</option>
-                  <option value="Net 14">Net 14</option>
-                  <option value="Net 30">Net 30</option>
-                  <option value="Net 60">Net 60</option>
+                  {v.custTerms.map((t) => (
+                    <option key={t} value={t}>
+                      {t === 'COD' ? 'COD / Tunai' : t}
+                    </option>
+                  ))}
                 </select>
                 <FieldError msg={v.custErr?.term} />
               </div>
@@ -586,8 +606,9 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
                   }}
                 >
                   <option value="PPN 11%">PPN 11%</option>
-                  <option value="PPN 12%">PPN 12%</option>
-                  <option value="Termasuk PPN">Termasuk PPN (inklusif)</option>
+                  {/* Only PPN / Non-PPN is stored, so the edit form offers just those two. */}
+                  {!v.custEditing && <option value="PPN 12%">PPN 12%</option>}
+                  {!v.custEditing && <option value="Termasuk PPN">Termasuk PPN (inklusif)</option>}
                   <option value="Non-PPN">Non-PPN</option>
                 </select>
                 <FieldError msg={v.custErr?.ppn} />
@@ -604,15 +625,23 @@ export function CustomerNew({ v }: { v: CustomerNewVals }) {
           }}
         >
           <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Catatan</div>
-          <p style={{ margin: 0, fontSize: 13, lineHeight: '1.6', color: '#64748B' }}>
-            Kode customer dibuat otomatis berurutan. Field bertanda{' '}
-            <span style={{ color: '#DC2626' }}>*</span> wajib diisi. Limit kredit menjadi acuan blokir pada
-            saat pembuatan Sales Order.
-          </p>
+          {v.custEditing ? (
+            <p style={{ margin: 0, fontSize: 13, lineHeight: '1.6', color: '#64748B' }}>
+              Nama, alamat, dan NPWP baru juga tampil di dokumen lama customer ini, termasuk saat dicetak ulang.
+              Termin baru berlaku untuk dokumen yang dibuat setelah ini. Status PPN baru berlaku untuk Quotation dan
+              Sales Order yang dibuat atau diedit setelah ini.
+            </p>
+          ) : (
+            <p style={{ margin: 0, fontSize: 13, lineHeight: '1.6', color: '#64748B' }}>
+              Kode customer dibuat otomatis berurutan. Field bertanda{' '}
+              <span style={{ color: '#DC2626' }}>*</span> wajib diisi. Limit kredit menjadi acuan blokir pada
+              saat pembuatan Sales Order.
+            </p>
+          )}
           <div style={{ height: 1, background: '#E2E8F0', margin: '16px 0' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#94A3B8' }}>Kode otomatis</span>
+              <span style={{ color: '#94A3B8' }}>{v.custEditing ? 'Kode customer' : 'Kode otomatis'}</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 600, color: '#3B5BF6' }}>
                 {v.custNewCode}
               </span>

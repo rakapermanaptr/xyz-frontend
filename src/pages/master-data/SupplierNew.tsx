@@ -4,6 +4,12 @@ import type { FieldEvent } from '../../logic/types';
 export interface SupplierNewVals {
   gotoSupList: () => void;
   supNewCode: string;
+  /** Edit an existing supplier instead of adding one. */
+  supEditing?: boolean;
+  supCountries: { code: string; name: string }[];
+  /** null = free text (supplier abroad). */
+  supCities: string[] | null;
+  supTerms: string[];
   saveSup: () => void;
   supForm: {
     name: string;
@@ -11,6 +17,7 @@ export interface SupplierNewVals {
     pic: string;
     phone: string;
     email: string;
+    country: string;
     city: string;
     address: string;
     npwp: string;
@@ -22,6 +29,7 @@ export interface SupplierNewVals {
   branchLabel: string;
 }
 
+/** Supplier form, for adding (default) and editing (`supEditing`). */
 export function SupplierNew({ v }: { v: SupplierNewVals }) {
   return (
     <div>
@@ -42,7 +50,7 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
           marginBottom: 16,
         }}
       >
-        ← Kembali ke daftar
+        {v.supEditing ? '← Kembali ke detail supplier' : '← Kembali ke daftar'}
       </button>
       <div
         style={{
@@ -55,9 +63,9 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>Tambah Supplier</h1>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 600 }}>{v.supEditing ? 'Edit Supplier' : 'Tambah Supplier'}</h1>
           <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
-            Daftarkan pemasok baru · kode{' '}
+            {v.supEditing ? 'Ubah data pemasok' : 'Daftarkan pemasok baru'} · kode{' '}
             <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>{v.supNewCode}</span>
           </p>
         </div>
@@ -92,7 +100,7 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
               cursor: 'pointer',
             }}
           >
-            Simpan Supplier
+            {v.supEditing ? 'Simpan Perubahan' : 'Simpan Supplier'}
           </button>
         </div>
       </div>
@@ -207,7 +215,7 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
                 />
                 <FieldError msg={v.supErr?.name} />
               </div>
-              <div>
+              <div style={{ gridColumn: '1 / -1' }}>
                 <label
                   style={{
                     display: 'block',
@@ -249,11 +257,11 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
                     marginBottom: 6,
                   }}
                 >
-                  Kota
+                  Negara
                 </label>
                 <select
-                  value={v.supForm.city}
-                  onChange={v.supH.city}
+                  value={v.supForm.country}
+                  onChange={v.supH.country}
                   style={{
                     width: '100%',
                     fontFamily: 'inherit',
@@ -266,13 +274,66 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="Jakarta">Jakarta</option>
-                  <option value="Surabaya">Surabaya</option>
-                  <option value="Bandung">Bandung</option>
-                  <option value="Bogor">Bogor</option>
-                  <option value="Semarang">Semarang</option>
-                  <option value="Medan">Medan</option>
+                  {v.supCountries.map((c) => (
+                    <option key={c.code} value={c.code}>
+                      {c.name}
+                    </option>
+                  ))}
                 </select>
+                <FieldError msg={v.supErr?.country} />
+              </div>
+              <div>
+                <label
+                  style={{
+                    display: 'block',
+                    fontSize: 12,
+                    fontWeight: 600,
+                    color: '#475569',
+                    marginBottom: 6,
+                  }}
+                >
+                  Kota
+                </label>
+                {v.supCities ? (
+                  <select
+                    value={v.supForm.city}
+                    onChange={v.supH.city}
+                    style={{
+                      width: '100%',
+                      fontFamily: 'inherit',
+                      fontSize: 13,
+                      padding: '8px 12px',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: 8,
+                      background: '#fff',
+                      color: '#1E293B',
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {v.supCities.map((c) => (
+                      <option key={c} value={c}>
+                        {c || 'Belum diisi'}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <input
+                    value={v.supForm.city}
+                    onChange={v.supH.city}
+                    maxLength={80}
+                    placeholder="cth: Shenzhen"
+                    style={{
+                      width: '100%',
+                      fontFamily: 'inherit',
+                      fontSize: 13,
+                      padding: '8px 12px',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: 8,
+                      background: '#fff',
+                      color: '#1E293B',
+                    }}
+                  />
+                )}
                 <FieldError msg={v.supErr?.city} />
               </div>
               <div style={{ gridColumn: '1 / -1' }}>
@@ -473,10 +534,11 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="COD">COD / Tunai</option>
-                  <option value="Net 14">Net 14</option>
-                  <option value="Net 30">Net 30</option>
-                  <option value="Net 60">Net 60</option>
+                  {v.supTerms.map((t) => (
+                    <option key={t} value={t}>
+                      {t === 'COD' ? 'COD / Tunai' : t}
+                    </option>
+                  ))}
                 </select>
                 <FieldError msg={v.supErr?.term} />
               </div>
@@ -493,13 +555,14 @@ export function SupplierNew({ v }: { v: SupplierNewVals }) {
         >
           <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Catatan</div>
           <p style={{ margin: 0, fontSize: 13, lineHeight: '1.6', color: '#64748B' }}>
-            Kode supplier dibuat otomatis. Termin menentukan jatuh tempo hutang (Account Payable) saat GRN
-            dikonversi menjadi tagihan.
+            {v.supEditing
+              ? 'Nama dan alamat baru juga tampil di dokumen lama supplier ini, termasuk saat dicetak ulang. Termin baru berlaku untuk Purchase Order dan Account Payable yang dibuat setelah ini. Supplier nonaktif tidak bisa dipakai di Purchase Order baru.'
+              : 'Kode supplier dibuat otomatis. Termin menentukan jatuh tempo hutang (Account Payable) saat GRN dikonversi menjadi tagihan.'}
           </p>
           <div style={{ height: 1, background: '#E2E8F0', margin: '16px 0' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#94A3B8' }}>Kode otomatis</span>
+              <span style={{ color: '#94A3B8' }}>{v.supEditing ? 'Kode supplier' : 'Kode otomatis'}</span>
               <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 600, color: '#3B5BF6' }}>
                 {v.supNewCode}
               </span>

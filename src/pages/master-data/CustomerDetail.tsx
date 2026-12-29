@@ -17,6 +17,7 @@ export interface CustomerDetailVals {
     toggleLabel: string;
     toggleStyle: string;
     onToggleStatus: () => void;
+    onEdit: () => void;
     invRows: {
       code: string;
       date: string;
@@ -97,9 +98,28 @@ export function CustomerDetail({ v }: { v: CustomerDetailVals }) {
           </p>
         </div>
         {v.canEditMaster && (
-          <button onClick={custD.onToggleStatus} style={css(custD.toggleStyle)}>
-            {custD.toggleLabel}
-          </button>
+          <div style={{ marginLeft: 'auto', display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <button
+              onClick={custD.onEdit}
+              style={{
+                background: '#fff',
+                color: '#475569',
+                border: '1px solid #E2E8F0',
+                borderRadius: 8,
+                padding: '8px 16px',
+                fontFamily: 'inherit',
+                fontSize: 13,
+                fontWeight: 600,
+                whiteSpace: 'nowrap',
+                cursor: 'pointer',
+              }}
+            >
+              Edit Customer
+            </button>
+            <button onClick={custD.onToggleStatus} style={css(custD.toggleStyle)}>
+              {custD.toggleLabel}
+            </button>
+          </div>
         )}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-md, 1fr 2fr)', gap: 16 }}>

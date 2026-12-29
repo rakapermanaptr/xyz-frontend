@@ -14,7 +14,7 @@ import { useDebounced, useForm } from '../../../shared/ui/hooks';
 import { Pagination } from '../../../shared/ui/Pagination';
 import { sx } from '../../../shared/ui/styles';
 import { useSubmit } from '../../../shared/ui/use-submit';
-import { CUSTOMER_TYPES, outstanding, partyAvatar, type Customer, type CustomerForm } from '../domain/master';
+import { CITIES, CUSTOMER_TYPES, customerToForm, outstanding, partyAvatar, withStored, type Customer, type CustomerForm } from '../domain/master';
 import { customerKeys } from './keys';
 import { PageMessage } from '../../../shared/ui/PageMessage';
 import { mapFieldErrors } from '../../../shared/ui/field-errors';
@@ -183,20 +183,23 @@ export function CustomerDetailPage({ v }: ViewProps) {
       { label: 'Telepon', value: cu.phone || '—' },
       { label: 'Email', value: cu.email || '—' },
       { label: 'Kota', value: cu.city || '—' },
+      { label: 'Alamat', value: cu.address || '—' },
       { label: 'NPWP', value: cu.npwp || '—' },
       { label: 'Termin', value: cu.term },
+      { label: 'PPN', value: cu.isPpn ? 'PPN 11%' : 'Non-PPN' },
     ],
     limitFmt: cu.unlimitedCredit ? 'Unlimited' : formatRupiah(cu.creditLimit),
     arFmt: formatRupiah(outstanding(inv)),
     invCountFmt: formatDecimal(inv.length),
     toggleLabel: cu.isActive ? 'Nonaktifkan Customer' : 'Aktifkan Customer',
     toggleStyle:
-      'margin-left:auto; align-self:center; white-space:nowrap; font-family:inherit; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; cursor:pointer; background:#fff; border:1px solid ' +
+      'white-space:nowrap; font-family:inherit; font-size:13px; font-weight:600; padding:8px 16px; border-radius:8px; cursor:pointer; background:#fff; border:1px solid ' +
       (cu.isActive ? '#FCA5A5' : '#A7F3D0') +
       '; color:' +
       (cu.isActive ? '#DC2626' : '#15803D') +
       ';',
     onToggleStatus: confirmToggle,
+    onEdit: () => logic.navigate('customer_edit', { custSelected: cu.code }),
     invRows: inv.map((d) => {
       const open = openInv === d.code;
       return {
@@ -229,6 +232,9 @@ export function CustomerDetailPage({ v }: ViewProps) {
 
   return <CustomerDetail v={{ ...v, custD, gotoCustList: back, canEditMaster: can('master_data', 'edit') }} />;
 }
+
+const CUSTOMER_FIELDS = { creditLimit: 'limit', isPpn: 'ppn', isActive: 'active' };
+const TERMS = ['COD', 'Net 14', 'Net 30', 'Net 60'];
 
 const EMPTY_CUSTOMER: CustomerForm = {
   name: '',
@@ -273,9 +279,66 @@ export function CustomerNewPage({ v }: ViewProps) {
           custLimitOn: !form.unlimited,
           custLimitOff: form.unlimited,
           custNewCode: 'otomatis',
-          custErr: mapFieldErrors(save.errors, { creditLimit: 'limit', isPpn: 'ppn', isActive: 'active' }),
+          custErr: mapFieldErrors(save.errors, CUSTOMER_FIELDS),
+          custCities: [...CITIES],
+          custTerms: TERMS,
           saveCust: () => void save.run(),
           gotoCustList: () => logic.navigate('customer'),
+        }}
+      />
+    </>
+  );
+}
+
+export function CustomerEditPage({ v }: ViewProps) {
+  const { logic } = useApp();
+  const master = useMaster();
+  const code = logic.state.custSelected;
+  const detail = useQuery({ queryKey: customerKeys.detail(code), queryFn: () => master.getCustomer(code), enabled: !!code });
+  const back = () => logic.navigate('customer_detail', { custSelected: code });
+
+  if (detail.isLoading) return <PageMessage text="Memuat customer…" />;
+  if (detail.error || !detail.data) return <PageMessage error={detail.error} onBack={back} />;
+  // Keyed by version: a reload after VERSION_CONFLICT re-fills the form from the newest data.
+  return <CustomerEditForm key={detail.data.version} v={v} customer={detail.data} onBack={back} onReload={() => void detail.refetch()} />;
+}
+
+function CustomerEditForm({ v, customer, onBack, onReload }: ViewProps & { customer: Customer; onBack: () => void; onReload: () => void }) {
+  const { logic } = useApp();
+  const master = useMaster();
+  const qc = useQueryClient();
+  const feedback = useFeedback();
+  const { form, on } = useForm<CustomerForm>(customerToForm(customer));
+  const save = useSubmit(() => master.updateCustomer(customer.code, form, customer.version), {
+    feedback,
+    values: form,
+    onSuccess: (cu) => {
+      // Everything: documents and reports show the customer's current name and contact.
+      qc.invalidateQueries();
+      qc.setQueryData(customerKeys.detail(cu.code), cu);
+      feedback.toast('Perubahan ' + cu.code + ' disimpan', 'success');
+      logic.navigate('customer_detail', { custSelected: cu.code });
+    },
+    refetch: onReload,
+  });
+
+  return (
+    <>
+      <ErrorBanner error={save.banner} onClose={save.clearBanner} />
+      <CustomerNew
+        v={{
+          ...v,
+          custEditing: true,
+          custForm: form as never,
+          custH: on as never,
+          custLimitOn: !form.unlimited,
+          custLimitOff: form.unlimited,
+          custNewCode: customer.code,
+          custErr: mapFieldErrors(save.errors, CUSTOMER_FIELDS),
+          custCities: withStored(CITIES, customer.city),
+          custTerms: withStored(TERMS, customer.term),
+          saveCust: () => void save.run(),
+          gotoCustList: onBack,
         }}
       />
     </>

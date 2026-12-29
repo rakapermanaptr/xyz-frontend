@@ -170,7 +170,7 @@ export function SupplierList({ v }: { v: SupplierListVals }) {
                     color: '#64748B',
                   }}
                 >
-                  Kota
+                  Kota, Negara
                 </th>
                 <th
                   style={{
@@ -227,7 +227,7 @@ export function SupplierList({ v }: { v: SupplierListVals }) {
                     <span style={css(r.catStyle)}>{r.cat}</span>
                   </td>
                   <td data-label="Contact Person" style={{ padding: '12px 12px', fontSize: 13, color: '#475569' }}>{r.pic}</td>
-                  <td data-label="Kota" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.city}</td>
+                  <td data-label="Kota, Negara" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.city}</td>
                   <td data-label="Termin" style={{ padding: '12px 12px', fontSize: 13, color: '#64748B' }}>{r.term}</td>
                   <td data-label="Status" style={{ padding: '12px 12px' }}>
                     <span style={css(r.statusStyle)}>

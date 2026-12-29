@@ -1,4 +1,5 @@
 import { Dec, isDecimalString, Money, toDec } from '../../../shared/domain';
+import { HOME_COUNTRY, isCountryCode } from './countries';
 
 export const CUSTOMER_TYPES = ['Dealer', 'Workshop', 'Retail'] as const;
 export const SUPPLIER_CATEGORIES = ['Principal', 'Distributor', 'Sub-dealer'] as const;
@@ -45,6 +46,8 @@ export interface Customer extends Party {
 }
 
 export interface Supplier extends Party {
+  /** ISO 3166-1 alpha-2. */
+  country: string;
   category: SupplierCategory;
 }
 
@@ -97,6 +100,7 @@ export interface SupplierForm {
   pic: string;
   phone: string;
   email: string;
+  country: string;
   city: string;
   address: string;
   npwp: string;
@@ -164,6 +168,7 @@ export function validateCustomer(f: CustomerForm): FieldErrors {
 export function validateSupplier(f: SupplierForm): FieldErrors {
   const e = validateParty(f);
   if (!(SUPPLIER_CATEGORIES as readonly string[]).includes(f.cat)) e.cat = 'Kategori supplier tidak dikenal';
+  if (!isCountryCode(f.country)) e.country = 'Negara tidak dikenal';
   return e;
 }
 
@@ -216,6 +221,7 @@ export function supplierPayload(f: SupplierForm, version?: number) {
     pic: f.pic.trim(),
     phone: f.phone.trim(),
     email: f.email.trim(),
+    country: f.country,
     city: f.city.trim(),
     address: f.address.trim(),
     npwp: f.npwp.trim(),
@@ -239,6 +245,62 @@ export function itemPayload(f: ItemForm, version?: number) {
 
 export function accountPayload(f: AccountForm) {
   return { code: f.code.trim(), name: f.name.trim(), type: f.type as AccountType, normalSide: f.normal as NormalSide };
+}
+
+/** Form pre-filled from an existing customer (edit screen). */
+export function customerToForm(c: Customer): CustomerForm {
+  return {
+    name: c.name,
+    type: c.type,
+    pic: c.pic,
+    phone: c.phone,
+    email: c.email,
+    city: c.city,
+    address: c.address,
+    npwp: c.npwp,
+    term: c.term,
+    limit: c.creditLimit === null ? '0' : toDec(c.creditLimit).toFixed(),
+    unlimited: c.creditLimit === null,
+    ppn: c.isPpn ? 'PPN 11%' : 'Non-PPN',
+    active: String(c.isActive),
+  };
+}
+
+/** Form pre-filled from an existing supplier (edit screen). */
+export function supplierToForm(s: Supplier): SupplierForm {
+  return {
+    name: s.name,
+    cat: s.category,
+    pic: s.pic,
+    phone: s.phone,
+    email: s.email,
+    country: s.country,
+    city: s.city,
+    address: s.address,
+    npwp: s.npwp,
+    term: s.term,
+    active: String(s.isActive),
+  };
+}
+
+/** Cities offered in the forms; suppliers abroad type theirs. */
+export const CITIES = ['Jakarta', 'Surabaya', 'Bandung', 'Bogor', 'Semarang', 'Medan'] as const;
+
+/**
+ * City after choosing another country: going abroad drops an Indonesian city but keeps one typed
+ * by hand; coming back to Indonesia restores the form's original city, if that was Indonesian.
+ */
+export function cityForCountry(country: string, city: string, initial: { country: string; city: string }): string {
+  if (country === HOME_COUNTRY) return initial.country === HOME_COUNTRY ? initial.city : '';
+  return (CITIES as readonly string[]).includes(city) ? '' : city;
+}
+
+/**
+ * Dropdown choices plus the stored value when it is not among them (imports accept any city and
+ * term), so the edit form shows what is really saved instead of the first choice.
+ */
+export function withStored(options: readonly string[], stored: string): string[] {
+  return options.includes(stored) ? [...options] : [stored, ...options];
 }
 
 /** Form pre-filled from an existing item (edit screen). */

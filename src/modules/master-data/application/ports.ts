@@ -62,11 +62,13 @@ export interface MasterRepository {
   listCustomers(q: ListQuery): Promise<Page<Customer>>;
   getCustomer(code: string): Promise<Customer>;
   createCustomer(body: CustomerBody): Promise<Customer>;
+  updateCustomer(code: string, body: CustomerBody): Promise<Customer>;
   setCustomerActive(code: string, active: boolean): Promise<Customer>;
 
   listSuppliers(q: ListQuery): Promise<Page<Supplier>>;
   getSupplier(code: string): Promise<Supplier>;
   createSupplier(body: SupplierBody): Promise<Supplier>;
+  updateSupplier(code: string, body: SupplierBody): Promise<Supplier>;
   setSupplierActive(code: string, active: boolean): Promise<Supplier>;
 
   listItems(q: ListQuery): Promise<Page<Item>>;

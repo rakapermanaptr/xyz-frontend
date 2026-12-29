@@ -76,6 +76,9 @@ export class HttpMasterRepository implements MasterRepository {
   createCustomer(body: CustomerBody) {
     return this.http.post<Customer>('/customers', { body });
   }
+  updateCustomer(code: string, body: CustomerBody) {
+    return this.http.put<Customer>(`/customers/${enc(code)}`, { body });
+  }
   setCustomerActive(code: string, active: boolean) {
     return this.http.post<Customer>(`/customers/${enc(code)}/${active ? 'activate' : 'deactivate'}`);
   }
@@ -88,6 +91,9 @@ export class HttpMasterRepository implements MasterRepository {
   }
   createSupplier(body: SupplierBody) {
     return this.http.post<Supplier>('/suppliers', { body });
+  }
+  updateSupplier(code: string, body: SupplierBody) {
+    return this.http.put<Supplier>(`/suppliers/${enc(code)}`, { body });
   }
   setSupplierActive(code: string, active: boolean) {
     return this.http.post<Supplier>(`/suppliers/${enc(code)}/${active ? 'activate' : 'deactivate'}`);

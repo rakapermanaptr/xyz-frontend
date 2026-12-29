@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
   accountPayload,
+  cityForCountry,
   customerPayload,
+  customerToForm,
   itemPayload,
   itemToForm,
   marginAmount,
@@ -12,12 +14,16 @@ import {
   partyAvatar,
   suggestItemCode,
   supplierPayload,
+  supplierToForm,
   validateAccount,
   validateCustomer,
   validateItem,
   validateSupplier,
+  withStored,
+  type Customer,
   type CustomerForm,
   type ItemForm,
+  type Supplier,
   type SupplierForm,
 } from './master';
 
@@ -36,7 +42,7 @@ const customer: CustomerForm = {
   ppn: 'PPN 11%',
   active: 'true',
 };
-const supplier: SupplierForm = { name: 'PT S', cat: 'Principal', pic: '', phone: '', email: '', city: '', address: '', npwp: '', term: 'COD', active: true };
+const supplier: SupplierForm = { name: 'PT S', cat: 'Principal', pic: '', phone: '', email: '', country: 'ID', city: '', address: '', npwp: '', term: 'COD', active: true };
 const item: ItemForm = { name: 'Film', cat: 'AUTO FILM', uom: 'Roll', reorder: '10', price: '9450000', margin: '25' };
 
 describe('terms', () => {
@@ -111,6 +117,41 @@ describe('payloads', () => {
     const p = customerPayload({ ...customer, unlimited: true, ppn: 'Non-PPN', active: 'false' });
     expect(p).toMatchObject({ creditLimit: null, isPpn: false, isActive: false });
     expect(p).not.toHaveProperty('version');
+  });
+
+  it('round-trips a stored customer through the edit form without changing anything', () => {
+    const stored: Customer = {
+      code: 'C-00001', name: 'PT A', type: 'Workshop', pic: 'Andi', phone: '021', email: 'a@b.co', city: 'Denpasar', address: 'Jl. A',
+      npwp: '01.557.220.3-017.000', termDays: 10, term: 'Net 10', creditLimit: '500000000.00', unlimitedCredit: false,
+      isPpn: false, isActive: false, version: 7,
+    };
+    const { code: _c, termDays: _t, unlimitedCredit: _u, ...body } = stored;
+    expect(customerPayload(customerToForm(stored), 7)).toEqual(body);
+    expect(customerToForm(stored).limit).toBe('500000000');
+    const open = { ...stored, creditLimit: null, unlimitedCredit: true, isPpn: true, isActive: true };
+    expect(customerPayload(customerToForm(open), 7)).toEqual({ ...body, creditLimit: null, isPpn: true, isActive: true });
+  });
+
+  it('round-trips a stored supplier through the edit form without changing anything', () => {
+    const stored: Supplier = {
+      code: 'S-00001', name: 'Film Co', category: 'Principal', pic: 'Li', phone: '86', email: 'a@b.co', country: 'CN', city: 'Shenzhen',
+      address: 'Rd 1', npwp: '', termDays: 45, term: 'Net 45', isActive: false, version: 3,
+    };
+    const { code: _c, termDays: _t, ...body } = stored;
+    expect(supplierPayload(supplierToForm(stored), 3)).toEqual(body);
+  });
+
+  it('keeps the city consistent with the chosen country', () => {
+    const local = { country: 'ID', city: 'Bekasi' };
+    expect(cityForCountry('CN', 'Jakarta', local)).toBe('');
+    expect(cityForCountry('CN', 'Shenzhen', local)).toBe('Shenzhen');
+    expect(cityForCountry('ID', 'Shenzhen', local)).toBe('Bekasi');
+    expect(cityForCountry('ID', 'Osaka', { country: 'JP', city: 'Osaka' })).toBe('');
+  });
+
+  it('keeps a stored value that is not among the dropdown choices', () => {
+    expect(withStored(['COD', 'Net 30'], 'Net 30')).toEqual(['COD', 'Net 30']);
+    expect(withStored(['COD', 'Net 30'], 'Net 10')).toEqual(['Net 10', 'COD', 'Net 30']);
   });
 
   it('builds supplier, item and account bodies', () => {

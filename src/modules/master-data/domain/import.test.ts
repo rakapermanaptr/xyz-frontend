@@ -53,6 +53,13 @@ it('maps server findings back to Excel rows and column titles', () => {
   ]);
 });
 
+it('reads the supplier country by name or code; blank is left to the API (Indonesia)', () => {
+  const r = readImportSheet('suppliers', [['Nama', 'Kategori', 'Termin', 'Negara'], ['A', 'Principal', 'COD', 'tiongkok'], ['B', 'Principal', 'COD', 'jp'], ['C', 'Principal', 'COD', null], ['D', 'Principal', 'COD', 'Atlantis']]);
+  expect(r.rows.map((x) => x.body.country)).toEqual(['CN', 'JP', undefined, undefined]);
+  expect(r.rows.map((x) => x.cells.country)).toEqual(['Tiongkok', 'Jepang', '', 'Atlantis']);
+  expect(r.issues.map((i) => [i.excelRow, i.column])).toEqual([[5, 'Negara']]);
+});
+
 it('the guide explains every column', () => {
   for (const kind of ['items', 'customers', 'suppliers'] as const) expect(importGuide(kind)).toHaveLength(IMPORT_SPECS[kind].columns.length + 1);
   expect(importGuide('suppliers')[2]).toEqual(['Kategori', 'Ya', 'Kategori supplier. Pilihan: Principal, Distributor, Sub-dealer', 'Distributor']);

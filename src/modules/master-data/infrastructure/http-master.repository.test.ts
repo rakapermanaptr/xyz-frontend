@@ -45,6 +45,8 @@ describe('HttpMasterRepository', () => {
     await repo.createItem({ code: 'A3M-NEW-001' } as never);
     await repo.updateItem('A3M-BB50-R', { version: 2 } as never);
     await repo.createAccount({ code: '4000010' } as never);
+    await repo.updateCustomer('C 1', { version: 3 } as never);
+    await repo.updateSupplier('S-1', { version: 4 } as never);
     expect(calls.map((c) => `${c.method} ${c.path}`)).toEqual([
       'GET /customers',
       'GET /customers/C%201',
@@ -61,9 +63,13 @@ describe('HttpMasterRepository', () => {
       'POST /items',
       'PUT /items/A3M-BB50-R',
       'POST /accounts',
+      'PUT /customers/C%201',
+      'PUT /suppliers/S-1',
     ]);
     expect(calls[0].opts).toEqual({ query: { q: 'a', page: 2 } });
     expect(calls[13].opts).toEqual({ body: { version: 2 } });
+    expect(calls[15].opts).toEqual({ body: { version: 3 } });
+    expect(calls[16].opts).toEqual({ body: { version: 4 } });
   });
 
   it('unwraps accounts and aging reports', async () => {

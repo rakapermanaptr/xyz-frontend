@@ -14,7 +14,8 @@ import { useDebounced, useForm } from '../../../shared/ui/hooks';
 import { Pagination } from '../../../shared/ui/Pagination';
 import { sx } from '../../../shared/ui/styles';
 import { useSubmit } from '../../../shared/ui/use-submit';
-import { outstanding, partyAvatar, type SupplierForm } from '../domain/master';
+import { countryName, COUNTRIES, HOME_COUNTRY } from '../domain/countries';
+import { CITIES, cityForCountry, outstanding, partyAvatar, supplierToForm, withStored, type Supplier, type SupplierForm } from '../domain/master';
 import { supplierKeys } from './keys';
 import { PageMessage } from '../../../shared/ui/PageMessage';
 import { mapFieldErrors } from '../../../shared/ui/field-errors';
@@ -59,7 +60,7 @@ export function SupplierListPage({ v }: ViewProps) {
     name: sp.name,
     cat: sp.category,
     pic: sp.pic,
-    city: sp.city,
+    city: [sp.city, countryName(sp.country)].filter(Boolean).join(', '),
     term: sp.term,
     rowStyle: sx.row(i),
     catStyle: sx.badge(CAT_STYLE),
@@ -99,6 +100,7 @@ export function SupplierListPage({ v }: ViewProps) {
 }
 
 export function SupplierDetailPage({ v }: ViewProps) {
+  const can = useCan();
   const { logic, services } = useApp();
   const master = services.master;
   const code = logic.state.supSelected;
@@ -123,7 +125,9 @@ export function SupplierDetailPage({ v }: ViewProps) {
       { label: 'Contact Person', value: sp.pic || '—' },
       { label: 'Telepon', value: sp.phone || '—' },
       { label: 'Email', value: sp.email || '—' },
+      { label: 'Negara', value: countryName(sp.country) },
       { label: 'Kota', value: sp.city || '—' },
+      { label: 'Alamat', value: sp.address || '—' },
       { label: 'NPWP', value: sp.npwp || '—' },
       { label: 'Termin', value: sp.term },
     ],
@@ -139,8 +143,30 @@ export function SupplierDetailPage({ v }: ViewProps) {
       badgeStyle: sx.badge(statusBadge(d)),
     })),
     hasBill: docs.length > 0,
+    onEdit: () => logic.navigate('supplier_edit', { supSelected: sp.code }),
   };
-  return <SupplierDetail v={{ ...v, supD, gotoSupList: back }} />;
+  return <SupplierDetail v={{ ...v, supD, gotoSupList: back, canEditMaster: can('master_data', 'edit') }} />;
+}
+
+const SUPPLIER_FIELDS = { category: 'cat', isActive: 'active' };
+const TERMS = ['COD', 'Net 14', 'Net 30', 'Net 60'];
+
+/** Supplier form state; choosing a country also adjusts the city. */
+function useSupplierForm(initial: SupplierForm) {
+  const { form, setForm, on } = useForm<SupplierForm>(initial);
+  const country = (e: FieldEvent) => {
+    const next = e.target.value;
+    setForm((f) => ({ ...f, country: next, city: cityForCountry(next, f.city, initial) }));
+  };
+  const vals = {
+    supForm: form as never,
+    supH: { ...on, country } as never,
+    supCountries: COUNTRIES,
+    // Abroad the city is typed: null instead of a list.
+    supCities: form.country === HOME_COUNTRY ? withStored(CITIES, initial.country === HOME_COUNTRY ? initial.city : '') : null,
+    supTerms: withStored(TERMS, initial.term),
+  };
+  return { form, vals };
 }
 
 const EMPTY_SUPPLIER: SupplierForm = {
@@ -149,6 +175,7 @@ const EMPTY_SUPPLIER: SupplierForm = {
   pic: '',
   phone: '',
   email: '',
+  country: HOME_COUNTRY,
   city: 'Jakarta',
   address: '',
   npwp: '',
@@ -160,7 +187,7 @@ export function SupplierNewPage({ v }: ViewProps) {
   const { logic, services } = useApp();
   const qc = useQueryClient();
   const feedback = useFeedback();
-  const { form, on } = useForm<SupplierForm>(EMPTY_SUPPLIER);
+  const { form, vals } = useSupplierForm(EMPTY_SUPPLIER);
   const save = useSubmit(() => services.master.createSupplier(form), {
     feedback,
     values: form,
@@ -177,12 +204,59 @@ export function SupplierNewPage({ v }: ViewProps) {
       <SupplierNew
         v={{
           ...v,
-          supForm: form as never,
-          supH: on as never,
+          ...vals,
           supNewCode: 'otomatis',
-          supErr: mapFieldErrors(save.errors, { category: 'cat', isActive: 'active' }),
+          supErr: mapFieldErrors(save.errors, SUPPLIER_FIELDS),
           saveSup: () => void save.run(),
           gotoSupList: () => logic.navigate('supplier'),
+        }}
+      />
+    </>
+  );
+}
+
+export function SupplierEditPage({ v }: ViewProps) {
+  const { logic, services } = useApp();
+  const code = logic.state.supSelected;
+  const detail = useQuery({ queryKey: supplierKeys.detail(code), queryFn: () => services.master.getSupplier(code), enabled: !!code });
+  const back = () => logic.navigate('supplier_detail', { supSelected: code });
+
+  if (detail.isLoading) return <PageMessage text="Memuat supplier…" />;
+  if (detail.error || !detail.data) return <PageMessage error={detail.error} onBack={back} />;
+  // Keyed by version: a reload after VERSION_CONFLICT re-fills the form from the newest data.
+  return <SupplierEditForm key={detail.data.version} v={v} supplier={detail.data} onBack={back} onReload={() => void detail.refetch()} />;
+}
+
+function SupplierEditForm({ v, supplier, onBack, onReload }: ViewProps & { supplier: Supplier; onBack: () => void; onReload: () => void }) {
+  const { logic, services } = useApp();
+  const qc = useQueryClient();
+  const feedback = useFeedback();
+  const { form, vals } = useSupplierForm(supplierToForm(supplier));
+  const save = useSubmit(() => services.master.updateSupplier(supplier.code, form, supplier.version), {
+    feedback,
+    values: form,
+    onSuccess: (sp) => {
+      // Everything: documents and reports show the supplier's current name and contact.
+      qc.invalidateQueries();
+      qc.setQueryData(supplierKeys.detail(sp.code), sp);
+      feedback.toast('Perubahan ' + sp.code + ' disimpan', 'success');
+      logic.navigate('supplier_detail', { supSelected: sp.code });
+    },
+    refetch: onReload,
+  });
+
+  return (
+    <>
+      <ErrorBanner error={save.banner} onClose={save.clearBanner} />
+      <SupplierNew
+        v={{
+          ...v,
+          ...vals,
+          supEditing: true,
+          supNewCode: supplier.code,
+          supErr: mapFieldErrors(save.errors, SUPPLIER_FIELDS),
+          saveSup: () => void save.run(),
+          gotoSupList: onBack,
         }}
       />
     </>

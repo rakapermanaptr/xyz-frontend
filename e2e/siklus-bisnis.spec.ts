@@ -55,6 +55,13 @@ test('siklus bisnis: master data sampai closing', async ({ browser }) => {
     await m.getByRole('button', { name: 'Simpan Supplier' }).click();
     await expect(heading(maria)).toHaveText(SUPPLIER);
     supCode = (await m.getByText(/^S-\d{5} · Aktif$/).innerText()).split(' ')[0];
+    await m.getByRole('button', { name: 'Edit Supplier' }).click();
+    await m.getByRole('combobox').filter({ hasText: 'Indonesia' }).selectOption({ label: 'Tiongkok' });
+    await m.getByPlaceholder('cth: Shenzhen').fill('Shenzhen');
+    await m.getByRole('button', { name: 'Simpan Perubahan' }).click();
+    await expect(heading(maria)).toHaveText(SUPPLIER);
+    await expect(m).toContainText('Tiongkok');
+    await expect(m).toContainText('Shenzhen');
 
     await go(maria, 'Customer');
     await m.getByRole('button', { name: /Tambah Customer/ }).click();
@@ -65,6 +72,13 @@ test('siklus bisnis: master data sampai closing', async ({ browser }) => {
     await expect(heading(maria)).toHaveText(CUSTOMER);
     await expect(m).toContainText('Rp 100.000.000');
     custCode = (await m.getByText(/^C-\d{5} · Aktif$/).innerText()).split(' ')[0];
+    await m.getByRole('button', { name: 'Edit Customer' }).click();
+    await expect(m.getByPlaceholder('cth: PT Dealer Auto Prima')).toHaveValue(CUSTOMER);
+    await m.getByPlaceholder('cth: 021-7280-1199').fill('021-555-0101');
+    await m.getByRole('button', { name: 'Simpan Perubahan' }).click();
+    await expect(heading(maria)).toHaveText(CUSTOMER);
+    await expect(m).toContainText('021-555-0101');
+    await expect(m).toContainText('Rp 100.000.000');
 
     await go(maria, 'Inventory');
     await m.getByRole('button', { name: '+ Tambah Item' }).click();

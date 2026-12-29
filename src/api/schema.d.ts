@@ -2005,6 +2005,7 @@ export interface components {
             version?: number;
             /** @enum {string} */
             category: "Principal" | "Distributor" | "Sub-dealer";
+            country?: string;
         };
         ImportDto: {
             rows: {

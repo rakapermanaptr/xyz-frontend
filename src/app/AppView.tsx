@@ -9,12 +9,14 @@ import {
   CoaListPage,
   CoaNewPage,
   CustomerDetailPage,
+  CustomerEditPage,
   CustomerListPage,
   CustomerNewPage,
   ImportPage,
   ItemEditPage,
   ItemNewPage,
   SupplierDetailPage,
+  SupplierEditPage,
   SupplierListPage,
   SupplierNewPage,
 } from '../modules/master-data';
@@ -179,12 +181,16 @@ export function AppView({ v: base }: ViewProps) {
           {v.isCustDetail && <CustomerDetailPage v={v} />}
           {/* MASTER — CUSTOMER BARU */}
           {v.isCustNew && <CustomerNewPage v={v} />}
+          {/* MASTER — CUSTOMER EDIT */}
+          {v.isCustEdit && <CustomerEditPage v={v} />}
           {/* MASTER — SUPPLIER */}
           {v.isSup && <SupplierListPage v={v} />}
           {/* MASTER — SUPPLIER DETAIL */}
           {v.isSupDetail && <SupplierDetailPage v={v} />}
           {/* MASTER — SUPPLIER BARU */}
           {v.isSupNew && <SupplierNewPage v={v} />}
+          {/* MASTER — SUPPLIER EDIT */}
+          {v.isSupEdit && <SupplierEditPage v={v} />}
           {/* MASTER — CHART OF ACCOUNT */}
           {v.isCoa && <CoaListPage v={v} />}
           {/* MASTER — ITEM BARU */}

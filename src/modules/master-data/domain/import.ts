@@ -1,4 +1,5 @@
 import { ASSET_CATEGORIES, formatLocalDate, isLocalDate, toDec } from '../../../shared/domain';
+import { countryName, findCountry } from './countries';
 import { ACCOUNT_TYPES, CUSTOMER_TYPES, ITEM_CATEGORIES, SUPPLIER_CATEGORIES, TERM_OPTIONS } from './master';
 
 export type ImportKind = 'items' | 'customers' | 'suppliers' | 'accounts' | 'fixed-assets';
@@ -132,6 +133,17 @@ export const IMPORT_SPECS: Record<ImportKind, ImportSpec> = {
       { field: 'name', header: 'Nama', required: true, width: 34, help: 'Nama supplier; kodenya dibuat otomatis oleh sistem', example: 'CV Sumber Film' },
       { field: 'category', header: 'Kategori', required: true, width: 16, help: 'Kategori supplier', example: 'Distributor', options: SUPPLIER_CATEGORIES },
       ...partyColumns,
+      {
+        field: 'country',
+        header: 'Negara',
+        required: false,
+        width: 18,
+        help: 'Nama negara dalam bahasa Indonesia atau kode 2 huruf, misalnya Tiongkok atau CN; kosong = Indonesia',
+        example: 'Indonesia',
+        toValue: (t) => findCountry(t) ?? undefined,
+        problem: (t) => (!t || findCountry(t) ? null : 'Negara tidak dikenal. Tulis nama dalam bahasa Indonesia atau kode 2 huruf, misalnya Tiongkok atau CN'),
+        preview: (t) => countryName(findCountry(t) ?? t),
+      },
       termColumn,
     ],
   },

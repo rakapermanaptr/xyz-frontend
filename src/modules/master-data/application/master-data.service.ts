@@ -108,6 +108,12 @@ export class MasterDataService {
     return this.repo.createCustomer(customerPayload(form));
   }
 
+  /** Always sends the loaded version, for the same reason as `updateItem`. */
+  async updateCustomer(code: string, form: CustomerForm, version: number) {
+    assertValid(validateCustomer(form));
+    return this.repo.updateCustomer(code, customerPayload(form, version));
+  }
+
   /** Activation only; the version guard is not needed because only `isActive` changes. */
   setCustomerActive(code: string, active: boolean) {
     return this.repo.setCustomerActive(code, active);
@@ -116,6 +122,12 @@ export class MasterDataService {
   async createSupplier(form: SupplierForm) {
     assertValid(validateSupplier(form));
     return this.repo.createSupplier(supplierPayload(form));
+  }
+
+  /** Always sends the loaded version, for the same reason as `updateItem`. */
+  async updateSupplier(code: string, form: SupplierForm, version: number) {
+    assertValid(validateSupplier(form));
+    return this.repo.updateSupplier(code, supplierPayload(form, version));
   }
 
   setSupplierActive(code: string, active: boolean) {

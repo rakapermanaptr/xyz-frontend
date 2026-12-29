@@ -22,8 +22,10 @@ export interface SupplierDetailVals {
       badgeStyle: string;
     }[];
     hasBill: boolean;
+    onEdit: () => void;
   } | null;
   gotoSupList: () => void;
+  canEditMaster: boolean;
 }
 
 export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
@@ -85,6 +87,26 @@ export function SupplierDetail({ v }: { v: SupplierDetailVals }) {
             {supD.code} · {supD.statusLabel}
           </p>
         </div>
+        {v.canEditMaster && (
+          <button
+            onClick={supD.onEdit}
+            style={{
+              marginLeft: 'auto',
+              background: '#fff',
+              color: '#475569',
+              border: '1px solid #E2E8F0',
+              borderRadius: 8,
+              padding: '8px 16px',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              fontWeight: 600,
+              whiteSpace: 'nowrap',
+              cursor: 'pointer',
+            }}
+          >
+            Edit Supplier
+          </button>
+        )}
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'var(--stack-md, 1fr 2fr)', gap: 16 }}>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>

@@ -62,6 +62,13 @@ class FakeRepo implements MasterRepository {
     this.customers.push(c);
     return c;
   }
+  async updateCustomer(code: string, body: CustomerBody) {
+    const c = await this.getCustomer(code);
+    if (body.version !== c.version) throw new AppError(409, 'VERSION_CONFLICT', 'Versi berubah');
+    const { version: _v, ...rest } = body;
+    Object.assign(c, rest, { version: c.version + 1 });
+    return c;
+  }
   async setCustomerActive(code: string, active: boolean) {
     const c = await this.getCustomer(code);
     Object.assign(c, { isActive: active, version: c.version + 1 });
@@ -76,6 +83,13 @@ class FakeRepo implements MasterRepository {
   async createSupplier(body: SupplierBody) {
     const s: Supplier = { ...body, code: 'S-0000' + (this.suppliers.length + 1), termDays: 0, version: 1 };
     this.suppliers.push(s);
+    return s;
+  }
+  async updateSupplier(code: string, body: SupplierBody) {
+    const s = await this.getSupplier(code);
+    if (body.version !== s.version) throw new AppError(409, 'VERSION_CONFLICT', 'Versi berubah');
+    const { version: _v, ...rest } = body;
+    Object.assign(s, rest, { version: s.version + 1 });
     return s;
   }
   async setSupplierActive(code: string, active: boolean) {
@@ -184,7 +198,7 @@ describe('MasterDataService', () => {
     const err = await svc.createCustomer({ ...customerForm, name: '' }).catch((e) => e);
     expect(err).toMatchObject({ status: 400, code: 'VALIDATION_ERROR', details: [{ field: 'name' }] });
     expect(repo.customers).toHaveLength(0);
-    await expect(svc.createSupplier({ ...customerForm, cat: 'X' })).rejects.toMatchObject({ status: 400 });
+    await expect(svc.createSupplier({ ...customerForm, cat: 'X', country: 'ID' })).rejects.toMatchObject({ status: 400 });
     await expect(svc.createItem('bad code', itemForm)).rejects.toMatchObject({ details: [{ field: 'code' }] });
     await expect(svc.updateItem('A3M-BB50-R', { ...itemForm, price: '0' }, 1)).rejects.toMatchObject({ status: 400 });
     await expect(svc.createAccount({ code: '1', name: '', type: 'X', normal: 'D' })).rejects.toMatchObject({ status: 400 });
@@ -200,14 +214,33 @@ describe('MasterDataService', () => {
     expect((await svc.listCustomers({ pageSize: 1 })).data).toHaveLength(1);
   });
 
+  it('updates a customer with the loaded version and detects concurrent edits', async () => {
+    const svc = new MasterDataService(new FakeRepo());
+    await svc.createCustomer(customerForm);
+    const updated = await svc.updateCustomer('C-00001', { ...customerForm, name: 'PT Ganti', unlimited: true }, 1);
+    expect(updated).toMatchObject({ name: 'PT Ganti', creditLimit: null, version: 2 });
+    await expect(svc.updateCustomer('C-00001', customerForm, 1)).rejects.toMatchObject({ code: 'VERSION_CONFLICT' });
+    await expect(svc.updateCustomer('C-00001', { ...customerForm, name: '' }, 2)).rejects.toMatchObject({ details: [{ field: 'name' }] });
+    expect((await svc.getCustomer('C-00001')).name).toBe('PT Ganti');
+  });
+
   it('toggles activation', async () => {
     const svc = new MasterDataService(new FakeRepo());
     await svc.createCustomer(customerForm);
     expect((await svc.setCustomerActive('C-00001', false)).isActive).toBe(false);
-    await svc.createSupplier({ ...customerForm, cat: 'Principal' });
+    await svc.createSupplier({ ...customerForm, cat: 'Principal', country: 'ID' });
     expect((await svc.setSupplierActive('S-00001', false)).isActive).toBe(false);
     expect((await svc.listSuppliers({})).meta.total).toBe(1);
     expect(await svc.getSupplier('S-00001')).toMatchObject({ category: 'Principal' });
+  });
+
+  it('updates a supplier with the loaded version and detects concurrent edits', async () => {
+    const svc = new MasterDataService(new FakeRepo());
+    const form = { ...customerForm, cat: 'Principal', country: 'ID' };
+    await svc.createSupplier(form);
+    expect(await svc.updateSupplier('S-00001', { ...form, country: 'CN', city: 'Shenzhen' }, 1)).toMatchObject({ country: 'CN', city: 'Shenzhen', version: 2 });
+    await expect(svc.updateSupplier('S-00001', form, 1)).rejects.toMatchObject({ code: 'VERSION_CONFLICT' });
+    await expect(svc.updateSupplier('S-00001', { ...form, country: 'XX' }, 2)).rejects.toMatchObject({ details: [{ field: 'country' }] });
   });
 
   it('creates items with a client code and surfaces DUPLICATE', async () => {

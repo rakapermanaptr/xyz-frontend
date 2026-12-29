@@ -31,8 +31,8 @@ export function can(access: AccessMap | null | undefined, module: AccessModule, 
 /** Module that guards each frontend page (`none` hides the menu entry and the route). */
 export const PAGE_MODULE: Record<string, AccessModule> = {
   dashboard: 'dashboard',
-  customer: 'master_data', customer_detail: 'master_data', customer_new: 'master_data',
-  supplier: 'master_data', supplier_detail: 'master_data', supplier_new: 'master_data',
+  customer: 'master_data', customer_detail: 'master_data', customer_new: 'master_data', customer_edit: 'master_data',
+  supplier: 'master_data', supplier_detail: 'master_data', supplier_new: 'master_data', supplier_edit: 'master_data',
   coa: 'master_data', coa_new: 'master_data', item_new: 'master_data', import: 'master_data',
   inventory: 'inventory', item_detail: 'inventory', item_edit: 'master_data', item_mutasi: 'inventory', mutasi: 'inventory',
   po: 'purchase_order', po_new: 'purchase_order', po_detail: 'purchase_order',

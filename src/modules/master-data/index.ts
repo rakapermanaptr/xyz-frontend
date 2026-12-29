@@ -1,5 +1,5 @@
-export { CustomerListPage, CustomerDetailPage, CustomerNewPage } from './ui/customers';
-export { SupplierListPage, SupplierDetailPage, SupplierNewPage } from './ui/suppliers';
+export { CustomerListPage, CustomerDetailPage, CustomerNewPage, CustomerEditPage } from './ui/customers';
+export { SupplierListPage, SupplierDetailPage, SupplierNewPage, SupplierEditPage } from './ui/suppliers';
 export { CoaListPage, CoaNewPage } from './ui/accounts';
 export { useAccounts, useActiveCustomers, useActiveItems, useActiveSuppliers, useCashBankAccounts } from './ui/queries';
 export { ItemNewPage, ItemEditPage } from './ui/items';
