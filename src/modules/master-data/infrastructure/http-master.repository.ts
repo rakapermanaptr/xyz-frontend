@@ -11,7 +11,7 @@ import type {
   SupplierBody,
 } from '../application/ports';
 import type { ImportKind } from '../domain/import';
-import type { Account, Customer, Item, Supplier } from '../domain/master';
+import type { Account, Customer, Item, ItemCategory, Supplier } from '../domain/master';
 
 interface AgingResponse {
   rows: { partyCode: string; total: string }[];
@@ -110,6 +110,19 @@ export class HttpMasterRepository implements MasterRepository {
   }
   updateItem(code: string, body: ItemBody) {
     return this.http.put<Item>(`/items/${enc(code)}`, { body });
+  }
+
+  async listItemCategories() {
+    return (await this.http.get<{ data: ItemCategory[] }>('/item-categories')).data;
+  }
+  createItemCategory(body: { name: string }) {
+    return this.http.post<ItemCategory>('/item-categories', { body });
+  }
+  updateItemCategory(id: string, body: { name: string; isActive: boolean; version: number }) {
+    return this.http.put<ItemCategory>(`/item-categories/${enc(id)}`, { body });
+  }
+  deleteItemCategory(id: string) {
+    return this.http.delete<void>(`/item-categories/${enc(id)}`);
   }
 
   async listAccounts(q: ListQuery) {

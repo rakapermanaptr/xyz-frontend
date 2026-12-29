@@ -36,6 +36,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/item-categories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["MasterController_listItemCategories"];
+        put?: never;
+        post: operations["MasterController_createItemCategory"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/item-categories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put: operations["MasterController_updateItemCategory"];
+        post?: never;
+        delete: operations["MasterController_deleteItemCategory"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/customers": {
         parameters: {
             query?: never;
@@ -1956,8 +1988,7 @@ export interface components {
         CreateItemDto: {
             code: string;
             name: string;
-            /** @enum {string} */
-            category: "AUTO FILM" | "WINDOW FILM" | "SPECIAL PACK";
+            category: string;
             uom: string;
             reorderPoint: string[];
             sellPrice: string[];
@@ -1968,12 +1999,16 @@ export interface components {
         UpdateItemDto: {
             code?: string;
             name: string;
-            /** @enum {string} */
-            category: "AUTO FILM" | "WINDOW FILM" | "SPECIAL PACK";
+            category: string;
             uom: string;
             reorderPoint: string[];
             sellPrice: string[];
             targetMargin?: string[];
+            isActive?: boolean;
+            version?: number;
+        };
+        ItemCategoryDto: {
+            name: string;
             isActive?: boolean;
             version?: number;
         };
@@ -2324,7 +2359,7 @@ export interface operations {
                 active?: "true" | "false";
                 page?: number;
                 pageSize?: number;
-                category?: "AUTO FILM" | "WINDOW FILM" | "SPECIAL PACK";
+                category?: string;
             };
             header?: never;
             path?: never;
@@ -2396,6 +2431,86 @@ export interface operations {
         };
         responses: {
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MasterController_listItemCategories: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MasterController_createItemCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCategoryDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MasterController_updateItemCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ItemCategoryDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    MasterController_deleteItemCategory: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            204: {
                 headers: {
                     [name: string]: unknown;
                 };

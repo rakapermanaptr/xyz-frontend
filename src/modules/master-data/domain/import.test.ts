@@ -62,6 +62,7 @@ it('reads the supplier country by name or code; blank is left to the API (Indone
 
 it('the guide explains every column', () => {
   for (const kind of ['items', 'customers', 'suppliers'] as const) expect(importGuide(kind)).toHaveLength(IMPORT_SPECS[kind].columns.length + 1);
+  expect(importGuide('items', ['UPS', 'SUPPORTING UPS'])[3]).toEqual(['Kategori', 'Ya', 'Kategori item. Pilihan: UPS, SUPPORTING UPS', 'UPS']);
   expect(importGuide('suppliers')[2]).toEqual(['Kategori', 'Ya', 'Kategori supplier. Pilihan: Principal, Distributor, Sub-dealer', 'Distributor']);
 });
 

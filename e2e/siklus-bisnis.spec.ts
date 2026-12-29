@@ -14,6 +14,8 @@ const SUPPLIER = `PT E2E Supplier ${RUN}`;
 const CUSTOMER = `PT E2E Customer ${RUN}`;
 const ITEM_NAME = `E2E Film Uji ${RUN}`;
 const itemCode = `E2E-${RUN}`;
+const CATEGORY = `KATEGORI ${RUN}`;
+const API = process.env.E2E_API_URL ?? 'http://localhost:3000/api/v1';
 const P = periods();
 
 test('siklus bisnis: master data sampai closing', async ({ browser }) => {
@@ -80,12 +82,34 @@ test('siklus bisnis: master data sampai closing', async ({ browser }) => {
     await expect(m).toContainText('021-555-0101');
     await expect(m).toContainText('Rp 100.000.000');
 
+    // Kategori: tambah, tolak nama ganda, ganti nama, hapus yang tidak dipakai
+    await go(maria, 'Kategori Item');
+    const cat = (name: string) => m.locator('tbody tr').filter({ has: maria.getByRole('cell', { name, exact: true }) });
+    const addCategory = async (name: string) => {
+      await m.getByLabel('Kategori baru').fill(name);
+      await m.getByRole('button', { name: 'Tambah', exact: true }).click();
+    };
+    await addCategory(`salah ${RUN}`);
+    await expect(cat(`SALAH ${RUN}`)).toContainText('0 item');
+    await addCategory(`Salah  ${RUN}`);
+    await expect(m.getByRole('alert')).toContainText('sudah ada');
+    await cat(`SALAH ${RUN}`).getByRole('button', { name: 'Ganti Nama' }).click();
+    await m.getByLabel(`Nama baru SALAH ${RUN}`).fill(CATEGORY);
+    await m.getByRole('button', { name: 'Simpan' }).click();
+    await expect(cat(CATEGORY)).toBeVisible();
+    await addCategory(`hapus ${RUN}`);
+    await cat(`HAPUS ${RUN}`).getByRole('button', { name: 'Hapus' }).click();
+    await m.getByRole('button', { name: 'Ya, Hapus' }).click();
+    await expect(cat(`HAPUS ${RUN}`)).toHaveCount(0);
+
     await go(maria, 'Inventory');
     await m.getByRole('button', { name: '+ Tambah Item' }).click();
+    await expect(m.getByLabel('Kategori')).toHaveValue('');
+    await m.getByLabel('Kategori').selectOption(CATEGORY);
     const code = m.getByLabel('Kode Item');
     await expect(code).toHaveValue(''); // tidak ada kode otomatis
     await code.fill(`salah-${RUN}`);
-    await m.getByPlaceholder('cth: 3M Auto Film Black Beauty 50 BB-50').fill('Nama Salah');
+    await m.getByPlaceholder('Nama lengkap barang').fill('Nama Salah');
     const nums = m.getByRole('spinbutton');
     await nums.nth(0).fill('2'); // titik reorder
     await nums.nth(1).fill('5000000'); // estimasi harga beli
@@ -96,17 +120,30 @@ test('siklus bisnis: master data sampai closing', async ({ browser }) => {
     const typo = m.locator('tbody tr', { hasText: `SALAH-${RUN}` });
     await typo.getByRole('button', { name: 'Edit' }).click();
     await m.getByLabel('Kode Item').fill(itemCode.toLowerCase());
-    await m.getByPlaceholder('cth: 3M Auto Film Black Beauty 50 BB-50').fill(ITEM_NAME);
+    await m.getByPlaceholder('Nama lengkap barang').fill(ITEM_NAME);
     await m.getByRole('button', { name: 'Simpan Perubahan' }).click();
     await expect(heading(maria)).toHaveText('Listing Inventory');
     await expect(m.locator('tbody tr', { hasText: itemCode })).toContainText(ITEM_NAME); // tanpa muat ulang
     await expect(typo).toHaveCount(0);
     expect(await itemQty(maria)).toBe('0');
 
+    // Kategori nonaktif: hilang dari form Tambah, tetap ada di filter dan di item lama
+    await go(maria, 'Kategori Item');
+    await expect(cat(CATEGORY)).toContainText('1 item');
+    await expect(cat(CATEGORY).getByRole('button', { name: 'Hapus' })).toHaveCount(0);
+    await cat(CATEGORY).getByRole('button', { name: 'Nonaktifkan' }).click();
+    await expect(cat(CATEGORY)).toContainText('Nonaktif');
+    await go(maria, 'Inventory');
+    await expect(m.getByRole('option', { name: `${CATEGORY} (nonaktif)` })).toHaveCount(1);
+    await m.getByRole('button', { name: '+ Tambah Item' }).click();
+    await expect(m.getByLabel('Kategori').getByRole('option', { name: 'UPS', exact: true })).toHaveCount(1);
+    await expect(m.getByLabel('Kategori').getByRole('option', { name: CATEGORY })).toHaveCount(0);
+
     // 1.5 Data Entry tidak boleh menambah master data
     await go(sari, 'Supplier');
     await expect(main(sari).getByRole('heading', { name: 'Supplier' })).toBeVisible();
     await expect(main(sari).getByRole('button', { name: '+ Tambah Supplier' })).toHaveCount(0);
+    await expect(sari.getByRole('navigation').getByRole('button', { name: 'Kategori Item' })).toHaveCount(0);
     await go(sari, 'Inventory');
     await expect(main(sari).locator('tbody tr').first()).toBeVisible();
     await expect(main(sari).getByRole('button', { name: 'Edit' })).toHaveCount(0);
@@ -437,13 +474,12 @@ test('siklus bisnis: master data sampai closing', async ({ browser }) => {
     if (status === 'Belum ada transaksi') {
       // Temuan: UI menyembunyikan tombol tutup untuk periode tanpa transaksi, padahal API mendukungnya.
       test.info().annotations.push({ type: 'temuan', description: `Tombol Tutup Periode tidak muncul untuk ${P.previous.label} (belum ada transaksi); ditutup lewat API` });
-      const res = await dewi.evaluate(async (id) => {
-        const api = 'http://localhost:3000/api/v1';
+      const res = await dewi.evaluate(async ({ id, api }) => {
         const r = await fetch(`${api}/auth/refresh`, { method: 'POST', credentials: 'include' });
         const { accessToken } = (await r.json()) as { accessToken: string };
         const c = await fetch(`${api}/periods/${id}/close`, { method: 'POST', headers: { authorization: `Bearer ${accessToken}` } });
         return c.status;
-      }, P.previous.id);
+      }, { id: P.previous.id, api: API });
       expect(res).toBe(200);
       await fresh(dewi);
       await go(dewi, 'Trial Balance');

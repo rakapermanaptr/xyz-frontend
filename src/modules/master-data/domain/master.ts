@@ -3,7 +3,6 @@ import { HOME_COUNTRY, isCountryCode } from './countries';
 
 export const CUSTOMER_TYPES = ['Dealer', 'Workshop', 'Retail'] as const;
 export const SUPPLIER_CATEGORIES = ['Principal', 'Distributor', 'Sub-dealer'] as const;
-export const ITEM_CATEGORIES = ['AUTO FILM', 'WINDOW FILM', 'SPECIAL PACK'] as const;
 export const ACCOUNT_TYPES = [
   'Aset Lancar',
   'Aset Tetap',
@@ -21,7 +20,6 @@ export type CustomerType = (typeof CUSTOMER_TYPES)[number];
 export const ITEM_UOMS = ['Roll', 'Lembar', 'Pcs', 'Set'] as const;
 
 export type SupplierCategory = (typeof SUPPLIER_CATEGORIES)[number];
-export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
 export type NormalSide = 'D' | 'K';
 
@@ -57,7 +55,7 @@ export interface Supplier extends Party {
 export interface Item {
   code: string;
   name: string;
-  category: ItemCategory;
+  category: string;
   uom: string;
   reorderPoint: string;
   sellPrice: string;
@@ -67,6 +65,16 @@ export interface Item {
   version: number;
   /** Referred to by a transaction, so its code is locked. Only sent for a single item. */
   isUsed?: boolean;
+}
+
+/** Managed by the Admin; items refer to it by name. */
+export interface ItemCategory {
+  id: string;
+  name: string;
+  isActive: boolean;
+  version: number;
+  /** Items using it, inactive ones included. */
+  itemCount: number;
 }
 
 export interface Account {
@@ -189,12 +197,47 @@ export function validateItem(f: ItemForm): FieldErrors {
   if (!code) e.code = 'Kode item wajib diisi';
   else if (!ITEM_CODE.test(code)) e.code = 'Kode item hanya huruf, angka, dan tanda minus (2–40 karakter)';
   if (!f.name.trim()) e.name = 'Nama item wajib diisi';
-  if (!(ITEM_CATEGORIES as readonly string[]).includes(f.cat)) e.cat = 'Kategori item tidak dikenal';
+  if (!f.cat) e.cat = 'Kategori wajib dipilih';
   if (!f.uom.trim()) e.uom = 'Satuan wajib diisi';
   if (!nonNegDecimal(f.reorder || '0')) e.reorder = 'Reorder point harus angka ≥ 0';
   if (!isDecimalString(f.price || '') || !toDec(f.price).gt(0)) e.price = 'Harga jual harus lebih dari 0';
   if (!nonNegDecimal(f.margin || '0') || toDec(f.margin || '0').gt(100)) e.margin = 'Target margin harus 0–100%';
   return e;
+}
+
+/** Same clean-up as the API: capitals and single spaces. */
+export function normalizeCategoryName(name: string): string {
+  return name.trim().replace(/\s+/g, ' ').toUpperCase();
+}
+
+export function validateCategoryName(name: string): FieldErrors {
+  const n = normalizeCategoryName(name);
+  if (!n) return { name: 'Nama kategori wajib diisi' };
+  return n.length < 2 || n.length > 40 ? { name: 'Nama kategori 2–40 karakter' } : {};
+}
+
+export interface Choice {
+  value: string;
+  label: string;
+}
+
+/** Choices of the item forms: active categories, plus the item's own when that is switched off. */
+export function categoryChoices(categories: ItemCategory[], stored = ''): Choice[] {
+  const active = categories.filter((c) => c.isActive).map((c) => ({ value: c.name, label: c.name }));
+  if (!stored) return [{ value: '', label: active.length ? 'Pilih kategori' : 'Belum ada kategori aktif' }, ...active];
+  return active.some((c) => c.value === stored) ? active : [{ value: stored, label: `${stored} (nonaktif)` }, ...active];
+}
+
+/** Categories worth filtering on: a switched-off one stays as long as items still use it. */
+export function categoryFilters(categories: ItemCategory[]): Choice[] {
+  const shown = categories.filter((c) => c.isActive || c.itemCount > 0);
+  return [{ value: 'all', label: 'Semua Kategori' }, ...shown.map((c) => ({ value: c.name, label: c.isActive ? c.name : `${c.name} (nonaktif)` }))];
+}
+
+/** Two letters for the item avatar: "AUTO FILM" → AF, "UPS" → UP. */
+export function categoryAbbr(name: string): string {
+  const words = name.split(' ').filter(Boolean);
+  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase() || 'IT';
 }
 
 export function validateAccount(f: AccountForm): FieldErrors {
@@ -248,7 +291,7 @@ export function itemPayload(f: ItemForm, version?: number) {
   return {
     code: normalizeItemCode(f.code),
     name: f.name.trim(),
-    category: f.cat as ItemCategory,
+    category: f.cat,
     uom: f.uom.trim(),
     reorderPoint: toDec(f.reorder || '0').toString(),
     sellPrice: toDec(f.price).toFixed(2),

@@ -1,6 +1,6 @@
 import { ASSET_CATEGORIES, formatLocalDate, isLocalDate, toDec } from '../../../shared/domain';
 import { countryName, findCountry } from './countries';
-import { ACCOUNT_TYPES, CUSTOMER_TYPES, ITEM_CATEGORIES, SUPPLIER_CATEGORIES, TERM_OPTIONS } from './master';
+import { ACCOUNT_TYPES, CUSTOMER_TYPES, SUPPLIER_CATEGORIES, TERM_OPTIONS } from './master';
 
 export type ImportKind = 'items' | 'customers' | 'suppliers' | 'accounts' | 'fixed-assets';
 
@@ -90,7 +90,7 @@ export const IMPORT_SPECS: Record<ImportKind, ImportSpec> = {
     columns: [
       { field: 'code', header: 'Kode', required: true, width: 20, help: 'Huruf, angka, dan tanda minus; 2–40 karakter; tidak boleh sama', example: 'A3M-WH70-R' },
       { field: 'name', header: 'Nama', required: true, width: 40, help: 'Nama item', example: '3M Window Film 70' },
-      { field: 'category', header: 'Kategori', required: true, width: 16, help: 'Kategori item', example: 'AUTO FILM', options: ITEM_CATEGORIES },
+      { field: 'category', header: 'Kategori', required: true, width: 16, help: 'Kategori item', example: 'AUTO FILM' },
       { field: 'uom', header: 'Satuan', required: true, width: 10, help: 'Satuan stok', example: 'Roll' },
       { field: 'reorderPoint', header: 'Reorder Point', required: false, width: 14, help: 'Angka ≥ 0; kosong = 0', example: '5', toValue: (t) => t || '0' },
       { field: 'sellPrice', header: 'Harga Jual', required: true, width: 16, help: 'Angka lebih dari 0, tanpa "Rp"', example: '9000000' },
@@ -199,6 +199,13 @@ export const IMPORT_SPECS: Record<ImportKind, ImportSpec> = {
   },
 };
 
+/** Columns of a kind; item categories come from the API because the Admin manages them. */
+function columnsOf(kind: ImportKind, itemCategories: readonly string[]): ImportColumn[] {
+  const { columns } = IMPORT_SPECS[kind];
+  if (kind !== 'items' || itemCategories.length === 0) return columns;
+  return columns.map((c) => (c.field === 'category' ? { ...c, options: itemCategories, example: itemCategories[0] } : c));
+}
+
 const normal = (s: string) => s.trim().replace(/\s+/g, ' ').toLowerCase();
 
 /** Text of a cell. Numbers are written out in full, without the noise of binary fractions. */
@@ -211,8 +218,8 @@ export function cellText(c: RawCell): string {
 }
 
 /** Matches the header row, then turns every non-empty row into an API body or a list of problems. */
-export function readImportSheet(kind: ImportKind, sheet: RawCell[][]): ImportSheet {
-  const { columns } = IMPORT_SPECS[kind];
+export function readImportSheet(kind: ImportKind, sheet: RawCell[][], itemCategories: readonly string[] = []): ImportSheet {
+  const columns = columnsOf(kind, itemCategories);
   const fail = (fileProblem: string): ImportSheet => ({ fileProblem, rows: [], issues: [], total: 0 });
 
   const headers = (sheet[0] ?? []).map(cellText);
@@ -266,9 +273,9 @@ export function toFileIssues(kind: ImportKind, rows: ImportRow[], found: { row: 
 }
 
 /** Rows of the "Petunjuk" sheet; the first one is the header. */
-export function importGuide(kind: ImportKind): string[][] {
+export function importGuide(kind: ImportKind, itemCategories: readonly string[] = []): string[][] {
   return [
     ['Kolom', 'Wajib diisi', 'Keterangan', 'Contoh'],
-    ...IMPORT_SPECS[kind].columns.map((c) => [c.header, c.required ? 'Ya' : 'Tidak', c.help + (c.options ? `. Pilihan: ${c.options.join(', ')}` : ''), c.example]),
+    ...columnsOf(kind, itemCategories).map((c) => [c.header, c.required ? 'Ya' : 'Tidak', c.help + (c.options ? `. Pilihan: ${c.options.join(', ')}` : ''), c.example]),
   ];
 }

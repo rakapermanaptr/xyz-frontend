@@ -6,6 +6,7 @@ export interface ItemEditVals {
   gotoDetailFromEdit: () => void;
   editItemCode: string | null;
   editCodeLocked: boolean;
+  editCats: { value: string; label: string }[];
   editUoms: string[];
   editWarning: string | null;
   editBackLabel: string;
@@ -191,9 +192,10 @@ export function ItemEdit({ v }: { v: ItemEditVals }) {
                     marginBottom: 6,
                   }}
                 >
-                  Kategori
+                  Kategori <span style={{ color: '#DC2626' }}>*</span>
                 </label>
                 <select
+                  aria-label="Kategori"
                   value={v.editForm.cat}
                   onChange={v.editH.cat}
                   style={{
@@ -208,9 +210,11 @@ export function ItemEdit({ v }: { v: ItemEditVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="AUTO FILM">Auto Film</option>
-                  <option value="WINDOW FILM">Window Film</option>
-                  <option value="SPECIAL PACK">Special Pack</option>
+                  {v.editCats.map((c) => (
+                    <option key={c.value} value={c.value}>
+                      {c.label}
+                    </option>
+                  ))}
                 </select>
                 <FieldError msg={v.editErr?.cat} />
               </div>
@@ -229,7 +233,7 @@ export function ItemEdit({ v }: { v: ItemEditVals }) {
                 <input
                   value={v.editForm.name}
                   onChange={v.editH.name}
-                  placeholder="cth: 3M Auto Film Black Beauty 50 BB-50"
+                  placeholder="Nama lengkap barang"
                   style={{
                     width: '100%',
                     fontFamily: 'inherit',

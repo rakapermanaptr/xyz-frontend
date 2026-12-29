@@ -4,6 +4,7 @@ import type { FieldEvent } from '../../logic/types';
 
 export interface ItemNewVals {
   gotoInvList: () => void;
+  itemCats: { value: string; label: string }[];
   itemUoms: string[];
   saveItem: () => void;
   itemForm: {
@@ -166,9 +167,10 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
                     marginBottom: 6,
                   }}
                 >
-                  Kategori
+                  Kategori <span style={{ color: '#DC2626' }}>*</span>
                 </label>
                 <select
+                  aria-label="Kategori"
                   value={v.itemForm.cat}
                   onChange={v.itemH.cat}
                   style={{
@@ -183,9 +185,11 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="AUTO FILM">Auto Film</option>
-                  <option value="WINDOW FILM">Window Film</option>
-                  <option value="SPECIAL PACK">Special Pack</option>
+                  {v.itemCats.map((c) => (
+                    <option key={c.value} value={c.value}>
+                      {c.label}
+                    </option>
+                  ))}
                 </select>
                 <FieldError msg={v.itemErr?.cat} />
               </div>
@@ -204,7 +208,7 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
                 <input
                   value={v.itemForm.name}
                   onChange={v.itemH.name}
-                  placeholder="cth: 3M Auto Film Black Beauty 50 BB-50"
+                  placeholder="Nama lengkap barang"
                   style={{
                     width: '100%',
                     fontFamily: 'inherit',
@@ -461,8 +465,8 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
         >
           <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 8 }}>Catatan</div>
           <p style={{ margin: 0, fontSize: 13, lineHeight: '1.6', color: '#64748B' }}>
-            Stok awal akan tercatat sebagai saldo pembuka di cabang aktif. Harga jual wajib lebih besar dari
-            0. Titik reorder memicu alert stok rendah di listing inventory.
+            Stok barang baru dimulai dari 0 dan bertambah lewat GRN atau saldo awal. Harga jual wajib lebih
+            besar dari 0. Titik reorder memicu alert stok rendah di listing inventory.
           </p>
           <div style={{ height: 1, background: '#E2E8F0', margin: '16px 0' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>

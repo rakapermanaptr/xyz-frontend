@@ -3,18 +3,21 @@ import {
   accountPayload,
   customerPayload,
   itemPayload,
+  normalizeCategoryName,
   supplierPayload,
   validateAccount,
+  validateCategoryName,
   validateCustomer,
   validateItem,
   validateSupplier,
   type AccountForm,
   type CustomerForm,
   type FieldErrors,
+  type ItemCategory,
   type ItemForm,
   type SupplierForm,
 } from '../domain/master';
-import { readImportSheet, toFileIssues, type ImportIssue, type ImportKind, type ImportRow, type ImportSheet, type RawCell } from '../domain/import';
+import { importGuide, readImportSheet, toFileIssues, type ImportIssue, type ImportKind, type ImportRow, type ImportSheet, type RawCell } from '../domain/import';
 import type { MasterRepository } from './ports';
 
 export type ImportReview = ImportSheet;
@@ -60,6 +63,9 @@ export class MasterDataService {
   getItem(code: string) {
     return this.repo.getItem(code);
   }
+  listItemCategories() {
+    return this.repo.listItemCategories();
+  }
   listAccounts(q: ListQuery = {}) {
     return this.repo.listAccounts(q);
   }
@@ -88,9 +94,16 @@ export class MasterDataService {
   }
 
   // ----- bulk import -----
+  private async importCategories(kind: ImportKind): Promise<string[]> {
+    return kind === 'items' ? (await this.repo.listItemCategories()).filter((c) => c.isActive).map((c) => c.name) : [];
+  }
+  /** Rows of the template's "Petunjuk" sheet, with the choices valid right now. */
+  async importGuide(kind: ImportKind) {
+    return importGuide(kind, await this.importCategories(kind));
+  }
   /** Every problem at once: what the sheet itself shows plus what the server finds. Saves nothing. */
   async reviewImport(kind: ImportKind, sheet: RawCell[][]): Promise<ImportReview> {
-    const read = readImportSheet(kind, sheet);
+    const read = readImportSheet(kind, sheet, await this.importCategories(kind));
     if (read.fileProblem) return read;
     const { issues } = await this.repo.checkImport(kind, read.rows.map((r) => r.body));
     const cell = (i: ImportIssue) => `${i.excelRow}|${i.column}`;
@@ -146,6 +159,22 @@ export class MasterDataService {
   async updateItem(code: string, form: ItemForm, version: number) {
     assertValid(validateItem(form));
     return this.repo.updateItem(code, itemPayload(form, version));
+  }
+
+  async createItemCategory(name: string) {
+    assertValid(validateCategoryName(name));
+    return this.repo.createItemCategory({ name: normalizeCategoryName(name) });
+  }
+
+  /** Renaming reaches every item of the category; switching off only hides it from new items. */
+  async updateItemCategory(c: ItemCategory, change: { name?: string; isActive?: boolean }) {
+    const name = change.name ?? c.name;
+    assertValid(validateCategoryName(name));
+    return this.repo.updateItemCategory(c.id, { name: normalizeCategoryName(name), isActive: change.isActive ?? c.isActive, version: c.version });
+  }
+
+  deleteItemCategory(id: string) {
+    return this.repo.deleteItemCategory(id);
   }
 
   async createAccount(form: AccountForm) {

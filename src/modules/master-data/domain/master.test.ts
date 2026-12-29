@@ -13,6 +13,10 @@ import {
   parseTerm,
   partyAvatar,
   itemEditWarning,
+  categoryAbbr,
+  categoryChoices,
+  categoryFilters,
+  validateCategoryName,
   type Item,
   supplierPayload,
   supplierToForm,
@@ -78,7 +82,7 @@ describe('validation mirrors the API rules', () => {
     expect(validateSupplier(supplier)).toEqual({});
     expect(validateSupplier({ ...supplier, cat: 'Importir' })).toHaveProperty('cat');
     expect(validateItem(item)).toEqual({});
-    expect(validateItem({ ...item, code: 'bad code', name: '', cat: 'X', uom: '', reorder: '-1', price: '0', margin: '101' })).toEqual({
+    expect(validateItem({ ...item, code: 'bad code', name: '', cat: '', uom: '', reorder: '-1', price: '0', margin: '101' })).toEqual({
       code: expect.any(String),
       name: expect.any(String),
       cat: expect.any(String),
@@ -208,6 +212,19 @@ describe('rules', () => {
     expect(meetsMarginTarget('26.2', '25')).toBe(true);
     expect(meetsMarginTarget('24.9', '25.00')).toBe(false);
     expect(meetsMarginTarget('0', '')).toBe(true);
+  });
+
+  it('offers active categories, and keeps switched-off ones only where they are still used', () => {
+    const cat = (name: string, isActive: boolean, itemCount = 0) => ({ id: name, name, isActive, itemCount, version: 1 });
+    const cats = [cat('AUTO FILM', false, 2), cat('UPS', true), cat('LAMA', false)];
+    expect(categoryChoices(cats).map((c) => c.value)).toEqual(['', 'UPS']);
+    expect(categoryChoices(cats, 'UPS').map((c) => c.value)).toEqual(['UPS']);
+    expect(categoryChoices(cats, 'AUTO FILM')[0]).toEqual({ value: 'AUTO FILM', label: 'AUTO FILM (nonaktif)' });
+    expect(categoryChoices([])).toEqual([{ value: '', label: 'Belum ada kategori aktif' }]);
+    expect(categoryFilters(cats).map((c) => c.value)).toEqual(['all', 'AUTO FILM', 'UPS']);
+    expect(['AUTO FILM', 'UPS', ''].map(categoryAbbr)).toEqual(['AF', 'UP', 'IT']);
+    expect([' ', 'x', 'x'.repeat(41)].map((n) => Object.keys(validateCategoryName(n)))).toEqual([['name'], ['name'], ['name']]);
+    expect(validateCategoryName('Supporting  UPS')).toEqual({});
   });
 
   it('requires a typed item code, in any letter case', () => {

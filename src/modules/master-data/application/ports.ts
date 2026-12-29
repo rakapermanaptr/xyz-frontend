@@ -5,6 +5,7 @@ import type {
   Customer,
   Supplier,
   Item,
+  ItemCategory,
   customerPayload,
   supplierPayload,
   itemPayload,
@@ -75,6 +76,11 @@ export interface MasterRepository {
   getItem(code: string): Promise<Item>;
   createItem(body: ItemBody): Promise<Item>;
   updateItem(code: string, body: ItemBody): Promise<Item>;
+
+  listItemCategories(): Promise<ItemCategory[]>;
+  createItemCategory(body: { name: string }): Promise<ItemCategory>;
+  updateItemCategory(id: string, body: { name: string; isActive: boolean; version: number }): Promise<ItemCategory>;
+  deleteItemCategory(id: string): Promise<void>;
 
   listAccounts(q: ListQuery): Promise<Account[]>;
   createAccount(body: AccountBody): Promise<Account>;

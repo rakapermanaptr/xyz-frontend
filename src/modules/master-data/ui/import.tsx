@@ -8,7 +8,7 @@ import { formatDecimal } from '../../../shared/domain';
 import { BTN_PRIMARY, BTN_SECONDARY, CARD } from '../../../shared/ui/controls';
 import { ErrorBanner } from '../../../shared/ui/ErrorBanner';
 import type { ImportReview } from '../application/master-data.service';
-import { IMPORT_SPECS, importGuide, MAX_IMPORT_ROWS, type ImportKind } from '../domain/import';
+import { IMPORT_SPECS, MAX_IMPORT_ROWS, type ImportKind } from '../domain/import';
 import { accountKeys, customerKeys, itemKeys, supplierKeys } from './keys';
 
 const KINDS = Object.keys(IMPORT_SPECS) as ImportKind[];
@@ -44,16 +44,19 @@ export function ImportPage() {
     setError(null);
   };
 
-  const template = () =>
-    services.spreadsheet
-      .downloadTemplate({
+  const template = async () => {
+    try {
+      await services.spreadsheet.downloadTemplate({
         fileName: `Template Import ${spec.label}`,
         sheetName: spec.label,
         columns: spec.columns.map((c) => ({ header: c.header, width: c.width, text: !!(c.digits || c.asText) })),
         rows: MAX_IMPORT_ROWS,
-        guide: importGuide(kind),
-      })
-      .catch((e: unknown) => feedback.toast(userMessage(e), 'error'));
+        guide: await services.master.importGuide(kind),
+      });
+    } catch (e) {
+      feedback.toast(userMessage(e), 'error');
+    }
+  };
 
   const upload = async (file: File | undefined) => {
     if (!file) return;

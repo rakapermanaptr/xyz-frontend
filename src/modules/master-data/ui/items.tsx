@@ -8,8 +8,9 @@ import { formatDecimal, formatRupiah } from '../../../shared/domain';
 import { ErrorBanner } from '../../../shared/ui/ErrorBanner';
 import { useForm } from '../../../shared/ui/hooks';
 import { useSubmit } from '../../../shared/ui/use-submit';
-import { itemToForm, marginAmount, marginPct, meetsMarginTarget, withStored, ITEM_UOMS, itemEditWarning, type Item, type ItemForm } from '../domain/master';
-import { itemKeys } from './keys';
+import { categoryChoices, itemToForm, marginAmount, marginPct, meetsMarginTarget, withStored, ITEM_UOMS, itemEditWarning, type Item, type ItemForm } from '../domain/master';
+import { itemCategoryKeys, itemKeys } from './keys';
+import { useItemCategories } from './queries';
 import { PageMessage } from '../../../shared/ui/PageMessage';
 import { mapFieldErrors } from '../../../shared/ui/field-errors';
 
@@ -28,13 +29,13 @@ function marginStyle(pct: string, target: string): string {
  * open, so marking them stale is enough: they load again when opened.
  */
 function refreshItemViews(qc: QueryClient) {
-  for (const queryKey of [itemKeys.all, ['stock'], ['stock-movements']]) void qc.invalidateQueries({ queryKey, refetchType: 'none' });
+  for (const queryKey of [itemKeys.all, itemCategoryKeys.all, ['stock'], ['stock-movements']]) void qc.invalidateQueries({ queryKey, refetchType: 'none' });
 }
 
 const EMPTY_ITEM: ItemForm & { cost: string; qty: string } = {
   code: '',
   name: '',
-  cat: 'AUTO FILM',
+  cat: '',
   uom: 'Roll',
   reorder: '0',
   price: '',
@@ -47,6 +48,7 @@ export function ItemNewPage({ v }: ViewProps) {
   const { logic, services } = useApp();
   const qc = useQueryClient();
   const feedback = useFeedback();
+  const categories = useItemCategories();
   const { form, on } = useForm(EMPTY_ITEM);
   const save = useSubmit(() => services.master.createItem(form), {
     feedback,
@@ -62,12 +64,13 @@ export function ItemNewPage({ v }: ViewProps) {
 
   return (
     <>
-      <ErrorBanner error={save.banner} onClose={save.clearBanner} />
+      <ErrorBanner error={save.banner ?? categories.error} onClose={save.clearBanner} />
       <ItemNew
         v={{
           ...v,
           itemForm: form as never,
           itemH: on as never,
+          itemCats: categories.data ? categoryChoices(categories.data) : [{ value: '', label: 'Memuat…' }],
           itemUoms: [...ITEM_UOMS],
           itemMarginPct: formatDecimal(pct, 1, 1) + '%',
           itemMarginStyle: marginStyle(pct, form.margin),
@@ -98,6 +101,7 @@ function ItemEditForm({ v, item, fromList, onBack, onReload }: ViewProps & { ite
   const { logic, services } = useApp();
   const qc = useQueryClient();
   const feedback = useFeedback();
+  const categories = useItemCategories();
   const { form, on } = useForm<ItemForm>(itemToForm(item));
   const save = useSubmit(() => services.master.updateItem(item.code, form, item.version), {
     feedback,
@@ -115,7 +119,7 @@ function ItemEditForm({ v, item, fromList, onBack, onReload }: ViewProps & { ite
   const pct = marginPct(item.avgCost, form.price);
   return (
     <>
-      <ErrorBanner error={save.banner} onClose={save.clearBanner} />
+      <ErrorBanner error={save.banner ?? categories.error} onClose={save.clearBanner} />
       <ItemEdit
         v={{
           ...v,
@@ -123,6 +127,8 @@ function ItemEditForm({ v, item, fromList, onBack, onReload }: ViewProps & { ite
           editH: on as never,
           editItemCode: item.code,
           editCodeLocked: item.isUsed !== false,
+          // Until the list is here, show the item's own category without calling it switched off.
+          editCats: categories.data ? categoryChoices(categories.data, item.category) : [{ value: item.category, label: item.category }],
           editUoms: withStored(ITEM_UOMS, item.uom),
           editWarning: itemEditWarning(item, form),
           editBackLabel: fromList ? '← Kembali ke daftar' : '← Kembali ke detail item',

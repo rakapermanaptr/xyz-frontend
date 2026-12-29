@@ -33,7 +33,7 @@ export const PAGE_MODULE: Record<string, AccessModule> = {
   dashboard: 'dashboard',
   customer: 'master_data', customer_detail: 'master_data', customer_new: 'master_data', customer_edit: 'master_data',
   supplier: 'master_data', supplier_detail: 'master_data', supplier_new: 'master_data', supplier_edit: 'master_data',
-  coa: 'master_data', coa_new: 'master_data', item_new: 'master_data', import: 'master_data',
+  coa: 'master_data', coa_new: 'master_data', item_new: 'master_data', import: 'master_data', kategori_item: 'master_data',
   inventory: 'inventory', item_detail: 'inventory', item_edit: 'master_data', item_mutasi: 'inventory', mutasi: 'inventory',
   po: 'purchase_order', po_new: 'purchase_order', po_detail: 'purchase_order',
   grn: 'grn_do', grn_new: 'grn_do', grn_detail: 'grn_do',
@@ -51,8 +51,8 @@ export const PAGE_MODULE: Record<string, AccessModule> = {
   saldo_awal: 'accounting', pemetaan_akun: 'accounting',
 };
 
-/** Admin actions: creating/editing users, the go-live opening balances and the posting map. */
-const FULL_PAGES = new Set(['user_new', 'saldo_awal', 'pemetaan_akun']);
+/** Admin actions: creating/editing users, the go-live opening balances, the posting map and item categories. */
+const FULL_PAGES = new Set(['user_new', 'saldo_awal', 'pemetaan_akun', 'kategori_item']);
 
 /** Pages that change data without the `_new`/`_edit` suffix. */
 const EDIT_PAGES = new Set(['import']);

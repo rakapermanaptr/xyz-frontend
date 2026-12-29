@@ -17,7 +17,7 @@ import { PageMessage } from '../../../shared/ui/PageMessage';
 import { Pagination } from '../../../shared/ui/Pagination';
 import { sx } from '../../../shared/ui/styles';
 import { useSubmit } from '../../../shared/ui/use-submit';
-import { ITEM_CATEGORIES, marginAmount, marginPct, meetsMarginTarget, useActiveItems } from '../../master-data';
+import { categoryAbbr, categoryFilters, marginAmount, marginPct, meetsMarginTarget, useActiveItems, useItemCategories } from '../../master-data';
 import {
   cardTotals,
   MANUAL_TYPES,
@@ -52,8 +52,6 @@ import {
 } from './common';
 import { movementKeys, stockKeys } from './keys';
 
-const CAT_ABBR: Record<string, string> = { 'AUTO FILM': 'AF', 'WINDOW FILM': 'WF', 'SPECIAL PACK': 'SP' };
-const TITLE_CASE: Record<string, string> = { 'AUTO FILM': 'Auto Film', 'WINDOW FILM': 'Window Film', 'SPECIAL PACK': 'Special Pack' };
 
 function typeStyle(type: string): string {
   const c = movementColors(type);
@@ -75,7 +73,7 @@ function itemHeader(row: Pick<StockRow, 'code' | 'name' | 'category' | 'uom' | '
     name: row.name,
     cat: row.category,
     uom: row.uom,
-    abbr: CAT_ABBR[row.category] ?? 'IT',
+    abbr: categoryAbbr(row.category),
     statusLabel: b.label,
     avatarStyle:
       "width:54px; height:54px; border-radius:12px; flex-shrink:0; background:" +
@@ -119,6 +117,7 @@ export function InventoryListPage({ v }: ViewProps) {
   const inventory = useInventory();
   const { warehouse, ready } = useWarehouseParam();
   const items = useActiveItems();
+  const categories = useItemCategories();
   const q = useDebounced(logic.state.invQuery.trim());
   const cat = logic.state.invCat;
   const filter = { q: q || undefined, category: cat === 'all' ? undefined : cat, warehouse };
@@ -175,7 +174,7 @@ export function InventoryListPage({ v }: ViewProps) {
           invRows: rows,
           invCount: rows.length,
           invEmpty: !stock.isLoading && rows.length === 0,
-          catSelOptions: [{ value: 'all', label: 'Semua Kategori' }, ...ITEM_CATEGORIES.map((c) => ({ value: c, label: TITLE_CASE[c] ?? c }))],
+          catSelOptions: categoryFilters(categories.data ?? []),
         }}
       />
     </>

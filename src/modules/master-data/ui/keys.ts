@@ -13,6 +13,7 @@ export const supplierKeys = {
   options: ['suppliers', 'options'] as const,
 };
 export const accountKeys = { all: ['accounts'] as const };
+export const itemCategoryKeys = { all: ['item-categories'] as const };
 export const itemKeys = {
   all: ['items'] as const,
   options: ['items', 'options'] as const,

@@ -55,6 +55,8 @@ describe('access', () => {
     expect(canOpenPage({ accounting: 'full' }, 'saldo_awal', 'manager')).toBe(false);
     expect(canOpenPage({ accounting: 'full' }, 'saldo_awal', 'admin')).toBe(true);
     expect(canOpenPage({ accounting: 'edit' }, 'saldo_awal', 'admin')).toBe(false);
+    expect(canOpenPage({ master_data: 'edit' }, 'kategori_item', 'manager')).toBe(false);
+    expect(canOpenPage({ master_data: 'full' }, 'kategori_item', 'admin')).toBe(true);
     expect(canOpenPage({}, 'users')).toBe(false);
     expect(canOpenPage({}, 'forbidden')).toBe(true);
   });

@@ -13,6 +13,7 @@ import {
   CustomerListPage,
   CustomerNewPage,
   ImportPage,
+  ItemCategoriesPage,
   ItemEditPage,
   ItemNewPage,
   SupplierDetailPage,
@@ -223,6 +224,7 @@ export function AppView({ v: base }: ViewProps) {
           {v.isCnNew && <CreditNoteFormPage v={v} />}
           {/* IMPORT MASTER DATA */}
           {v.isImport && <ImportPage />}
+          {v.isItemCategories && <ItemCategoriesPage />}
           {/* GANTI KATA SANDI */}
           {v.isPassword && <ChangePasswordPage />}
           {/* USERS */}

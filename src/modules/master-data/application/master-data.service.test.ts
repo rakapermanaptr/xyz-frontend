@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { AppError, type ListQuery, type Page } from '../../../shared/application';
-import type { Account, Customer, Item, Supplier } from '../domain/master';
+import type { Account, Customer, Item, ItemCategory, Supplier } from '../domain/master';
 import { MasterDataService } from './master-data.service';
 import type { AccountBody, CustomerBody, ItemBody, MasterRepository, SupplierBody } from './ports';
 
@@ -116,6 +116,26 @@ class FakeRepo implements MasterRepository {
     Object.assign(it, rest, { version: it.version + 1 });
     return it;
   }
+  categories: ItemCategory[] = [
+    { id: 'c1', name: 'AUTO FILM', isActive: true, version: 1, itemCount: 1 },
+    { id: 'c2', name: 'LAMA', isActive: false, version: 1, itemCount: 0 },
+  ];
+  async listItemCategories() {
+    return this.categories;
+  }
+  async createItemCategory({ name }: { name: string }) {
+    const c = { id: 'c' + (this.categories.length + 1), name, isActive: true, version: 1, itemCount: 0 };
+    this.categories.push(c);
+    return c;
+  }
+  async updateItemCategory(id: string, body: { name: string; isActive: boolean; version: number }) {
+    const c = this.categories.find((x) => x.id === id)!;
+    if (body.version !== c.version) throw new AppError(409, 'VERSION_CONFLICT', 'Versi berubah');
+    return Object.assign(c, body, { version: c.version + 1 });
+  }
+  async deleteItemCategory(id: string) {
+    this.categories = this.categories.filter((c) => c.id !== id);
+  }
   async listAccounts() {
     return this.accounts;
   }
@@ -183,6 +203,21 @@ describe('MasterDataService', () => {
     expect(repo.imported).toEqual([{ code: 'BARU-1', name: 'Film', category: 'AUTO FILM', uom: 'Roll', reorderPoint: '0', sellPrice: '100' }]);
   });
 
+
+  it('manages item categories and offers only active ones in the import guide', async () => {
+    const repo = new FakeRepo();
+    const svc = new MasterDataService(repo);
+    expect(await svc.createItemCategory(' supporting  ups ')).toMatchObject({ name: 'SUPPORTING UPS' });
+    await expect(svc.createItemCategory(' ')).rejects.toMatchObject({ details: [{ field: 'name' }] });
+    expect((await svc.importGuide('items'))[3][2]).toBe('Kategori item. Pilihan: AUTO FILM, SUPPORTING UPS');
+    const [auto] = await svc.listItemCategories();
+    const old = { ...auto };
+    expect(await svc.updateItemCategory(auto, { isActive: false })).toMatchObject({ name: 'AUTO FILM', isActive: false, version: 2 });
+    await expect(svc.updateItemCategory(old, { name: 'Film' })).rejects.toMatchObject({ code: 'VERSION_CONFLICT' });
+    await expect(svc.updateItemCategory(old, { name: '' })).rejects.toMatchObject({ status: 400 });
+    await svc.deleteItemCategory('c2');
+    expect((await svc.listItemCategories()).map((c) => c.id)).toEqual(['c1', 'c3']);
+  });
 
   it('creates a customer after local validation', async () => {
     const repo = new FakeRepo();

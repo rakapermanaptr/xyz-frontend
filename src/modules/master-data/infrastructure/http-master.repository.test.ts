@@ -72,6 +72,16 @@ describe('HttpMasterRepository', () => {
     expect(calls[16].opts).toEqual({ body: { version: 4 } });
   });
 
+  it('maps the item category endpoints', async () => {
+    const { http, calls } = fakeHttp({ 'GET /item-categories': { data: [{ id: 'c1' }] } });
+    const repo = new HttpMasterRepository(http);
+    expect(await repo.listItemCategories()).toEqual([{ id: 'c1' }]);
+    await repo.createItemCategory({ name: 'UPS' });
+    await repo.updateItemCategory('c1', { name: 'UPS', isActive: false, version: 1 });
+    await repo.deleteItemCategory('c1');
+    expect(calls.map((c) => `${c.method} ${c.path}`)).toEqual(['GET /item-categories', 'POST /item-categories', 'PUT /item-categories/c1', 'DELETE /item-categories/c1']);
+  });
+
   it('unwraps accounts and aging reports', async () => {
     const { http } = fakeHttp({
       'GET /accounts': { data: [{ code: '1' }] },

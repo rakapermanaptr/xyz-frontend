@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useApp } from '../../../app/context';
 import { isCashOrBankAccount } from '../../../shared/domain';
-import { accountKeys, customerKeys, itemKeys, supplierKeys } from './keys';
+import { accountKeys, customerKeys, itemCategoryKeys, itemKeys, supplierKeys } from './keys';
 
 /** The chart of accounts is small and unpaginated: load once, filter in memory. */
 export function useAccounts() {
@@ -33,6 +33,12 @@ export function useActiveSuppliers() {
     queryFn: async () => (await services.master.listSuppliers({ active: 'true', pageSize: 200 })).data,
     staleTime: 5 * 60_000,
   });
+}
+
+/** All item categories, switched-off ones included. */
+export function useItemCategories() {
+  const { services } = useApp();
+  return useQuery({ queryKey: itemCategoryKeys.all, queryFn: () => services.master.listItemCategories() });
 }
 
 /** Active items for document lines, with their moving-average cost (default purchase price). */
