@@ -115,6 +115,7 @@ function useStockRow(code: string) {
 
 export function InventoryListPage({ v }: ViewProps) {
   const { logic } = useApp();
+  const can = useCan();
   const inventory = useInventory();
   const { warehouse, ready } = useWarehouseParam();
   const items = useActiveItems();
@@ -153,6 +154,7 @@ export function InventoryListPage({ v }: ViewProps) {
         ';',
       rowStyle: sx.row(i),
       badgeStyle: sx.badge(stockBadge(r.status)),
+      onEdit: () => logic.navigate('item_edit', { detailItem: r.code, itemEditFrom: 'inventory' }),
       onDetail: () => logic.navigate('item_detail', { detailItem: r.code }),
       onMutasi: () => logic.navigate('item_mutasi', { mutaItem: r.code }),
     };
@@ -164,6 +166,7 @@ export function InventoryListPage({ v }: ViewProps) {
       <InventoryList
         v={{
           ...v,
+          canEditMaster: can('master_data', 'edit'),
           invQuery: logic.state.invQuery,
           onInvQuery: (e: FieldEvent) => logic.setState({ invQuery: e.target.value }),
           invCat: logic.state.invCat,
@@ -181,6 +184,7 @@ export function InventoryListPage({ v }: ViewProps) {
 
 export function ItemDetailPage({ v }: ViewProps) {
   const { logic, services } = useApp();
+  const can = useCan();
   const inventory = useInventory();
   const { warehouse, ready } = useWarehouseParam();
   const code = logic.state.detailItem ?? '';
@@ -232,9 +236,10 @@ export function ItemDetailPage({ v }: ViewProps) {
           diMoves: moves,
           diHasMoves: moves.length > 0,
           diNoMoves: !card.isLoading && moves.length === 0,
+          canEditMaster: can('master_data', 'edit'),
           gotoInvFromDetail: back,
           diOpenMutasi: () => logic.navigate('item_mutasi', { mutaItem: code }),
-          diEdit: () => logic.navigate('item_edit', { detailItem: code }),
+          diEdit: () => logic.navigate('item_edit', { detailItem: code, itemEditFrom: 'item_detail' }),
         }}
       />
     </>

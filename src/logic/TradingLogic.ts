@@ -36,6 +36,8 @@ const initialState = {
   invQuery: '',
   invCat: 'all',
   detailItem: null as string | null,
+  /** Page the item edit form was opened from, and returns to. */
+  itemEditFrom: 'item_detail' as 'item_detail' | 'inventory',
   mutaItem: null as string | null,
   mutQuery: '',
   mutType: 'all',

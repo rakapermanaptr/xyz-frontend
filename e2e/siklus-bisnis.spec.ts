@@ -13,6 +13,7 @@ const RUN = new Date().toLocaleString('sv-SE').replace(/\D/g, '').slice(4, 12); 
 const SUPPLIER = `PT E2E Supplier ${RUN}`;
 const CUSTOMER = `PT E2E Customer ${RUN}`;
 const ITEM_NAME = `E2E Film Uji ${RUN}`;
+const itemCode = `E2E-${RUN}`;
 const P = periods();
 
 test('siklus bisnis: master data sampai closing', async ({ browser }) => {
@@ -24,7 +25,6 @@ test('siklus bisnis: master data sampai closing', async ({ browser }) => {
 
   let supCode = '';
   let custCode = '';
-  let itemCode = '';
   let po = '';
   let grn1 = '';
   let ap = '';
@@ -82,22 +82,35 @@ test('siklus bisnis: master data sampai closing', async ({ browser }) => {
 
     await go(maria, 'Inventory');
     await m.getByRole('button', { name: '+ Tambah Item' }).click();
-    const codeHint = m.getByText(/Daftarkan barang baru · kode A3M-NEW-\d{3}$/); // tunggu saran kode termuat (awalnya "…")
-    await expect(codeHint).toBeVisible();
-    itemCode = (await codeHint.innerText()).split('kode ')[1].trim();
-    await m.getByPlaceholder('cth: 3M Auto Film Black Beauty 50 BB-50').fill(ITEM_NAME);
+    const code = m.getByLabel('Kode Item');
+    await expect(code).toHaveValue(''); // tidak ada kode otomatis
+    await code.fill(`salah-${RUN}`);
+    await m.getByPlaceholder('cth: 3M Auto Film Black Beauty 50 BB-50').fill('Nama Salah');
     const nums = m.getByRole('spinbutton');
     await nums.nth(0).fill('2'); // titik reorder
     await nums.nth(1).fill('5000000'); // estimasi harga beli
     await nums.nth(2).fill('7000000'); // harga jual
     await m.getByRole('button', { name: 'Simpan Item' }).click();
     await expect(heading(maria)).toHaveText('Listing Inventory');
+    // Salah ketik kode dan nama: koreksi dari daftar, kembali ke daftar
+    const typo = m.locator('tbody tr', { hasText: `SALAH-${RUN}` });
+    await typo.getByRole('button', { name: 'Edit' }).click();
+    await m.getByLabel('Kode Item').fill(itemCode.toLowerCase());
+    await m.getByPlaceholder('cth: 3M Auto Film Black Beauty 50 BB-50').fill(ITEM_NAME);
+    await m.getByRole('button', { name: 'Simpan Perubahan' }).click();
+    await expect(heading(maria)).toHaveText('Listing Inventory');
+    await expect(m.locator('tbody tr', { hasText: itemCode })).toContainText(ITEM_NAME); // tanpa muat ulang
+    await expect(typo).toHaveCount(0);
     expect(await itemQty(maria)).toBe('0');
 
     // 1.5 Data Entry tidak boleh menambah master data
     await go(sari, 'Supplier');
     await expect(main(sari).getByRole('heading', { name: 'Supplier' })).toBeVisible();
     await expect(main(sari).getByRole('button', { name: '+ Tambah Supplier' })).toHaveCount(0);
+    await go(sari, 'Inventory');
+    await expect(main(sari).locator('tbody tr').first()).toBeVisible();
+    await expect(main(sari).getByRole('button', { name: 'Edit' })).toHaveCount(0);
+    await expect(main(sari).getByRole('button', { name: '+ Tambah Item' })).toHaveCount(0);
   });
 
   await test.step('2a. Purchase Order: tolak → revisi → approve 2 level', async () => {

@@ -4,9 +4,10 @@ import type { FieldEvent } from '../../logic/types';
 
 export interface ItemNewVals {
   gotoInvList: () => void;
-  itemNewCode: string;
+  itemUoms: string[];
   saveItem: () => void;
   itemForm: {
+    code: string;
     name: string;
     cat: string;
     uom: string;
@@ -61,10 +62,7 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
             Tambah Item Inventory
           </h1>
           <p style={{ margin: '4px 0 0', fontSize: 14, color: '#64748B' }}>
-            Daftarkan barang baru · kode{' '}
-            <span style={{ fontFamily: "'JetBrains Mono',monospace", color: '#64748B' }}>
-              {v.itemNewCode}
-            </span>
+            Daftarkan barang baru
           </p>
         </div>
         <div className="form-actions" style={{ display: 'flex', gap: 10 }}>
@@ -135,21 +133,28 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
                     marginBottom: 6,
                   }}
                 >
-                  Kode Item
+                  Kode Item <span style={{ color: '#DC2626' }}>*</span>
                 </label>
-                <div
+                <input
+                  aria-label="Kode Item"
+                  value={v.itemForm.code}
+                  onChange={v.itemH.code}
+                  maxLength={40}
+                  autoComplete="off"
+                  spellCheck={false}
                   style={{
+                    width: '100%',
                     fontFamily: "'JetBrains Mono',monospace",
                     fontSize: 13,
                     padding: '8px 12px',
-                    border: '1px solid #EEF2F6',
+                    border: '1px solid #E2E8F0',
                     borderRadius: 8,
-                    background: '#F8FAFC',
-                    color: '#64748B',
+                    background: '#fff',
+                    color: '#1E293B',
+                    textTransform: 'uppercase',
                   }}
-                >
-                  {v.itemNewCode}
-                </div>
+                />
+                <FieldError msg={v.itemErr?.code} />
               </div>
               <div>
                 <label
@@ -240,10 +245,11 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="Roll">Roll</option>
-                  <option value="Lembar">Lembar</option>
-                  <option value="Pcs">Pcs</option>
-                  <option value="Set">Set</option>
+                  {v.itemUoms.map((u) => (
+                    <option key={u} value={u}>
+                      {u}
+                    </option>
+                  ))}
                 </select>
                 <FieldError msg={v.itemErr?.uom} />
               </div>
@@ -460,12 +466,6 @@ export function ItemNew({ v }: { v: ItemNewVals }) {
           </p>
           <div style={{ height: 1, background: '#E2E8F0', margin: '16px 0' }} />
           <div style={{ display: 'flex', flexDirection: 'column', gap: 10, fontSize: 13 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#94A3B8' }}>Kode otomatis</span>
-              <span style={{ fontFamily: "'JetBrains Mono',monospace", fontWeight: 600, color: '#3B5BF6' }}>
-                {v.itemNewCode}
-              </span>
-            </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: '#94A3B8' }}>Cabang aktif</span>
               <span style={{ fontWeight: 600 }}>{v.branchLabel}</span>

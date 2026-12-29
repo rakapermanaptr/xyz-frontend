@@ -3,6 +3,7 @@ import type { FieldEvent } from '../../logic/types';
 
 export interface InventoryListVals {
   branchLabel: string;
+  canEditMaster: boolean;
   onAddItem: () => void;
   invQuery: string;
   onInvQuery: (e: FieldEvent) => void;
@@ -25,6 +26,7 @@ export interface InventoryListVals {
     status: string;
     rowStyle: string;
     badgeStyle: string;
+    onEdit: () => void;
     onDetail: () => void;
     onMutasi: () => void;
   }[];
@@ -50,26 +52,28 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
             Kelola seluruh stok barang · {v.branchLabel}
           </p>
         </div>
-        <button
-          onClick={v.onAddItem}
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 8,
-            background: '#3B5BF6',
-            color: '#fff',
-            border: 'none',
-            borderRadius: 8,
-            padding: '10px 16px',
-            fontFamily: 'inherit',
-            fontSize: 13,
-            fontWeight: 600,
-            cursor: 'pointer',
-          }}
-        >
-          <span style={{ fontSize: 16, lineHeight: '1' }}>+</span>
-          Tambah Item
-        </button>
+        {v.canEditMaster && (
+          <button
+            onClick={v.onAddItem}
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: 8,
+              background: '#3B5BF6',
+              color: '#fff',
+              border: 'none',
+              borderRadius: 8,
+              padding: '10px 16px',
+              fontFamily: 'inherit',
+              fontSize: 13,
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <span style={{ fontSize: 16, lineHeight: '1' }}>+</span>
+            Tambah Item
+          </button>
+        )}
       </div>
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginBottom: 16, flexWrap: 'wrap' }}>
         <input
@@ -340,6 +344,25 @@ export function InventoryList({ v }: { v: InventoryListVals }) {
                     >
                       Mutasi
                     </button>{' '}
+                    {v.canEditMaster && (
+                      <>
+                        <button
+                          onClick={r.onEdit}
+                          style={{
+                            background: 'none',
+                            border: 'none',
+                            color: '#3B5BF6',
+                            fontFamily: 'inherit',
+                            fontSize: 13,
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                            padding: '4px 6px',
+                          }}
+                        >
+                          Edit
+                        </button>{' '}
+                      </>
+                    )}
                     <button
                       onClick={r.onDetail}
                       style={{

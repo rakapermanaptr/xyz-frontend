@@ -5,8 +5,13 @@ import type { FieldEvent } from '../../logic/types';
 export interface ItemEditVals {
   gotoDetailFromEdit: () => void;
   editItemCode: string | null;
+  editCodeLocked: boolean;
+  editUoms: string[];
+  editWarning: string | null;
+  editBackLabel: string;
   saveEdit: () => void;
   editForm: {
+    code: string;
     name: string;
     cat: string;
     uom: string;
@@ -41,7 +46,7 @@ export function ItemEdit({ v }: { v: ItemEditVals }) {
           marginBottom: 16,
         }}
       >
-        ← Kembali ke detail item
+        {v.editBackLabel}
       </button>
       <div
         style={{
@@ -132,19 +137,49 @@ export function ItemEdit({ v }: { v: ItemEditVals }) {
                 >
                   Kode Item
                 </label>
-                <div
-                  style={{
-                    fontFamily: "'JetBrains Mono',monospace",
-                    fontSize: 13,
-                    padding: '8px 12px',
-                    border: '1px solid #EEF2F6',
-                    borderRadius: 8,
-                    background: '#F8FAFC',
-                    color: '#64748B',
-                  }}
-                >
-                  {v.editItemCode}
-                </div>
+                {v.editCodeLocked ? (
+                  <>
+                    <div
+                      style={{
+                        fontFamily: "'JetBrains Mono',monospace",
+                        fontSize: 13,
+                        padding: '8px 12px',
+                        border: '1px solid #EEF2F6',
+                        borderRadius: 8,
+                        background: '#F8FAFC',
+                        color: '#64748B',
+                      }}
+                    >
+                      {v.editItemCode}
+                    </div>
+                    <div style={{ marginTop: 4, fontSize: 12, color: '#64748B' }}>
+                      Kode terkunci karena item sudah dipakai transaksi
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <input
+                      aria-label="Kode Item"
+                      value={v.editForm.code}
+                      onChange={v.editH.code}
+                      maxLength={40}
+                      autoComplete="off"
+                      spellCheck={false}
+                      style={{
+                        width: '100%',
+                        fontFamily: "'JetBrains Mono',monospace",
+                        fontSize: 13,
+                        padding: '8px 12px',
+                        border: '1px solid #E2E8F0',
+                        borderRadius: 8,
+                        background: '#fff',
+                        color: '#1E293B',
+                        textTransform: 'uppercase',
+                      }}
+                    />
+                    <FieldError msg={v.editErr?.code} />
+                  </>
+                )}
               </div>
               <div>
                 <label
@@ -235,13 +270,30 @@ export function ItemEdit({ v }: { v: ItemEditVals }) {
                     cursor: 'pointer',
                   }}
                 >
-                  <option value="Roll">Roll</option>
-                  <option value="Lembar">Lembar</option>
-                  <option value="Pcs">Pcs</option>
-                  <option value="Set">Set</option>
+                  {v.editUoms.map((u) => (
+                    <option key={u} value={u}>
+                      {u}
+                    </option>
+                  ))}
                 </select>
                 <FieldError msg={v.editErr?.uom} />
               </div>
+              {v.editWarning && (
+                <div
+                  role="status"
+                  style={{
+                    gridColumn: '1 / -1',
+                    order: 1,
+                    padding: '10px 12px',
+                    borderRadius: 8,
+                    background: '#FEF3C7',
+                    color: '#92400E',
+                    fontSize: 13,
+                  }}
+                >
+                  {v.editWarning}
+                </div>
+              )}
               <div>
                 <label
                   style={{

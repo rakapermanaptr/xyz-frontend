@@ -15,7 +15,6 @@ export const supplierKeys = {
 export const accountKeys = { all: ['accounts'] as const };
 export const itemKeys = {
   all: ['items'] as const,
-  codes: ['items', 'codes'] as const,
   options: ['items', 'options'] as const,
   detail: (code: string) => ['items', 'detail', code] as const,
 };

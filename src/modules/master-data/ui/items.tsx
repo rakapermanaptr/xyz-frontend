@@ -1,4 +1,4 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useApp } from '../../../app/context';
 import { useFeedback } from '../../../app/feedback';
 import type { ViewProps } from '../../../app/types';
@@ -8,7 +8,7 @@ import { formatDecimal, formatRupiah } from '../../../shared/domain';
 import { ErrorBanner } from '../../../shared/ui/ErrorBanner';
 import { useForm } from '../../../shared/ui/hooks';
 import { useSubmit } from '../../../shared/ui/use-submit';
-import { itemToForm, marginAmount, marginPct, meetsMarginTarget, suggestItemCode, type Item, type ItemForm } from '../domain/master';
+import { itemToForm, marginAmount, marginPct, meetsMarginTarget, withStored, ITEM_UOMS, itemEditWarning, type Item, type ItemForm } from '../domain/master';
 import { itemKeys } from './keys';
 import { PageMessage } from '../../../shared/ui/PageMessage';
 import { mapFieldErrors } from '../../../shared/ui/field-errors';
@@ -23,7 +23,16 @@ function marginStyle(pct: string, target: string): string {
   );
 }
 
+/**
+ * Item names and units also show in the stock views. Those screens are closed while a form is
+ * open, so marking them stale is enough: they load again when opened.
+ */
+function refreshItemViews(qc: QueryClient) {
+  for (const queryKey of [itemKeys.all, ['stock'], ['stock-movements']]) void qc.invalidateQueries({ queryKey, refetchType: 'none' });
+}
+
 const EMPTY_ITEM: ItemForm & { cost: string; qty: string } = {
+  code: '',
   name: '',
   cat: 'AUTO FILM',
   uom: 'Roll',
@@ -39,35 +48,27 @@ export function ItemNewPage({ v }: ViewProps) {
   const qc = useQueryClient();
   const feedback = useFeedback();
   const { form, on } = useForm(EMPTY_ITEM);
-  // The API needs a client-chosen code: suggest the next free A3M-NEW-### from existing codes.
-  const codes = useQuery({
-    queryKey: itemKeys.codes,
-    queryFn: async () => (await services.master.listItems({ q: 'A3M-NEW-', pageSize: 200 })).data.map((i) => i.code),
-  });
-  const code = suggestItemCode(codes.data ?? []);
-  const save = useSubmit(() => services.master.createItem(code, form), {
+  const save = useSubmit(() => services.master.createItem(form), {
     feedback,
-    values: { ...form, code },
+    values: form,
     duplicateField: 'code',
     onSuccess: (it) => {
-      qc.invalidateQueries({ queryKey: itemKeys.all });
+      refreshItemViews(qc);
       feedback.toast('Item "' + it.name + '" (' + it.code + ') berhasil ditambahkan', 'success');
       logic.navigate('inventory');
     },
-    refetch: () => codes.refetch(),
   });
   const pct = marginPct(form.cost, form.price);
 
   return (
     <>
       <ErrorBanner error={save.banner} onClose={save.clearBanner} />
-      {save.errors.code && <ErrorBanner message={save.errors.code} />}
       <ItemNew
         v={{
           ...v,
           itemForm: form as never,
           itemH: on as never,
-          itemNewCode: codes.isLoading ? '…' : code,
+          itemUoms: [...ITEM_UOMS],
           itemMarginPct: formatDecimal(pct, 1, 1) + '%',
           itemMarginStyle: marginStyle(pct, form.margin),
           itemMarginRp: formatRupiah(marginAmount(form.cost, form.price)),
@@ -84,15 +85,16 @@ export function ItemEditPage({ v }: ViewProps) {
   const { logic, services } = useApp();
   const code = logic.state.detailItem ?? '';
   const detail = useQuery({ queryKey: itemKeys.detail(code), queryFn: () => services.master.getItem(code), enabled: !!code });
-  const back = () => logic.navigate('item_detail', { detailItem: code });
+  const fromList = logic.state.itemEditFrom === 'inventory';
+  const back = () => logic.navigate(fromList ? 'inventory' : 'item_detail', { detailItem: code });
 
   if (detail.isLoading) return <PageMessage text="Memuat item…" />;
   if (detail.error || !detail.data) return <PageMessage error={detail.error} onBack={back} />;
   // Keyed by version: a reload after VERSION_CONFLICT re-fills the form from the newest data.
-  return <ItemEditForm key={detail.data.version} v={v} item={detail.data} onBack={back} onReload={() => void detail.refetch()} />;
+  return <ItemEditForm key={detail.data.version} v={v} item={detail.data} fromList={fromList} onBack={back} onReload={() => void detail.refetch()} />;
 }
 
-function ItemEditForm({ v, item, onBack, onReload }: ViewProps & { item: Item; onBack: () => void; onReload: () => void }) {
+function ItemEditForm({ v, item, fromList, onBack, onReload }: ViewProps & { item: Item; fromList: boolean; onBack: () => void; onReload: () => void }) {
   const { logic, services } = useApp();
   const qc = useQueryClient();
   const feedback = useFeedback();
@@ -100,11 +102,12 @@ function ItemEditForm({ v, item, onBack, onReload }: ViewProps & { item: Item; o
   const save = useSubmit(() => services.master.updateItem(item.code, form, item.version), {
     feedback,
     values: form,
+    duplicateField: 'code',
     onSuccess: (it) => {
-      qc.invalidateQueries({ queryKey: itemKeys.all });
+      refreshItemViews(qc);
       qc.setQueryData(itemKeys.detail(it.code), it);
       feedback.toast('Perubahan ' + it.code + ' disimpan', 'success');
-      logic.navigate('item_detail', { detailItem: it.code });
+      logic.navigate(fromList ? 'inventory' : 'item_detail', { detailItem: it.code });
     },
     refetch: onReload,
   });
@@ -119,6 +122,10 @@ function ItemEditForm({ v, item, onBack, onReload }: ViewProps & { item: Item; o
           editForm: { ...form, cost: formatRupiah(item.avgCost) } as never,
           editH: on as never,
           editItemCode: item.code,
+          editCodeLocked: item.isUsed !== false,
+          editUoms: withStored(ITEM_UOMS, item.uom),
+          editWarning: itemEditWarning(item, form),
+          editBackLabel: fromList ? '← Kembali ke daftar' : '← Kembali ke detail item',
           editMarginPct: formatDecimal(pct, 1, 1) + '%',
           editMarginStyle: marginStyle(pct, form.margin),
           editErr: mapFieldErrors(save.errors, ITEM_FIELDS),

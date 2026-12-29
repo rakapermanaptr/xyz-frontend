@@ -103,7 +103,7 @@ class FakeRepo implements MasterRepository {
   async getItem(code: string) {
     return this.items.find((i) => i.code === code)!;
   }
-  async createItem(body: ItemBody & { code: string }) {
+  async createItem(body: ItemBody) {
     if (this.items.some((i) => i.code === body.code)) throw new AppError(409, 'DUPLICATE', `Kode item ${body.code} sudah dipakai`);
     const it: Item = { ...body, avgCost: '0.00', isActive: true, version: 1 };
     this.items.push(it);
@@ -164,7 +164,7 @@ const customerForm = {
   ppn: 'PPN 11%',
   active: 'true',
 };
-const itemForm = { name: 'Film Baru', cat: 'AUTO FILM', uom: 'Roll', reorder: '5', price: '1000000', margin: '25' };
+const itemForm = { code: 'A3M-BB50-R', name: 'Film Baru', cat: 'AUTO FILM', uom: 'Roll', reorder: '5', price: '1000000', margin: '25' };
 
 describe('MasterDataService', () => {
   it('reviews an import with file and server problems in file order, then saves the API bodies', async () => {
@@ -199,7 +199,7 @@ describe('MasterDataService', () => {
     expect(err).toMatchObject({ status: 400, code: 'VALIDATION_ERROR', details: [{ field: 'name' }] });
     expect(repo.customers).toHaveLength(0);
     await expect(svc.createSupplier({ ...customerForm, cat: 'X', country: 'ID' })).rejects.toMatchObject({ status: 400 });
-    await expect(svc.createItem('bad code', itemForm)).rejects.toMatchObject({ details: [{ field: 'code' }] });
+    await expect(svc.createItem({ ...itemForm, code: 'bad code' })).rejects.toMatchObject({ details: [{ field: 'code' }] });
     await expect(svc.updateItem('A3M-BB50-R', { ...itemForm, price: '0' }, 1)).rejects.toMatchObject({ status: 400 });
     await expect(svc.createAccount({ code: '1', name: '', type: 'X', normal: 'D' })).rejects.toMatchObject({ status: 400 });
   });
@@ -245,8 +245,8 @@ describe('MasterDataService', () => {
 
   it('creates items with a client code and surfaces DUPLICATE', async () => {
     const svc = new MasterDataService(new FakeRepo());
-    await expect(svc.createItem('A3M-NEW-001', itemForm)).resolves.toMatchObject({ sellPrice: '1000000.00' });
-    await expect(svc.createItem('A3M-NEW-001', itemForm)).rejects.toMatchObject({ code: 'DUPLICATE' });
+    await expect(svc.createItem({ ...itemForm, code: 'a3m-new-001' })).resolves.toMatchObject({ sellPrice: '1000000.00' });
+    await expect(svc.createItem({ ...itemForm, code: 'a3m-new-001' })).rejects.toMatchObject({ code: 'DUPLICATE' });
     expect((await svc.listItems({})).meta.total).toBe(2);
   });
 

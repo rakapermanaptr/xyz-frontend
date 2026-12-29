@@ -12,7 +12,8 @@ import {
   outstanding,
   parseTerm,
   partyAvatar,
-  suggestItemCode,
+  itemEditWarning,
+  type Item,
   supplierPayload,
   supplierToForm,
   validateAccount,
@@ -43,7 +44,7 @@ const customer: CustomerForm = {
   active: 'true',
 };
 const supplier: SupplierForm = { name: 'PT S', cat: 'Principal', pic: '', phone: '', email: '', country: 'ID', city: '', address: '', npwp: '', term: 'COD', active: true };
-const item: ItemForm = { name: 'Film', cat: 'AUTO FILM', uom: 'Roll', reorder: '10', price: '9450000', margin: '25' };
+const item: ItemForm = { code: 'A3M-NEW-001', name: 'Film', cat: 'AUTO FILM', uom: 'Roll', reorder: '10', price: '9450000', margin: '25' };
 
 describe('terms', () => {
   it('parses COD / Net n like the API', () => {
@@ -76,8 +77,8 @@ describe('validation mirrors the API rules', () => {
   it('validates suppliers, items and accounts', () => {
     expect(validateSupplier(supplier)).toEqual({});
     expect(validateSupplier({ ...supplier, cat: 'Importir' })).toHaveProperty('cat');
-    expect(validateItem(item, 'A3M-NEW-001')).toEqual({});
-    expect(validateItem({ ...item, name: '', cat: 'X', uom: '', reorder: '-1', price: '0', margin: '101' }, 'bad code')).toEqual({
+    expect(validateItem(item)).toEqual({});
+    expect(validateItem({ ...item, code: 'bad code', name: '', cat: 'X', uom: '', reorder: '-1', price: '0', margin: '101' })).toEqual({
       code: expect.any(String),
       name: expect.any(String),
       cat: expect.any(String),
@@ -157,7 +158,9 @@ describe('payloads', () => {
   it('builds supplier, item and account bodies', () => {
     expect(supplierPayload(supplier, 2)).toMatchObject({ category: 'Principal', term: 'COD', isActive: true, version: 2 });
     expect(supplierPayload({ ...supplier, active: 'Aktif' })).toMatchObject({ isActive: true });
+    expect(itemPayload({ ...item, code: ' ups-10k ' })).toMatchObject({ code: 'UPS-10K' });
     expect(itemPayload(item, 4)).toEqual({
+      code: 'A3M-NEW-001',
       name: 'Film',
       category: 'AUTO FILM',
       uom: 'Roll',
@@ -189,7 +192,7 @@ describe('payloads', () => {
         isActive: true,
         version: 1,
       }),
-    ).toEqual({ name: 'N', cat: 'WINDOW FILM', uom: 'Roll', reorder: '12', price: '6800000.00', margin: '25.00' });
+    ).toEqual({ code: 'A', name: 'N', cat: 'WINDOW FILM', uom: 'Roll', reorder: '12', price: '6800000.00', margin: '25.00' });
   });
 });
 
@@ -207,9 +210,18 @@ describe('rules', () => {
     expect(meetsMarginTarget('0', '')).toBe(true);
   });
 
-  it('suggests the next free A3M-NEW code', () => {
-    expect(suggestItemCode([])).toBe('A3M-NEW-001');
-    expect(suggestItemCode(['A3M-NEW-001', 'A3M-NEW-009', 'A3M-BB50-R', 'A3M-NEW-X'])).toBe('A3M-NEW-010');
+  it('requires a typed item code, in any letter case', () => {
+    expect(validateItem({ ...item, code: '  ' })).toEqual({ code: 'Kode item wajib diisi' });
+    expect(validateItem({ ...item, code: 'ups-10k' })).toEqual({});
+    expect(validateItem({ ...item, code: 'UPS/10' })).toHaveProperty('code');
+  });
+
+  it('warns about recorded data when the name or unit of a used item changes', () => {
+    const used = { code: 'A3M-NEW-001', name: 'Film', uom: 'Roll', isUsed: true } as Item;
+    expect(itemEditWarning(used, item)).toBeNull();
+    expect(itemEditWarning(used, { ...item, name: 'Film 2' })).not.toContain('dikonversi');
+    expect(itemEditWarning(used, { ...item, uom: 'Pcs' })).toContain('10 Roll menjadi 10 Pcs');
+    expect(itemEditWarning({ ...used, isUsed: false }, { ...item, uom: 'Pcs' })).toBeNull();
   });
 
   it('sums outstanding amounts of open documents only', () => {

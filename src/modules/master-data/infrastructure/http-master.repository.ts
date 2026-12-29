@@ -105,7 +105,7 @@ export class HttpMasterRepository implements MasterRepository {
   getItem(code: string) {
     return this.http.get<Item>(`/items/${enc(code)}`);
   }
-  createItem(body: ItemBody & { code: string }) {
+  createItem(body: ItemBody) {
     return this.http.post<Item>('/items', { body });
   }
   updateItem(code: string, body: ItemBody) {

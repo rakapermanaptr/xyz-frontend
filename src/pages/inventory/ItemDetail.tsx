@@ -14,6 +14,7 @@ export interface ItemDetailVals {
     statusStyle: string;
   } | null;
   gotoInvFromDetail: () => void;
+  canEditMaster: boolean;
   diEdit: () => void;
   diOpenMutasi: () => void;
   diInfo: StatCard[];
@@ -92,22 +93,24 @@ export function ItemDetail({ v }: { v: ItemDetailVals }) {
           </div>
         </div>
         <div style={{ display: 'flex', gap: 10 }}>
-          <button
-            onClick={v.diEdit}
-            style={{
-              background: '#fff',
-              color: '#475569',
-              border: '1px solid #E2E8F0',
-              borderRadius: 8,
-              padding: '10px 16px',
-              fontFamily: 'inherit',
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            Edit Item
-          </button>
+          {v.canEditMaster && (
+            <button
+              onClick={v.diEdit}
+              style={{
+                background: '#fff',
+                color: '#475569',
+                border: '1px solid #E2E8F0',
+                borderRadius: 8,
+                padding: '10px 16px',
+                fontFamily: 'inherit',
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: 'pointer',
+              }}
+            >
+              Edit Item
+            </button>
+          )}
           <button
             onClick={v.diOpenMutasi}
             style={{

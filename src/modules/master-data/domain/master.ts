@@ -17,6 +17,9 @@ export const ACCOUNT_TYPES = [
 ] as const;
 
 export type CustomerType = (typeof CUSTOMER_TYPES)[number];
+/** Units offered in the item forms; imports accept any other text. */
+export const ITEM_UOMS = ['Roll', 'Lembar', 'Pcs', 'Set'] as const;
+
 export type SupplierCategory = (typeof SUPPLIER_CATEGORIES)[number];
 export type ItemCategory = (typeof ITEM_CATEGORIES)[number];
 export type AccountType = (typeof ACCOUNT_TYPES)[number];
@@ -62,6 +65,8 @@ export interface Item {
   avgCost: string;
   isActive: boolean;
   version: number;
+  /** Referred to by a transaction, so its code is locked. Only sent for a single item. */
+  isUsed?: boolean;
 }
 
 export interface Account {
@@ -109,6 +114,7 @@ export interface SupplierForm {
 }
 
 export interface ItemForm {
+  code: string;
   name: string;
   cat: string;
   uom: string;
@@ -172,9 +178,16 @@ export function validateSupplier(f: SupplierForm): FieldErrors {
   return e;
 }
 
-export function validateItem(f: ItemForm, code?: string): FieldErrors {
+/** Codes are stored in capitals; the inputs only look capitalised while typing. */
+export function normalizeItemCode(code: string): string {
+  return code.trim().toUpperCase();
+}
+
+export function validateItem(f: ItemForm): FieldErrors {
   const e: FieldErrors = {};
-  if (code !== undefined && !ITEM_CODE.test(code)) e.code = 'Kode item hanya huruf besar, angka, dan tanda minus (2–40 karakter)';
+  const code = normalizeItemCode(f.code);
+  if (!code) e.code = 'Kode item wajib diisi';
+  else if (!ITEM_CODE.test(code)) e.code = 'Kode item hanya huruf, angka, dan tanda minus (2–40 karakter)';
   if (!f.name.trim()) e.name = 'Nama item wajib diisi';
   if (!(ITEM_CATEGORIES as readonly string[]).includes(f.cat)) e.cat = 'Kategori item tidak dikenal';
   if (!f.uom.trim()) e.uom = 'Satuan wajib diisi';
@@ -233,6 +246,7 @@ export function supplierPayload(f: SupplierForm, version?: number) {
 
 export function itemPayload(f: ItemForm, version?: number) {
   return {
+    code: normalizeItemCode(f.code),
     name: f.name.trim(),
     category: f.cat as ItemCategory,
     uom: f.uom.trim(),
@@ -303,9 +317,19 @@ export function withStored(options: readonly string[], stored: string): string[]
   return options.includes(stored) ? [...options] : [stored, ...options];
 }
 
+/** What a name/unit change does to data already recorded; null when there is nothing to warn about. */
+export function itemEditWarning(item: Item, f: ItemForm): string | null {
+  if (!item.isUsed) return null;
+  const uom = f.uom.trim() !== item.uom;
+  if (!uom && f.name.trim() === item.name) return null;
+  const docs = 'Item ini sudah dipakai transaksi. Perubahan juga tampil di dokumen lama saat dibuka atau dicetak ulang.';
+  return uom ? `${docs} Jumlah stok tidak dikonversi: 10 ${item.uom} menjadi 10 ${f.uom.trim()}.` : docs;
+}
+
 /** Form pre-filled from an existing item (edit screen). */
 export function itemToForm(i: Item): ItemForm {
   return {
+    code: i.code,
     name: i.name,
     cat: i.category,
     uom: i.uom,
@@ -334,19 +358,6 @@ export function marginAmount(cost: string | null | undefined, price: string | nu
 
 export function meetsMarginTarget(pct: string, target: string): boolean {
   return toDec(pct).gte(toDec(target || '0'));
-}
-
-/**
- * Next free `A3M-NEW-###` code for a new item (the API requires a client-chosen code). The server
- * still rejects duplicates with DUPLICATE, shown on the code field.
- */
-export function suggestItemCode(existing: string[], prefix = 'A3M-NEW-'): string {
-  const used = existing
-    .filter((c) => c.startsWith(prefix))
-    .map((c) => Number(c.slice(prefix.length)))
-    .filter((n) => Number.isInteger(n));
-  const next = (used.length ? Math.max(...used) : 0) + 1;
-  return prefix + String(next).padStart(3, '0');
 }
 
 /** Two-letter avatar from a company name, ignoring PT/CV prefixes. */

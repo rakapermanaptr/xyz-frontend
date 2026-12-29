@@ -13,7 +13,7 @@ import type {
 
 export type CustomerBody = ReturnType<typeof customerPayload>;
 export type SupplierBody = ReturnType<typeof supplierPayload>;
-export type ItemBody = ReturnType<typeof itemPayload> & { code?: string };
+export type ItemBody = ReturnType<typeof itemPayload>;
 export type AccountBody = ReturnType<typeof accountPayload>;
 
 /** Receivable/payable summary of one party (from the aging reports). */
@@ -73,7 +73,7 @@ export interface MasterRepository {
 
   listItems(q: ListQuery): Promise<Page<Item>>;
   getItem(code: string): Promise<Item>;
-  createItem(body: ItemBody & { code: string }): Promise<Item>;
+  createItem(body: ItemBody): Promise<Item>;
   updateItem(code: string, body: ItemBody): Promise<Item>;
 
   listAccounts(q: ListQuery): Promise<Account[]>;

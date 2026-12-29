@@ -1966,6 +1966,7 @@ export interface components {
             version?: number;
         };
         UpdateItemDto: {
+            code?: string;
             name: string;
             /** @enum {string} */
             category: "AUTO FILM" | "WINDOW FILM" | "SPECIAL PACK";

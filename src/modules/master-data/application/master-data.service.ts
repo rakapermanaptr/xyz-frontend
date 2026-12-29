@@ -134,9 +134,9 @@ export class MasterDataService {
     return this.repo.setSupplierActive(code, active);
   }
 
-  async createItem(code: string, form: ItemForm) {
-    assertValid(validateItem(form, code));
-    return this.repo.createItem({ code, ...itemPayload(form) });
+  async createItem(form: ItemForm) {
+    assertValid(validateItem(form));
+    return this.repo.createItem(itemPayload(form));
   }
 
   /**
